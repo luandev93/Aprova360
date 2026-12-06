@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""Convert the consolidated Farmácia and Português markdown files into
+per-aula JSON for the PorFarRev static site.
+
+The script copies question text as it appears. It does not rewrite wording,
+fill gaps, or invent gabaritos, comments, or tips.
+
+Usage:
+  python3 scripts/parse_questions.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = ROOT / "sources"
+PUBLIC = ROOT / "public"
+DATA = PUBLIC / "data"
+
+AULA_RE = re.compile(r"^# Aula (\d+)\s*[–—-]\s*(.+?)\s*$")
+QHEAD_RE = re.compile(r"^### Questão\s+(\d+)(?:\s*\((.*)\))?\s*$")
+GAB_RE = re.compile(r"^\*\*Gabarito:\*\*\s*(.*)$")
+COM_RE = re.compile(r"^\*\*Comentário:\*\*\s*(.*)$")
+IMAGE_RE = re.compile(
+    r"^\*\((Enunciado/alternativas em imagem no PDF original[^)]*)\)\*\s*$",
+    re.IGNORECASE,
+)
+TEXTO_RE = re.compile(
+    r"^\*\(Texto-base:\s*o mesmo da Questão\s+(\d+)[^)]*\)\*\s*$",
+    re.IGNORECASE,
+)
+COMMENT_SPLIT_RE = re.compile(r"(?:Zz)?Comentários:\s*", re.IGNORECASE)
+MARKER_RE = re.compile(
+    r"(?:(?<=^)|(?<=\n)|(?<=\|)|(?<=\s)|(?<=\.)|(?<=;)|(?<=!)|(?<=\?)|(?<=—)|(?<=–)|(?<=:))"
+    r"[ \t]*(?:\*\*)?(?:[-*•●○]\s*)?"
+    r"(?:\((?P<a>[A-Ja-j])\)|(?P<b>[A-Ja-j])\))"
+    r"(?:\*\*)?[ \t]*"
+)
+LINE_MARKER_RE = re.compile(
+    r"(?m)^[ \t]*(?:[-*•●○]\s*)?(?:\*\*)?(?:\(([A-Ja-j])\)|([A-Ja-j])\))(?:\*\*)?[ \t]*"
+)
+CE_LINE_RE = re.compile(
+    r"^\s*(?:[-*•●○oO]\s*)?(?:\(\s*\)\s*)?"
+    r"(?:Certo|Correto)\b.*\b(?:Errado|Incorreto)\s*\.?\s*$",
+    re.IGNORECASE,
+)
+CE_PAIR_RE = re.compile(
+    r"^\s*[CE]\s*[-–—]\s*(?:Certo|Errado|Correto|Incorreto)\s*$",
+    re.IGNORECASE,
+)
+CE_LABELED_RE = re.compile(
+    r"(?mi)^[ \t]*([CE])\)\s*(Certo|Errado|Correto|Incorreto)\s*$"
+)
+SEP_ROW_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
+
+SUBJECTS = (
+    {
+        "id": "farmacia",
+        "name": "Farmácia",
+        "file": "Farmacia_Consolidado_Aulas_00-35_4531.md",
+        "expected": 1292,
+    },
+    {
+        "id": "portugues",
+        "name": "Português",
+        "file": "Portugues_Consolidado_Aulas_00-16_9220.md",
+        "expected": 2066,
+    },
+)
+
+
+def clean_alt(chunk: str) -> str:
+    lines = []
+    for line in chunk.splitlines():
+        if SEP_ROW_RE.match(line):
+            continue
+        if re.fullmatch(r"\s*\|[\s|]*", line):
+            continue
+        line = line.replace("|", " ")
+        lines.append(line.strip())
+    text = " ".join(part for part in lines if part)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    return text.strip(" -\t")
+
+
+def acceptable(letters: list[str]) -> bool:
+    if len(letters) < 2 or len(set(letters)) != len(letters):
+        return False
+    ords = sorted(ord(ch) for ch in letters)
+    gaps = ords[-1] - ords[0] + 1 - len(ords)
+    if gaps == 0:
+        return True
+    return gaps == 1 and len(letters) >= 4
+
+
+def _match_letters(pattern: re.Pattern[str], text: str) -> list[tuple[int, int, str]]:
+    found = []
+    for match in pattern.finditer(text):
+        letter = (match.group(1) or match.group(2)).upper()
+        found.append((match.start(), match.end(), letter))
+    return found
+
+
+def _best_run(
+    matches: list[tuple[int, int, str]], prefer: str | None
+) -> list[tuple[int, int, str]] | None:
+    best: tuple[tuple[int, int], list[tuple[int, int, str]]] | None = None
+    for i in range(len(matches)):
+        seen: list[str] = []
+        positions: list[tuple[int, int, str]] = []
+        for start, end, letter in matches[i:]:
+            if letter in seen:
+                break
+            seen.append(letter)
+            positions.append((start, end, letter))
+        if not acceptable(seen):
+            continue
+        if prefer and prefer not in seen:
+            continue
+        rank = (len(seen), positions[0][0])
+        if best is None or rank > best[0]:
+            best = (rank, positions)
+    return None if best is None else best[1]
+
+
+def _alts_from_run(text: str, positions: list[tuple[int, int, str]]) -> tuple[str, list[dict]] | None:
+    chunks = []
+    for idx, (_start, end, letter) in enumerate(positions):
+        stop = positions[idx + 1][0] if idx + 1 < len(positions) else len(text)
+        chunk = clean_alt(text[end:stop])
+        if not chunk:
+            return None
+        chunks.append({"id": letter, "text": chunk})
+    statement = text[: positions[0][0]].rstrip()
+    statement = re.sub(r"\n[ \t]*[-*•●○]\s*$", "", statement).rstrip()
+    chunks.sort(key=lambda item: item["id"])
+    return statement.strip(), chunks
+
+
+def extract_alternatives(text: str, prefer: str | None = None) -> tuple[str, list[dict]]:
+    """Split a trailing alternative block. Line-start markers win over inline
+    ones so a letter mentioned inside an option does not swallow the next
+    option. If `prefer` (the gabarito letter) is given, only a run that
+    contains it is removed from the statement."""
+    line_run = _best_run(_match_letters(LINE_MARKER_RE, text), prefer)
+    if line_run:
+        parsed = _alts_from_run(text, line_run)
+        if parsed:
+            return parsed
+    inline_run = _best_run(_match_letters(MARKER_RE, text), prefer)
+    if inline_run:
+        parsed = _alts_from_run(text, inline_run)
+        if parsed:
+            return parsed
+    if prefer:
+        # A clean printed block that simply does not contain that letter
+        # (for example options labeled F–J) stays intact and unscored later.
+        for run in (
+            _best_run(_match_letters(LINE_MARKER_RE, text), None),
+            _best_run(_match_letters(MARKER_RE, text), None),
+        ):
+            if not run:
+                continue
+            letters = {letter for _s, _e, letter in run}
+            if prefer in letters:
+                continue
+            parsed = _alts_from_run(text, run)
+            if parsed:
+                return parsed
+    return text.strip(), []
+
+
+def parse_gabarito(raw: str) -> dict:
+    text = raw.strip()
+    lowered = text.lower()
+    if "não explicitado" in lowered or "nao explicitado" in lowered:
+        return {
+            "key": None,
+            "raw": text,
+            "note": None,
+            "scorable": False,
+            "reason": "nao_explicitado",
+        }
+    if re.match(r"ANULAD[AO]\b", text, re.IGNORECASE):
+        return {
+            "key": None,
+            "raw": text,
+            "note": None,
+            "scorable": False,
+            "reason": "anulada",
+        }
+    match = re.match(
+        r"^(?P<key>CERTO|ERRADO|CORRETO|INCORRETO|[A-E])\b(?P<rest>.*)$",
+        text,
+        re.IGNORECASE,
+    )
+    if not match:
+        return {
+            "key": None,
+            "raw": text,
+            "note": text or None,
+            "scorable": False,
+            "reason": "unparsed",
+        }
+    key = match.group("key").upper()
+    rest = match.group("rest").strip()
+    rest = rest.strip("*").strip()
+    rest = re.sub(r"^[\s*:（(–—-]+", "", rest).strip()
+    rest = rest.strip("*").strip()
+    rest = re.sub(r"\)\s*$", "", rest).strip() if rest.endswith(")") and "obs" in rest.lower() else rest
+    # Keep the observation text, drop only a wrapping parenthesis that belonged to the key.
+    if rest.endswith(")") and rest.lower().startswith("conforme"):
+        rest = rest[:-1].strip()
+    note = rest or None
+    if key == "CORRETO":
+        norm = "CERTO"
+    elif key == "INCORRETO":
+        norm = "ERRADO"
+    else:
+        norm = key
+    return {
+        "key": norm,
+        "raw": text,
+        "note": note,
+        "scorable": True,
+        "reason": None,
+    }
+
+
+def strip_ce_lines(statement: str) -> str:
+    kept = []
+    for line in statement.splitlines():
+        if CE_LINE_RE.match(line) or CE_PAIR_RE.match(line):
+            continue
+        kept.append(line)
+    return "\n".join(kept).strip()
+
+
+def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
+    header = QHEAD_RE.match(block[0])
+    if not header:
+        raise ValueError(f"cabeçalho inválido: {block[0]!r}")
+    number = int(header.group(1))
+    source = (header.group(2) or "").strip()
+    gab_i = next(i for i, line in enumerate(block) if GAB_RE.match(line))
+    gab_raw = GAB_RE.match(block[gab_i]).group(1).strip()
+    com_i = next((i for i in range(gab_i + 1, len(block)) if COM_RE.match(block[i])), None)
+    if com_i is not None:
+        first = COM_RE.match(block[com_i]).group(1)
+        comment_lines = ([first] if first else []) + block[com_i + 1 :]
+        comment = "\n".join(comment_lines).strip()
+    else:
+        comment = "\n".join(block[gab_i + 1 :]).strip()
+
+    body_lines = block[1:gab_i]
+    image_note = None
+    texto_ref = None
+    kept_body = []
+    for line in body_lines:
+        image_match = IMAGE_RE.match(line.strip())
+        texto_match = TEXTO_RE.match(line.strip())
+        if image_match and image_note is None:
+            image_note = image_match.group(1).strip()
+            continue
+        if texto_match and texto_ref is None:
+            texto_ref = int(texto_match.group(1))
+            continue
+        kept_body.append(line)
+    body = "\n".join(kept_body).strip()
+    inline_comment = None
+    split = COMMENT_SPLIT_RE.search(body)
+    if split and not comment:
+        inline_comment = body[split.end() :].strip()
+        body = body[: split.start()].rstrip()
+        comment = inline_comment
+
+    gab = parse_gabarito(gab_raw)
+    word_key = bool(re.match(r"^(CERTO|ERRADO|CORRETO|INCORRETO)\b", gab_raw, re.IGNORECASE))
+    labeled = {letter.upper(): word.lower() for letter, word in CE_LABELED_RE.findall(body)}
+    force_ce = labeled.get("C", "").startswith("cert") and labeled.get("E", "").startswith("errad")
+    if force_ce:
+        body = CE_LABELED_RE.sub("", body).strip()
+        word_key = True
+        if gab["key"] == "C":
+            gab["key"] = "CERTO"
+        elif gab["key"] == "E":
+            gab["key"] = "ERRADO"
+    prefer = None
+    if not word_key and gab["key"] in set("ABCDE"):
+        prefer = gab["key"]
+    if word_key:
+        # Julgue-style items sometimes quote lettered examples inside the stem.
+        statement, alts = body.strip(), []
+    else:
+        statement, alts = extract_alternatives(body, prefer)
+        if prefer and not alts and MARKER_RE.search(body):
+            # The options are in the statement, but the letters are jammed
+            # together. Keep that text and offer the printed letters plus the
+            # gabarito letter so the question can still be answered.
+            found = []
+            for _s, _e, letter in _match_letters(MARKER_RE, body):
+                if letter not in found and letter in set("ABCDE"):
+                    found.append(letter)
+            if prefer not in found:
+                found.append(prefer)
+            found.sort()
+            statement = body.strip()
+            alts = [{"id": letter, "text": ""} for letter in found]
+
+    qtype = "open"
+    if image_note and not statement and not alts:
+        qtype = "image"
+    elif alts:
+        qtype = "mc"
+    elif word_key or gab["key"] in {"CERTO", "ERRADO"} or (
+        gab["key"] in {"C", "E"} and not alts
+    ):
+        qtype = "ce"
+        statement = strip_ce_lines(statement or body)
+
+    if qtype == "ce":
+        if gab["key"] == "C":
+            gab["key"] = "CERTO"
+        elif gab["key"] == "E":
+            gab["key"] = "ERRADO"
+        statement = re.sub(
+            r"(?:[ \t]*[oO•●○]\s*)?(?:\(\s*\)\s*)?Certo\s+(?:[oO•●○]\s*)?(?:\(\s*\)\s*)?Errado\.?\s*$",
+            "",
+            statement or "",
+            flags=re.IGNORECASE,
+        ).strip()
+        if gab["scorable"] and gab["key"] in {"CERTO", "ERRADO"}:
+            alts = [
+                {"id": "CERTO", "text": "Certo"},
+                {"id": "ERRADO", "text": "Errado"},
+            ]
+        else:
+            alts = [
+                {"id": "CERTO", "text": "Certo"},
+                {"id": "ERRADO", "text": "Errado"},
+            ]
+            gab["scorable"] = False
+
+    if qtype == "mc" and gab["key"] in set("ABCDE"):
+        ids = {alt["id"] for alt in alts}
+        if gab["key"] not in ids and alts:
+            alts.append({"id": gab["key"], "text": ""})
+            alts.sort(key=lambda item: item["id"])
+            gab["reason"] = "letra_acrescentada"
+        elif gab["scorable"] and gab["key"] not in ids:
+            gab["scorable"] = False
+            gab["reason"] = "gabarito_fora_das_alternativas"
+
+    if qtype == "image":
+        statement = image_note or statement
+
+    if qtype == "open" and gab["key"] in {"A", "B", "C", "D", "E"}:
+        gab["scorable"] = False
+        gab["reason"] = gab["reason"] or "sem_alternativas"
+
+    record = {
+        "id": f"{subject}:{aula_n:02d}:{number}",
+        "n": number,
+        "source": source,
+        "statement": statement.strip(),
+        "alternatives": alts,
+        "type": qtype,
+        "gabarito": gab["key"] if gab["scorable"] else None,
+        "gabaritoRaw": gab["raw"],
+        "gabaritoNote": gab["note"],
+        "scorable": bool(gab["scorable"]),
+        "reason": gab["reason"],
+        "comment": comment,
+        "imageOnly": qtype == "image" or bool(image_note and not alts and qtype != "mc"),
+        "imageNote": image_note,
+        "textoBaseRef": texto_ref,
+    }
+    if image_note and qtype != "image":
+        record["imageOnly"] = False
+    if image_note and not record["statement"]:
+        record["statement"] = image_note
+        record["imageOnly"] = True
+        record["type"] = "image"
+    return record
+
+
+def parse_file(subject: dict) -> tuple[list[dict], dict]:
+    path = SOURCES / subject["file"]
+    lines = path.read_text(encoding="utf-8").splitlines()
+    aulas_at = [(i, AULA_RE.match(line)) for i, line in enumerate(lines) if AULA_RE.match(line)]
+    q_at = [i for i, line in enumerate(lines) if line.startswith("### Questão")]
+    parsed_aulas = []
+    failures = []
+    for index, (start, match) in enumerate(aulas_at):
+        end = aulas_at[index + 1][0] if index + 1 < len(aulas_at) else len(lines)
+        number = int(match.group(1))
+        title = match.group(2).strip()
+        q_lines = [i for i in q_at if start <= i < end]
+        questions = []
+        for qi, qstart in enumerate(q_lines):
+            qend = q_lines[qi + 1] if qi + 1 < len(q_lines) else end
+            # Stop before a following aula heading if it sits inside the slice.
+            block = lines[qstart:qend]
+            try:
+                questions.append(parse_question(block, number, subject["id"]))
+            except Exception as exc:  # noqa: BLE001 - report and continue
+                failures.append(
+                    {
+                        "aula": number,
+                        "header": block[0] if block else "",
+                        "error": str(exc),
+                    }
+                )
+        by_n = {q["n"]: q for q in questions}
+        unresolved = []
+        for question in questions:
+            ref = question.get("textoBaseRef")
+            if not ref:
+                continue
+            seen = set()
+            cursor = by_n.get(ref)
+            root = None
+            while cursor and cursor["n"] not in seen:
+                seen.add(cursor["n"])
+                if not cursor.get("textoBaseRef") or cursor["textoBaseRef"] == cursor["n"]:
+                    root = cursor
+                    break
+                cursor = by_n.get(cursor["textoBaseRef"])
+            if ref == question["n"]:
+                # The passage is already in this question; the note only
+                # points at itself ("não repetido aqui").
+                continue
+            if root and root.get("statement"):
+                question["textoBase"] = {"questao": root["n"], "text": root["statement"]}
+            else:
+                question["textoBase"] = None
+                question["textoBaseMissing"] = True
+                unresolved.append(question["n"])
+                note = f"(Texto-base: o mesmo da Questão {ref}, acima.)"
+                if note not in question["statement"]:
+                    question["statement"] = (note + "\n\n" + question["statement"]).strip()
+        for question in questions:
+            question.pop("textoBaseRef", None)
+        parsed_aulas.append(
+            {
+                "n": number,
+                "slug": f"{number:02d}",
+                "title": title,
+                "questions": questions,
+                "unresolvedTexto": unresolved,
+            }
+        )
+    total = sum(len(aula["questions"]) for aula in parsed_aulas)
+    header_count = len(q_at)
+    report = {
+        "subject": subject["id"],
+        "name": subject["name"],
+        "source": subject["file"],
+        "headerCount": header_count,
+        "parsed": total,
+        "expected": subject["expected"],
+        "failures": failures,
+        "aulas": [],
+    }
+    for aula in parsed_aulas:
+        questions = aula["questions"]
+        reasons: dict[str, int] = {}
+        types: dict[str, int] = {}
+        for question in questions:
+            types[question["type"]] = types.get(question["type"], 0) + 1
+            if question.get("reason"):
+                reasons[question["reason"]] = reasons.get(question["reason"], 0) + 1
+        mismatch = [
+            {
+                "n": q["n"],
+                "gabaritoRaw": q["gabaritoRaw"],
+                "alts": [a["id"] for a in q["alternatives"]],
+                "type": q["type"],
+                "reason": q["reason"],
+            }
+            for q in questions
+            if q["reason"] in {"gabarito_fora_das_alternativas", "sem_alternativas", "unparsed"}
+        ]
+        empty_statement = [q["n"] for q in questions if not q["statement"] and not q.get("imageNote")]
+        missing_comment = [q["n"] for q in questions if not q["comment"]]
+        report["aulas"].append(
+            {
+                "n": aula["n"],
+                "title": aula["title"],
+                "count": len(questions),
+                "scorable": sum(1 for q in questions if q["scorable"]),
+                "types": types,
+                "reasons": reasons,
+                "unresolvedTexto": aula["unresolvedTexto"],
+                "emptyStatement": empty_statement,
+                "missingComment": missing_comment,
+                "anomalies": mismatch[:12],
+                "anomalyCount": len(mismatch),
+            }
+        )
+    report["scorable"] = sum(item["scorable"] for item in report["aulas"])
+    report["unresolvedTexto"] = sum(len(item["unresolvedTexto"]) for item in report["aulas"])
+    report["missingComment"] = sum(len(item["missingComment"]) for item in report["aulas"])
+    report["anomalyCount"] = sum(item["anomalyCount"] for item in report["aulas"])
+    report["imageOnly"] = sum(
+        1 for aula in parsed_aulas for q in aula["questions"] if q["imageOnly"]
+    )
+    report["withTextoBase"] = sum(
+        1 for aula in parsed_aulas for q in aula["questions"] if q.get("textoBase")
+    )
+    return parsed_aulas, report
+
+
+def public_question(question: dict) -> dict:
+    out = {
+        "id": question["id"],
+        "n": question["n"],
+        "source": question["source"],
+        "statement": question["statement"],
+        "alternatives": question["alternatives"],
+        "type": question["type"],
+        "gabarito": question["gabarito"],
+        "gabaritoRaw": question["gabaritoRaw"],
+        "gabaritoNote": question["gabaritoNote"],
+        "scorable": question["scorable"],
+        "comment": question["comment"],
+        "imageOnly": question["imageOnly"],
+    }
+    if question.get("imageNote"):
+        out["imageNote"] = question["imageNote"]
+    if question.get("textoBase"):
+        out["textoBase"] = question["textoBase"]
+    if question.get("textoBaseMissing"):
+        out["textoBaseMissing"] = True
+    return out
+
+
+def write_subject(subject: dict, aulas: list[dict]) -> None:
+    folder = DATA / subject["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    index = {
+        "id": subject["id"],
+        "name": subject["name"],
+        "aulas": [
+            {
+                "n": aula["n"],
+                "slug": aula["slug"],
+                "title": aula["title"],
+                "count": len(aula["questions"]),
+                "scorable": sum(1 for q in aula["questions"] if q["scorable"]),
+                "file": f"aula-{aula['slug']}.json",
+            }
+            for aula in aulas
+        ],
+    }
+    (folder / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    for aula in aulas:
+        payload = {
+            "subject": subject["id"],
+            "name": subject["name"],
+            "aula": aula["n"],
+            "slug": aula["slug"],
+            "title": aula["title"],
+            "questions": [public_question(q) for q in aula["questions"]],
+        }
+        (folder / f"aula-{aula['slug']}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
+
+def file_list() -> list[str]:
+    files = []
+    for path in sorted(PUBLIC.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(PUBLIC).as_posix()
+        if rel in {"sw.js", "version.js", "data/precache.json", "data/relatorio.json"}:
+            continue
+        files.append(rel)
+    return files
+
+
+def write_version_and_sw(template: str) -> str:
+    digest = hashlib.sha256()
+    for rel in file_list():
+        digest.update(rel.encode())
+        digest.update((PUBLIC / rel).read_bytes())
+    version = digest.hexdigest()[:16]
+    files = file_list()
+    for extra in ("index.html", "manifest.json", "version.js"):
+        if extra not in files:
+            files.append(extra)
+    precache = {"version": version, "files": files}
+    (DATA / "precache.json").write_text(
+        json.dumps(precache, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (PUBLIC / "version.js").write_text(
+        f"self.PORFARREV_VERSION={json.dumps(version)};\n",
+        encoding="utf-8",
+    )
+    sw = template.replace("__CACHE_VERSION__", version)
+    (PUBLIC / "sw.js").write_text(sw, encoding="utf-8")
+    return version
+
+
+SHELL_FILES = [
+    "index.html",
+    "manifest.webmanifest",
+    "css/app.css",
+    "js/app.js",
+    "icons/icon-192.png",
+    "icons/icon-512.png",
+    "icons/icon-maskable-192.png",
+    "icons/icon-maskable-512.png",
+    "icons/apple-touch-icon.png",
+]
+
+
+def main() -> int:
+    reports = []
+    ok = True
+    for subject in SUBJECTS:
+        aulas, report = parse_file(subject)
+        write_subject(subject, aulas)
+        reports.append(report)
+        print(
+            f"{subject['name']}: cabeçalhos {report['headerCount']}, "
+            f"extraídas {report['parsed']}, pontuáveis {report['scorable']}, "
+            f"imagens {report['imageOnly']}, texto-base {report['withTextoBase']}, "
+            f"texto-base sem origem {report['unresolvedTexto']}, "
+            f"sem comentário {report['missingComment']}, "
+            f"anomalias {report['anomalyCount']}, falhas {len(report['failures'])}"
+        )
+        for aula in report["aulas"]:
+            extra = ""
+            if aula["reasons"]:
+                extra = " | " + ", ".join(f"{k}={v}" for k, v in sorted(aula["reasons"].items()))
+            print(
+                f"  Aula {aula['n']:02d} {aula['title']}: {aula['count']} questões, "
+                f"{aula['scorable']} pontuáveis{extra}"
+            )
+        if report["parsed"] != report["expected"] or report["parsed"] != report["headerCount"]:
+            ok = False
+        if report["failures"]:
+            ok = False
+    (DATA / "relatorio.json").write_text(
+        json.dumps(reports, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    # Assertions on known items, so a format drift fails the script.
+    farm = json.loads((DATA / "farmacia" / "aula-00.json").read_text(encoding="utf-8"))
+    q1 = farm["questions"][0]
+    assert q1["n"] == 1 and q1["gabarito"] == "E" and len(q1["alternatives"]) == 5, q1["id"]
+    q4 = next(q for q in farm["questions"] if q["n"] == 4)
+    assert q4["scorable"] is False and q4["comment"], q4["gabaritoRaw"]
+    port = json.loads((DATA / "portugues" / "aula-00.json").read_text(encoding="utf-8"))
+    q3 = next(q for q in port["questions"] if q["n"] == 3)
+    assert q3["type"] == "ce" and q3["gabarito"] == "ERRADO", q3
+    aula1 = json.loads((DATA / "portugues" / "aula-01.json").read_text(encoding="utf-8"))
+    q81 = next(q for q in aula1["questions"] if q["n"] == 81)
+    assert q81.get("textoBase") and "140 toques" in q81["textoBase"]["text"], "texto-base"
+    q21 = next(q for q in aula1["questions"] if q["n"] == 21)
+    assert q21["imageOnly"] and q21["scorable"] is False, q21
+    if not ok:
+        print("ERRO: contagem ou falha de parse.", file=sys.stderr)
+        return 1
+    template_path = ROOT / "scripts" / "sw.template.js"
+    if template_path.exists():
+        version = write_version_and_sw(template_path.read_text(encoding="utf-8"))
+        print(f"Service worker {version}")
+    print("Parse ok.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

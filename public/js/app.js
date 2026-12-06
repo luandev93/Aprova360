@@ -1,0 +1,761 @@
+const STORAGE_KEY = "porfarrev-progress-v1";
+const FILTER_KEY = "porfarrev-filter";
+const SUBJECTS = [
+  { id: "farmacia", name: "Farmácia" },
+  { id: "portugues", name: "Português" },
+];
+
+const state = loadState();
+const memory = new Map();
+let slide = "next";
+let touch = null;
+let deferredPrompt = null;
+
+const main = document.querySelector("#conteudo");
+const dialog = document.querySelector("#dialog");
+const installBtn = document.querySelector("#install");
+const themeBtn = document.querySelector("#theme");
+
+function loadState() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "");
+    if (!data || typeof data !== "object") throw new Error("vazio");
+    data.v = 1;
+    data.answers = data.answers && typeof data.answers === "object" ? data.answers : {};
+    data.last = data.last && typeof data.last === "object" ? data.last : {};
+    return data;
+  } catch (error) {
+    return { v: 1, theme: null, answers: {}, last: {} };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function formatInt(value) {
+  return new Intl.NumberFormat("pt-BR").format(value);
+}
+
+function formatPct(value) {
+  if (value == null) return "—";
+  return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 0 }).format(value);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+}
+
+function unescapeMd(value) {
+  return String(value).replace(/\\([\\`*_{}\[\]()#+\-.!|])/g, "$1");
+}
+
+function inlineHtml(value) {
+  let html = escapeHtml(unescapeMd(value));
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+  return html.replace(/\n/g, "<br>");
+}
+
+function isTable(block) {
+  const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (lines.length < 2) return false;
+  const pipes = lines.filter((line) => line.includes("|"));
+  return pipes.length >= 2 && pipes.length >= lines.length - 1;
+}
+
+function tableHtml(block) {
+  const rows = block
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !/^\|?\s*:?-{3,}/.test(line));
+  const body = rows.map((line) => {
+    const cells = line.replace(/^\|/, "").replace(/\|$/, "").split("|");
+    const tag = /---/.test(line) ? "th" : "td";
+    return `<tr>${cells.map((cell) => `<${tag}>${inlineHtml(cell.trim())}</${tag}>`).join("")}</tr>`;
+  }).join("");
+  return `<table class="md">${body}</table>`;
+}
+
+function richHtml(text) {
+  if (!text) return "";
+  return String(text).split(/\n{2,}/).map((block) => {
+    if (isTable(block)) return tableHtml(block);
+    return `<p>${inlineHtml(block)}</p>`;
+  }).join("");
+}
+
+const TIP_RE = /\b(macetes?|dicas?|atenção|cuidado|lembrem-se|lembre-se|pegadinhas?|mnem[oô]nicos?)\b/i;
+
+function commentHtml(text) {
+  if (!text) return "<p>Esta questão não traz comentário no material.</p>";
+  return String(text).split(/\n{2,}/).map((block) => {
+    const lines = block.split("\n");
+    let html = "";
+    let buffer = [];
+    let tipping = false;
+    const flush = () => {
+      if (!buffer.length) return;
+      const chunk = buffer.join("\n");
+      if (tipping) {
+        const label = (chunk.match(TIP_RE) || ["", ""])[1];
+        html += `<aside class="tip"><span class="tip-label">${escapeHtml(label)}</span>${richHtml(chunk)}</aside>`;
+      } else if (isTable(chunk)) {
+        html += tableHtml(chunk);
+      } else {
+        html += `<p>${inlineHtml(chunk)}</p>`;
+      }
+      buffer = [];
+    };
+    lines.forEach((line) => {
+      const tip = TIP_RE.test(line);
+      if (buffer.length && tip !== tipping) flush();
+      tipping = tip;
+      buffer.push(line);
+    });
+    flush();
+    return html;
+  }).join("");
+}
+
+async function loadJson(path) {
+  if (memory.has(path)) return memory.get(path);
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(path);
+  const data = await response.json();
+  memory.set(path, data);
+  return data;
+}
+
+function subjectIndex(id) {
+  return loadJson(`data/${id}/index.json`);
+}
+
+function aulaData(subject, slug) {
+  return loadJson(`data/${subject}/aula-${slug}.json`);
+}
+
+function answerOf(id) {
+  return state.answers[id] || null;
+}
+
+function isDone(record) {
+  return Boolean(record && (record.choice || record.revealed));
+}
+
+function tally(prefix, total) {
+  let done = 0;
+  let correct = 0;
+  let wrong = 0;
+  let graded = 0;
+  Object.entries(state.answers).forEach(([id, record]) => {
+    if (!id.startsWith(prefix)) return;
+    if (isDone(record)) done += 1;
+    if (record.scorable && record.choice) {
+      graded += 1;
+      if (record.correct) correct += 1;
+      else wrong += 1;
+    }
+  });
+  return {
+    done,
+    total,
+    correct,
+    wrong,
+    graded,
+    accuracy: graded ? correct / graded : null,
+    pending: Math.max(total - done, 0),
+  };
+}
+
+function sumAulas(index) {
+  return index.aulas.reduce((sum, aula) => sum + aula.count, 0);
+}
+
+function filterMode() {
+  return sessionStorage.getItem(FILTER_KEY) || "todas";
+}
+
+function visibleQuestions(questions) {
+  const mode = filterMode();
+  return questions.filter((question) => {
+    const record = answerOf(question.id);
+    if (mode === "abertas") return !isDone(record);
+    if (mode === "erros") return record && record.correct === false;
+    return true;
+  });
+}
+
+function parseRoute() {
+  const parts = (location.hash.replace(/^#/, "") || "/").split("/").filter(Boolean);
+  if (!parts.length) return { name: "home" };
+  if (parts[0] === "painel") return { name: "painel" };
+  if (SUBJECTS.some((subject) => subject.id === parts[0])) {
+    if (!parts[1]) return { name: "subject", subject: parts[0] };
+    return {
+      name: "quiz",
+      subject: parts[0],
+      aula: parts[1],
+      n: parts[2] ? Number(parts[2]) : null,
+    };
+  }
+  return { name: "home" };
+}
+
+function goHash(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+function bar(percent, label) {
+  const width = Math.max(0, Math.min(100, percent || 0));
+  return `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}" aria-label="${escapeHtml(label)}"><i style="width:${width}%"></i></div>`;
+}
+
+function renderHome(indexes) {
+  const cards = SUBJECTS.map((subject) => {
+    const index = indexes[subject.id];
+    const total = sumAulas(index);
+    const stats = tally(`${subject.id}:`, total);
+    const last = state.last[subject.id];
+    const href = last ? `#/${subject.id}/${last.aula}/${last.n}` : `#/${subject.id}`;
+    const label = last ? "Continuar" : "Abrir aulas";
+    return `<article class="card ${subject.id === "farmacia" ? "farm" : "port"}">
+      <p class="eyebrow">${escapeHtml(subject.name)}</p>
+      <h2>${escapeHtml(subject.name)}</h2>
+      <p class="meta">${formatInt(index.aulas.length)} aulas · ${formatInt(total)} questões</p>
+      ${bar(total ? (stats.done / total) * 100 : 0, `Progresso em ${subject.name}`)}
+      <p class="meta">${formatInt(stats.done)} estudadas · acurácia ${formatPct(stats.accuracy)}</p>
+      <div class="actions">
+        <a class="primary" href="${href}">${label}</a>
+        <a class="ghost text-btn" href="#/${subject.id}">Ver aulas</a>
+      </div>
+    </article>`;
+  }).join("");
+  const grandTotal = SUBJECTS.reduce((sum, subject) => sum + sumAulas(indexes[subject.id]), 0);
+  const grand = tally("", grandTotal);
+  main.innerHTML = `<section class="hero">
+      <p class="eyebrow">Concursos públicos</p>
+      <h1>PorFarRev</h1>
+      <p class="lede">Farmácia e Português, uma questão por vez. O progresso fica neste aparelho.</p>
+    </section>
+    <div class="stats-row">
+      <div class="stat"><b>${formatInt(grand.done)}</b><span>estudadas</span></div>
+      <div class="stat"><b>${formatPct(grand.accuracy)}</b><span>acurácia</span></div>
+      <div class="stat"><b>${formatInt(grand.wrong)}</b><span>erros</span></div>
+    </div>
+    <div class="subject-grid">${cards}</div>
+    <div class="section-head"><h2>Painel</h2><a href="#/painel">Abrir</a></div>
+    <div class="actions">
+      <button type="button" class="ghost" id="export">Exportar progresso</button>
+      <button type="button" class="ghost" id="import">Importar progresso</button>
+    </div>`;
+  document.querySelector("#export").addEventListener("click", exportProgress);
+  document.querySelector("#import").addEventListener("click", importProgress);
+}
+
+function renderSubject(index) {
+  const subject = SUBJECTS.find((item) => item.id === index.id);
+  main.innerHTML = `<p class="crumbs"><a href="#/">Início</a> · ${escapeHtml(subject.name)}</p>
+    <div class="section-head"><h2>${escapeHtml(subject.name)}</h2></div>
+    <input class="search" id="busca" type="search" placeholder="Buscar aula" aria-label="Buscar aula">
+    <div id="aulas"></div>`;
+  const box = document.querySelector("#aulas");
+  const draw = () => {
+    const query = document.querySelector("#busca").value.trim().toLocaleLowerCase("pt-BR");
+    box.innerHTML = index.aulas.filter((aula) => {
+      const hay = `${aula.n} ${aula.title}`.toLocaleLowerCase("pt-BR");
+      return !query || hay.includes(query);
+    }).map((aula) => {
+      const stats = tally(`${index.id}:${aula.slug}:`, aula.count);
+      const disabled = aula.count === 0;
+      const href = disabled ? "#/" : `#/${index.id}/${aula.slug}`;
+      return `<a class="aula${disabled ? " disabled" : ""}" href="${href}">
+        <span class="num">${String(aula.n).padStart(2, "0")}</span>
+        <strong>${escapeHtml(aula.title)}</strong>
+        <span class="meta">${disabled ? "Sem questões no material" : `${formatInt(stats.done)}/${formatInt(aula.count)} · ${formatPct(stats.accuracy)}`}</span>
+        <span class="wide">${bar(aula.count ? (stats.done / aula.count) * 100 : 0, aula.title)}</span>
+      </a>`;
+    }).join("") || `<p class="empty">Nenhuma aula com esse nome.</p>`;
+  };
+  document.querySelector("#busca").addEventListener("input", draw);
+  draw();
+}
+
+function renderPainel(indexes) {
+  const blocks = SUBJECTS.map((subject) => {
+    const index = indexes[subject.id];
+    const total = sumAulas(index);
+    const stats = tally(`${subject.id}:`, total);
+    const rows = index.aulas.map((aula) => {
+      const aulaStats = tally(`${subject.id}:${aula.slug}:`, aula.count);
+      const href = aula.count ? `#/${subject.id}/${aula.slug}` : "#/painel";
+      return `<a class="row ${subject.id === "portugues" ? "port" : ""}" href="${href}">
+        <strong>${String(aula.n).padStart(2, "0")} · ${escapeHtml(aula.title)}</strong>
+        <span>${formatInt(aulaStats.done)}/${formatInt(aula.count)}</span>
+        <span class="wide">${bar(aula.count ? (aulaStats.done / aula.count) * 100 : 0, aula.title)}</span>
+      </a>`;
+    }).join("");
+    return `<section class="panel" style="padding:16px">
+      <p class="eyebrow">${escapeHtml(subject.name)}</p>
+      <h2 style="font-family:var(--serif);margin:0 0 8px">${formatInt(stats.done)} de ${formatInt(total)}</h2>
+      <p class="meta">Acurácia ${formatPct(stats.accuracy)} · ${formatInt(stats.wrong)} erros · ${formatInt(stats.pending)} em aberto</p>
+      ${bar(total ? (stats.done / total) * 100 : 0, subject.name)}
+      <div class="dash-list">${rows}</div>
+    </section>`;
+  }).join("");
+  const grandTotal = SUBJECTS.reduce((sum, subject) => sum + sumAulas(indexes[subject.id]), 0);
+  const grand = tally("", grandTotal);
+  main.innerHTML = `<p class="crumbs"><a href="#/">Início</a> · Painel</p>
+    <div class="section-head"><h2>Painel</h2></div>
+    <div class="stats-row">
+      <div class="stat"><b>${formatInt(grand.done)}</b><span>estudadas</span></div>
+      <div class="stat"><b>${formatPct(grand.accuracy)}</b><span>acurácia</span></div>
+      <div class="stat"><b>${formatInt(grand.correct)}</b><span>acertos</span></div>
+    </div>
+    <p class="meta">${formatInt(grand.wrong)} erros · ${formatInt(grand.pending)} ainda não estudadas · ${formatInt(grandTotal)} no material</p>
+    <div class="dash-grid">${blocks}</div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="ghost" id="export">Exportar progresso</button>
+      <button type="button" class="ghost" id="import">Importar progresso</button>
+    </div>`;
+  document.querySelector("#export").addEventListener("click", exportProgress);
+  document.querySelector("#import").addEventListener("click", importProgress);
+}
+
+function optionButton(question, alt, record) {
+  const picked = record && record.choice === alt.id;
+  const show = record && (record.choice || record.revealed);
+  const classes = ["opt"];
+  if (picked) classes.push("is-picked");
+  if (show && question.scorable && alt.id === question.gabarito) classes.push("is-right");
+  if (show && question.scorable && picked && record.correct === false) classes.push("is-wrong");
+  const text = alt.text ? `<span class="otxt">${inlineHtml(alt.text)}</span>` : "";
+  const pressed = picked ? "true" : "false";
+  return `<button type="button" class="${classes.join(" ")}" data-choice="${escapeHtml(alt.id)}" aria-pressed="${pressed}" ${show ? "disabled" : ""}>
+    <span class="lid">${escapeHtml(alt.id === "CERTO" ? "C" : alt.id === "ERRADO" ? "E" : alt.id)}</span>
+    ${text || (alt.id === "CERTO" || alt.id === "ERRADO" ? `<span class="otxt">${escapeHtml(alt.text || alt.id)}</span>` : "")}
+  </button>`;
+}
+
+function resultBlock(question, record) {
+  if (!record || (!record.choice && !record.revealed)) {
+    if (!question.scorable) {
+      return `<div class="actions"><button type="button" class="primary" id="reveal">Ver gabarito e comentário</button></div>`;
+    }
+    return "";
+  }
+  let title = "Registrada";
+  if (question.scorable && record.correct === true) title = "Certa";
+  if (question.scorable && record.correct === false) title = "Incorreta";
+  if (!question.scorable) title = "Sem pontuação";
+  return `<div class="result" aria-live="polite">
+    <h2 tabindex="-1" id="result-title">${title}</h2>
+    <div class="gab"><span class="eyebrow">Gabarito</span><br><b>${escapeHtml(question.gabaritoRaw || "—")}</b></div>
+    <div class="comment">${commentHtml(question.comment)}</div>
+    <div class="actions">
+      <button type="button" class="text-btn" id="retry">Responder de novo</button>
+    </div>
+  </div>`;
+}
+
+function renderQuiz(pack, route) {
+  const questions = pack.questions;
+  const list = visibleQuestions(questions);
+  const subject = SUBJECTS.find((item) => item.id === route.subject);
+  const aula = pack;
+  if (!list.length) {
+    main.innerHTML = quizChrome(subject, aula, questions) + `<p class="empty">Nenhuma questão neste filtro.</p>`;
+    bindQuizChrome(route, questions);
+    return;
+  }
+  let index = 0;
+  if (route.n) {
+    const found = list.findIndex((question) => question.n === route.n);
+    index = found >= 0 ? found : 0;
+  }
+  const question = list[index];
+  if (route.n !== question.n) {
+    history.replaceState(null, "", `#/${route.subject}/${route.aula}/${question.n}`);
+  }
+  const record = answerOf(question.id);
+  const slideClass = slide === "prev" ? "slide-prev" : "slide-next";
+  const statement = question.imageOnly
+    ? `<p class="image-note">${escapeHtml(question.imageNote || question.statement)}</p>`
+    : `<div class="statement">${richHtml(question.statement)}</div>`;
+  const base = question.textoBase
+    ? `<details class="texto" open><summary>Texto-base · Questão ${question.textoBase.questao}</summary><div class="texto-body">${richHtml(question.textoBase.text)}</div></details>`
+    : "";
+  main.innerHTML = `${quizChrome(subject, aula, questions)}
+    <article class="qcard ${slideClass}" id="card">
+      <p class="q-kicker"><span>Questão ${question.n} de ${questions.length}</span><span>${index + 1}/${list.length} no filtro</span></p>
+      <h2 class="q-title" id="q-title" tabindex="-1">${escapeHtml(question.source || subject.name)}</h2>
+      ${base}
+      ${statement}
+      <div class="options" role="group" aria-label="Alternativas">
+        ${question.alternatives.map((alt) => optionButton(question, alt, record)).join("")}
+      </div>
+      ${resultBlock(question, record)}
+    </article>
+    <div class="nav">
+      <button type="button" class="nav-btn" id="prev" ${index === 0 ? "disabled" : ""}>Anterior</button>
+      <button type="button" class="nav-btn" id="jump">Ir para</button>
+      <button type="button" class="nav-btn" id="next" ${index === list.length - 1 ? "disabled" : ""}>Próxima</button>
+    </div>`;
+  const focusTarget = document.querySelector("#result-title") || document.querySelector("#q-title");
+  focusTarget?.focus({ preventScroll: true });
+  bindQuizChrome(route, questions);
+  document.querySelectorAll(".opt").forEach((button) => {
+    button.addEventListener("click", () => choose(question, button.dataset.choice, route));
+  });
+  const reveal = document.querySelector("#reveal");
+  if (reveal) reveal.addEventListener("click", () => revealOnly(question, route));
+  const retry = document.querySelector("#retry");
+  if (retry) retry.addEventListener("click", () => retryQuestion(question, route));
+  document.querySelector("#prev").addEventListener("click", () => move(list, index, -1, route));
+  document.querySelector("#next").addEventListener("click", () => move(list, index, 1, route));
+  document.querySelector("#jump").addEventListener("click", () => openJump(list, question, route));
+  const card = document.querySelector("#card");
+  card.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    touch = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  card.addEventListener("touchend", (event) => {
+    if (!touch) return;
+    const dx = event.changedTouches[0].clientX - touch.x;
+    const dy = event.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    move(list, index, dx < 0 ? 1 : -1, route);
+  }, { passive: true });
+}
+
+function quizChrome(subject, aula, questions) {
+  const stats = tally(`${subject.id}:${aula.slug}:`, questions.length);
+  const mode = filterMode();
+  const chip = (id, label) => `<button type="button" class="chip" data-filter="${id}" aria-pressed="${mode === id}">${label}</button>`;
+  return `<div class="quiz-head">
+    <p class="crumbs"><a href="#/">Início</a> · <a href="#/${subject.id}">${escapeHtml(subject.name)}</a></p>
+    <h1>Aula ${String(aula.aula).padStart(2, "0")} · ${escapeHtml(aula.title)}</h1>
+    ${bar(questions.length ? (stats.done / questions.length) * 100 : 0, "Progresso da aula")}
+    <p class="meta">${formatInt(stats.done)}/${formatInt(questions.length)} · acurácia ${formatPct(stats.accuracy)}</p>
+    <div class="filters" role="group" aria-label="Filtro">
+      ${chip("todas", "Todas")}
+      ${chip("abertas", "Não respondidas")}
+      ${chip("erros", "Só erros")}
+    </div>
+    <div class="actions">
+      <button type="button" class="text-btn" id="reset">Zerar esta aula</button>
+    </div>
+  </div>`;
+}
+
+function bindQuizChrome(route, questions) {
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      sessionStorage.setItem(FILTER_KEY, button.dataset.filter);
+      slide = "next";
+      render();
+    });
+  });
+  const reset = document.querySelector("#reset");
+  if (reset) {
+    reset.addEventListener("click", () => confirmReset(route, questions.length));
+  }
+}
+
+function move(list, index, delta, route) {
+  const next = list[index + delta];
+  if (!next) return;
+  slide = delta > 0 ? "next" : "prev";
+  goHash(`#/${route.subject}/${route.aula}/${next.n}`);
+}
+
+async function choose(question, choice, route) {
+  const record = answerOf(question.id);
+  if (record && (record.choice || record.revealed)) return;
+  const correct = question.scorable ? choice === question.gabarito : null;
+  state.answers[question.id] = {
+    choice,
+    correct,
+    scorable: Boolean(question.scorable),
+    at: Date.now(),
+  };
+  state.last[route.subject] = { aula: route.aula, n: question.n };
+  saveState();
+  slide = "next";
+  await render();
+  if (correct === true) celebrate();
+}
+
+function revealOnly(question, route) {
+  state.answers[question.id] = {
+    choice: null,
+    correct: null,
+    scorable: false,
+    revealed: true,
+    at: Date.now(),
+  };
+  state.last[route.subject] = { aula: route.aula, n: question.n };
+  saveState();
+  render();
+}
+
+function retryQuestion(question) {
+  delete state.answers[question.id];
+  saveState();
+  render();
+}
+
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.querySelector("#confetti");
+  const colors = ["#0f6b56", "#e3b15a", "#8d3d32", "#f4efe4", "#1c6b9a"];
+  for (let i = 0; i < 18; i += 1) {
+    const piece = document.createElement("i");
+    piece.style.setProperty("--x", `${20 + Math.random() * 60}%`);
+    piece.style.setProperty("--r", `${Math.random() * 80 - 40}deg`);
+    piece.style.setProperty("--c", colors[i % colors.length]);
+    root.appendChild(piece);
+    setTimeout(() => piece.remove(), 900);
+  }
+}
+
+function openJump(list, current, route) {
+  const buttons = list.map((question) => {
+    const record = answerOf(question.id);
+    const klass = [
+      question.n === current.n ? "now" : "",
+      record && record.correct === true ? "ok" : "",
+      record && record.correct === false ? "bad" : "",
+    ].filter(Boolean).join(" ");
+    return `<button type="button" class="${klass}" data-n="${question.n}">${question.n}</button>`;
+  }).join("");
+  dialog.innerHTML = `<h2>Ir para a questão</h2>
+    <form method="dialog" id="jump-form">
+      <label>Número <input class="search" id="jump-num" inputmode="numeric" value="${current.n}"></label>
+      <div class="jump-grid">${buttons}</div>
+      <div class="actions">
+        <button type="submit" class="ghost" value="cancel">Fechar</button>
+        <button type="submit" class="primary" value="go">Ir</button>
+      </div>
+    </form>`;
+  dialog.showModal();
+  dialog.querySelectorAll("[data-n]").forEach((button) => {
+    button.addEventListener("click", () => {
+      slide = button.dataset.n > current.n ? "next" : "prev";
+      dialog.close();
+      goHash(`#/${route.subject}/${route.aula}/${button.dataset.n}`);
+    });
+  });
+  dialog.querySelector("#jump-form").addEventListener("submit", (event) => {
+    if (event.submitter && event.submitter.value !== "go") return;
+    const number = Number(dialog.querySelector("#jump-num").value);
+    if (list.some((question) => question.n === number)) {
+      slide = number >= current.n ? "next" : "prev";
+      goHash(`#/${route.subject}/${route.aula}/${number}`);
+    }
+  });
+}
+
+function confirmReset(route, total) {
+  dialog.innerHTML = `<h2>Zerar esta aula?</h2>
+    <p>As respostas das ${formatInt(total)} questões desta aula saem deste aparelho.</p>
+    <form method="dialog" class="actions">
+      <button type="submit" class="ghost" value="cancel">Cancelar</button>
+      <button type="submit" class="danger" value="ok">Zerar</button>
+    </form>`;
+  dialog.showModal();
+  dialog.querySelector("form").addEventListener("close", () => {});
+  dialog.addEventListener("close", function onClose() {
+    dialog.removeEventListener("close", onClose);
+    if (dialog.returnValue !== "ok") return;
+    const prefix = `${route.subject}:${route.aula}:`;
+    Object.keys(state.answers).forEach((id) => {
+      if (id.startsWith(prefix)) delete state.answers[id];
+    });
+    saveState();
+    render();
+  }, { once: true });
+}
+
+function exportProgress() {
+  const payload = {
+    app: "PorFarRev",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    answers: state.answers,
+    last: state.last,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "porfarrev-progresso.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json,.json";
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch (error) {
+      showNote("Não foi possível ler o arquivo.");
+      return;
+    }
+    if (!data || data.app !== "PorFarRev" || !data.answers || typeof data.answers !== "object") {
+      showNote("Este arquivo não é um progresso do PorFarRev.");
+      return;
+    }
+    dialog.innerHTML = `<h2>Substituir o progresso deste aparelho?</h2>
+      <p>O arquivo traz ${formatInt(Object.keys(data.answers).length)} respostas.</p>
+      <form method="dialog" class="actions">
+        <button type="submit" class="ghost" value="cancel">Cancelar</button>
+        <button type="submit" class="primary" value="ok">Importar</button>
+      </form>`;
+    dialog.showModal();
+    dialog.addEventListener("close", function onClose() {
+      dialog.removeEventListener("close", onClose);
+      if (dialog.returnValue !== "ok") return;
+      state.answers = data.answers;
+      state.last = data.last && typeof data.last === "object" ? data.last : state.last;
+      saveState();
+      render();
+    }, { once: true });
+  });
+  input.click();
+}
+
+function showNote(message) {
+  dialog.innerHTML = `<h2>PorFarRev</h2><p>${escapeHtml(message)}</p>
+    <form method="dialog"><button type="submit" class="primary" value="ok">Ok</button></form>`;
+  dialog.showModal();
+}
+
+function clearConfetti() {
+  document.querySelector("#confetti").replaceChildren();
+}
+
+async function render() {
+  clearConfetti();
+  const route = parseRoute();
+  window.scrollTo(0, 0);
+  main.innerHTML = `<p class="meta">Carregando…</p>`;
+  try {
+    if (route.name === "home" || route.name === "painel") {
+      const indexes = {};
+      await Promise.all(SUBJECTS.map(async (subject) => {
+        indexes[subject.id] = await subjectIndex(subject.id);
+      }));
+      if (route.name === "painel") renderPainel(indexes);
+      else renderHome(indexes);
+      return;
+    }
+    if (route.name === "subject") {
+      renderSubject(await subjectIndex(route.subject));
+      return;
+    }
+    const pack = await aulaData(route.subject, route.aula);
+    renderQuiz(pack, route);
+  } catch (error) {
+    main.innerHTML = `<p class="empty">Não foi possível abrir esta parte. Volte ao <a href="#/">início</a>.</p>`;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  state.theme = theme;
+  saveState();
+  themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  themeBtn.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "dark" ? "#121614" : "#0e3b34";
+}
+
+function installedApp() {
+  return matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function isIos() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+function updateInstall() {
+  if (installedApp()) {
+    installBtn.hidden = true;
+    return;
+  }
+  if (deferredPrompt) {
+    installBtn.hidden = false;
+    installBtn.dataset.mode = "native";
+    return;
+  }
+  if (isIos()) {
+    installBtn.hidden = false;
+    installBtn.dataset.mode = "ios";
+    return;
+  }
+  installBtn.hidden = true;
+}
+
+installBtn.addEventListener("click", async () => {
+  if (installBtn.dataset.mode === "native" && deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    updateInstall();
+    return;
+  }
+  showNote("No Safari: Compartilhar > Adicionar à Tela de Início.");
+});
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  updateInstall();
+});
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  updateInstall();
+});
+
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.target.matches("input, textarea")) return;
+  if (dialog.open) return;
+  const route = parseRoute();
+  if (route.name !== "quiz") return;
+  if (event.key === "ArrowRight") document.querySelector("#next")?.click();
+  if (event.key === "ArrowLeft") document.querySelector("#prev")?.click();
+});
+
+window.addEventListener("hashchange", () => {
+  clearConfetti();
+  render();
+});
+
+applyTheme(document.documentElement.dataset.theme || "light");
+updateInstall();
+render();
+
+if ("serviceWorker" in navigator) {
+  const version = self.PORFARREV_VERSION || "dev";
+  navigator.serviceWorker.register(`sw.js?v=${encodeURIComponent(version)}`).catch(() => {});
+}
