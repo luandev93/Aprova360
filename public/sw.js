@@ -1,5 +1,5 @@
 /* PorFarRev service worker. Cache version is stamped by scripts/parse_questions.py. */
-const CACHE = "porfarrev-e04c7d32bc3f4e80";
+const CACHE = "porfarrev-8d5368f86fc45878";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope);
