@@ -16,16 +16,39 @@ const dialog = document.querySelector("#dialog");
 const installBtn = document.querySelector("#install");
 const themeBtn = document.querySelector("#theme");
 
+function emptyResume() {
+  return { current: null, byAula: {}, bySubject: {} };
+}
+
+function normalizeResume(data) {
+  const resume = data.resume && typeof data.resume === "object" ? data.resume : emptyResume();
+  resume.byAula = resume.byAula && typeof resume.byAula === "object" ? resume.byAula : {};
+  resume.bySubject = resume.bySubject && typeof resume.bySubject === "object" ? resume.bySubject : {};
+  const current = resume.current;
+  resume.current = current && current.subject && current.aula && current.n ? current : null;
+  if (data.last && typeof data.last === "object") {
+    Object.entries(data.last).forEach(([subject, info]) => {
+      if (!info || !info.aula || !info.n) return;
+      const key = `${subject}:${info.aula}`;
+      if (resume.byAula[key] == null) resume.byAula[key] = info.n;
+      if (!resume.bySubject[subject]) resume.bySubject[subject] = { aula: info.aula, n: info.n };
+      if (!resume.current) resume.current = { subject, aula: info.aula, n: info.n };
+    });
+  }
+  data.resume = resume;
+  data.last = data.last && typeof data.last === "object" ? data.last : {};
+  return data;
+}
+
 function loadState() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "");
     if (!data || typeof data !== "object") throw new Error("vazio");
     data.v = 1;
     data.answers = data.answers && typeof data.answers === "object" ? data.answers : {};
-    data.last = data.last && typeof data.last === "object" ? data.last : {};
-    return data;
+    return normalizeResume(data);
   } catch (error) {
-    return { v: 1, theme: null, answers: {}, last: {} };
+    return normalizeResume({ v: 1, theme: null, answers: {}, last: {} });
   }
 }
 
@@ -213,19 +236,74 @@ function goHash(hash) {
   else location.hash = hash;
 }
 
+function rememberPlace(subject, aula, n) {
+  const key = `${subject}:${aula}`;
+  const current = state.resume.current;
+  const same = state.resume.byAula[key] === n
+    && current
+    && current.subject === subject
+    && current.aula === aula
+    && current.n === n;
+  state.resume.byAula[key] = n;
+  state.resume.bySubject[subject] = { aula, n };
+  state.resume.current = { subject, aula, n };
+  state.last[subject] = { aula, n };
+  if (!same) saveState();
+}
+
+function pickResume(questions, route) {
+  const list = visibleQuestions(questions);
+  if (!list.length) return { mode: "empty", list };
+  const pending = list.find((question) => !isDone(answerOf(question.id)));
+  if (pending) return { mode: "question", n: pending.n, finished: false, list };
+  const lastN = Number(state.resume.byAula[`${route.subject}:${route.aula}`]);
+  if (lastN && list.some((question) => question.n === lastN)) {
+    return { mode: "question", n: lastN, finished: true, list };
+  }
+  return { mode: "complete", n: list[list.length - 1].n, first: list[0].n, list };
+}
+
 function bar(percent, label) {
   const width = Math.max(0, Math.min(100, percent || 0));
   return `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}" aria-label="${escapeHtml(label)}"><i style="width:${width}%"></i></div>`;
 }
 
-function renderHome(indexes) {
+function resumeDetail(picked) {
+  if (picked.mode === "question" && !picked.finished) return `Questão ${picked.n}`;
+  if (picked.mode === "question" && picked.finished) return `Aula concluída · questão ${picked.n}`;
+  if (picked.mode === "complete") return "Aula concluída";
+  return "Nada neste filtro";
+}
+
+async function renderHome(indexes, token) {
+  const current = state.resume.current;
+  let resumeBlock = "";
+  if (current && indexes[current.subject]) {
+    const aulaMeta = indexes[current.subject].aulas.find((aula) => aula.slug === current.aula);
+    const subjectName = SUBJECTS.find((item) => item.id === current.subject).name;
+    if (aulaMeta && aulaMeta.count) {
+      let detail = "Retomar a aula";
+      try {
+        const pack = await aulaData(current.subject, current.aula);
+        detail = resumeDetail(pickResume(pack.questions, { subject: current.subject, aula: current.aula }));
+      } catch (error) {
+        detail = "Retomar a aula";
+      }
+      resumeBlock = `<a class="resume-card" href="#/${current.subject}/${current.aula}">
+        <span class="eyebrow">Continuar de onde parei</span>
+        <strong>${escapeHtml(subjectName)} · Aula ${aulaMeta.slug}</strong>
+        <span>${escapeHtml(aulaMeta.title)}</span>
+        <span class="meta">${escapeHtml(detail)}</span>
+      </a>`;
+    }
+  }
   const cards = SUBJECTS.map((subject) => {
     const index = indexes[subject.id];
     const total = sumAulas(index);
     const stats = tally(`${subject.id}:`, total);
-    const last = state.last[subject.id];
-    const href = last ? `#/${subject.id}/${last.aula}/${last.n}` : `#/${subject.id}`;
-    const label = last ? "Continuar" : "Abrir aulas";
+    const place = state.resume.bySubject[subject.id];
+    const href = place ? `#/${subject.id}/${place.aula}` : `#/${subject.id}`;
+    const label = place ? "Continuar" : "Abrir aulas";
     return `<article class="card ${subject.id === "farmacia" ? "farm" : "port"}">
       <p class="eyebrow">${escapeHtml(subject.name)}</p>
       <h2>${escapeHtml(subject.name)}</h2>
@@ -240,11 +318,13 @@ function renderHome(indexes) {
   }).join("");
   const grandTotal = SUBJECTS.reduce((sum, subject) => sum + sumAulas(indexes[subject.id]), 0);
   const grand = tally("", grandTotal);
+  if (token != null && token !== renderToken) return;
   main.innerHTML = `<section class="hero">
       <p class="eyebrow">Concursos públicos</p>
       <h1>PorFarRev</h1>
       <p class="lede">Farmácia e Português, uma questão por vez. O progresso fica neste aparelho.</p>
     </section>
+    ${resumeBlock}
     <div class="stats-row">
       <div class="stat"><b>${formatInt(grand.done)}</b><span>estudadas</span></div>
       <div class="stat"><b>${formatPct(grand.accuracy)}</b><span>acurácia</span></div>
@@ -365,11 +445,42 @@ function resultBlock(question, record) {
   </div>`;
 }
 
+function renderComplete(subject, aula, questions, route, picked) {
+  const lastHref = `#/${route.subject}/${route.aula}/${picked.n}`;
+  const firstHref = `#/${route.subject}/${route.aula}/${picked.first}`;
+  main.innerHTML = `${quizChrome(subject, aula, questions)}
+    <article class="qcard">
+      <h2 class="q-title" tabindex="-1" id="q-title">Aula concluída</h2>
+      <p>Não há questão pendente neste filtro.</p>
+      <div class="actions">
+        <a class="primary" href="${lastHref}">Ver a última questão</a>
+        <a class="ghost text-btn" href="${firstHref}">Rever do início</a>
+      </div>
+    </article>`;
+  document.querySelector("#q-title").focus({ preventScroll: true });
+  bindQuizChrome(route, questions);
+}
+
 function renderQuiz(pack, route) {
   const questions = pack.questions;
-  const list = visibleQuestions(questions);
   const subject = SUBJECTS.find((item) => item.id === route.subject);
   const aula = pack;
+  let list = visibleQuestions(questions);
+  if (!route.n) {
+    const picked = pickResume(questions, route);
+    list = picked.list;
+    if (picked.mode === "empty") {
+      main.innerHTML = quizChrome(subject, aula, questions) + `<p class="empty">Nenhuma questão neste filtro.</p>`;
+      bindQuizChrome(route, questions);
+      return;
+    }
+    if (picked.mode === "complete") {
+      renderComplete(subject, aula, questions, route, picked);
+      return;
+    }
+    route = { ...route, n: picked.n };
+    history.replaceState(null, "", `#/${route.subject}/${route.aula}/${picked.n}`);
+  }
   if (!list.length) {
     main.innerHTML = quizChrome(subject, aula, questions) + `<p class="empty">Nenhuma questão neste filtro.</p>`;
     bindQuizChrome(route, questions);
@@ -421,6 +532,7 @@ function renderQuiz(pack, route) {
   document.querySelector("#prev").addEventListener("click", () => move(list, index, -1, route));
   document.querySelector("#next").addEventListener("click", () => move(list, index, 1, route));
   document.querySelector("#jump").addEventListener("click", () => openJump(list, question, route));
+  rememberPlace(route.subject, route.aula, question.n);
   const card = document.querySelector("#card");
   card.addEventListener("touchstart", (event) => {
     if (event.touches.length !== 1) return;
@@ -487,7 +599,6 @@ async function choose(question, choice, route) {
     scorable: Boolean(question.scorable),
     at: Date.now(),
   };
-  state.last[route.subject] = { aula: route.aula, n: question.n };
   saveState();
   slide = "next";
   await render();
@@ -502,7 +613,6 @@ function revealOnly(question, route) {
     revealed: true,
     at: Date.now(),
   };
-  state.last[route.subject] = { aula: route.aula, n: question.n };
   saveState();
   render();
 }
@@ -592,6 +702,7 @@ function exportProgress() {
     exportedAt: new Date().toISOString(),
     answers: state.answers,
     last: state.last,
+    resume: state.resume,
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -631,7 +742,9 @@ function importProgress() {
       dialog.removeEventListener("close", onClose);
       if (dialog.returnValue !== "ok") return;
       state.answers = data.answers;
-      state.last = data.last && typeof data.last === "object" ? data.last : state.last;
+      state.last = data.last && typeof data.last === "object" ? data.last : {};
+      state.resume = data.resume && typeof data.resume === "object" ? data.resume : emptyResume();
+      normalizeResume(state);
       saveState();
       render();
     }, { once: true });
@@ -649,7 +762,10 @@ function clearConfetti() {
   document.querySelector("#confetti").replaceChildren();
 }
 
+let renderToken = 0;
+
 async function render() {
+  const token = ++renderToken;
   clearConfetti();
   const route = parseRoute();
   window.scrollTo(0, 0);
@@ -660,8 +776,9 @@ async function render() {
       await Promise.all(SUBJECTS.map(async (subject) => {
         indexes[subject.id] = await subjectIndex(subject.id);
       }));
+      if (token !== renderToken) return;
       if (route.name === "painel") renderPainel(indexes);
-      else renderHome(indexes);
+      else await renderHome(indexes, token);
       return;
     }
     if (route.name === "subject") {

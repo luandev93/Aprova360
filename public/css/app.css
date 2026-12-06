@@ -184,6 +184,25 @@ main {
 }
 html[data-theme="dark"] .primary { background: var(--farm); color: var(--farm-ink); }
 .ghost, .text-btn { background: transparent; }
+.resume-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+}
+.resume-card .eyebrow { color: inherit; opacity: 0.72; }
+.resume-card strong { font-family: var(--serif); font-size: 1.35rem; letter-spacing: -0.02em; }
+.resume-card .meta { color: inherit; opacity: 0.8; }
+html[data-theme="dark"] .resume-card {
+  background: var(--farm);
+  color: var(--farm-ink);
+}
 .section-head {
   display: flex;
   justify-content: space-between;
