@@ -479,13 +479,15 @@
         "n": 28,
         "title": "Delineamento de Formas Farmacêuticas",
         "count": 24,
-        "scorable": 24,
+        "scorable": 23,
         "types": {
           "mc": 22,
           "image": 1,
           "ce": 1
         },
-        "reasons": {},
+        "reasons": {
+          "imagem": 1
+        },
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [
@@ -515,13 +517,15 @@
         "n": 30,
         "title": "Boas Práticas de Fabricação: Disposições Iniciais, Sistema da Qualidade, Pessoal, Instalações e Documentação",
         "count": 38,
-        "scorable": 38,
+        "scorable": 37,
         "types": {
           "mc": 21,
           "image": 1,
           "ce": 16
         },
-        "reasons": {},
+        "reasons": {
+          "imagem": 1
+        },
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -611,7 +615,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 1269,
+    "scorable": 1267,
     "unresolvedTexto": 0,
     "missingComment": 4,
     "anomalyCount": 0,
@@ -706,13 +710,14 @@
         "n": 4,
         "title": "Verbos (Tempos e Modos, Formas Nominais, Transitividade, Classificação)",
         "count": 138,
-        "scorable": 137,
+        "scorable": 135,
         "types": {
           "ce": 61,
           "mc": 75,
           "image": 2
         },
         "reasons": {
+          "imagem": 2,
           "nao_explicitado": 1,
           "letra_acrescentada": 1
         },
@@ -809,7 +814,7 @@
         "n": 9,
         "title": "Pontuação",
         "count": 150,
-        "scorable": 147,
+        "scorable": 145,
         "types": {
           "ce": 63,
           "open": 2,
@@ -817,7 +822,8 @@
           "mc": 82
         },
         "reasons": {
-          "nao_explicitado": 3
+          "nao_explicitado": 3,
+          "imagem": 2
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -909,7 +915,7 @@
         "n": 14,
         "title": "Tipologia Textual, Funções da Linguagem e Interpretação de Textos",
         "count": 223,
-        "scorable": 221,
+        "scorable": 219,
         "types": {
           "mc": 169,
           "ce": 51,
@@ -917,6 +923,7 @@
           "open": 1
         },
         "reasons": {
+          "imagem": 2,
           "nao_explicitado": 2
         },
         "unresolvedTexto": [],
@@ -955,11 +962,330 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 2047,
+    "scorable": 2041,
     "unresolvedTexto": 0,
     "missingComment": 0,
     "anomalyCount": 2,
     "imageOnly": 9,
     "withTextoBase": 91
+  },
+  {
+    "subject": "informatica",
+    "name": "Informática",
+    "source": "Informatica_Consolidado_Aulas_00-15.md",
+    "headerCount": 2740,
+    "parsed": 2740,
+    "expected": 2740,
+    "failures": [],
+    "aulas": [
+      {
+        "n": 0,
+        "title": "Internet – Parte 1 (Redes, Conexão, Web, Deep/Dark Web, IoT)",
+        "count": 105,
+        "scorable": 103,
+        "types": {
+          "ce": 53,
+          "mc": 52
+        },
+        "reasons": {
+          "nao_explicitado": 1,
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 1,
+        "title": "Internet – Parte 2 (Protocolos e Serviços, Modelo OSI, TCP/IP, VoIP)",
+        "count": 127,
+        "scorable": 126,
+        "types": {
+          "ce": 56,
+          "mc": 70,
+          "open": 1
+        },
+        "reasons": {
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Navegadores (Edge, Chrome, Internet Explorer, Firefox)",
+        "count": 431,
+        "scorable": 429,
+        "types": {
+          "mc": 338,
+          "ce": 91,
+          "open": 2
+        },
+        "reasons": {
+          "anulada": 1,
+          "sem_alternativas": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [
+          {
+            "n": 431,
+            "gabaritoRaw": "D",
+            "alts": [],
+            "type": "open",
+            "reason": "sem_alternativas"
+          }
+        ],
+        "anomalyCount": 1
+      },
+      {
+        "n": 3,
+        "title": "Correio Eletrônico (Outlook e Thunderbird)",
+        "count": 315,
+        "scorable": 314,
+        "types": {
+          "ce": 71,
+          "mc": 243,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 4,
+        "title": "Segurança da Informação – Princípios Básicos, Criptologia e Autenticidade",
+        "count": 58,
+        "scorable": 58,
+        "types": {
+          "ce": 13,
+          "mc": 45
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 5,
+        "title": "Segurança da Informação – Malwares, Ataques e Golpes",
+        "count": 128,
+        "scorable": 127,
+        "types": {
+          "mc": 95,
+          "ce": 33
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 6,
+        "title": "Segurança da Informação – Antimalwares, Firewall e Mecanismos de Segurança",
+        "count": 290,
+        "scorable": 289,
+        "types": {
+          "mc": 194,
+          "ce": 95,
+          "open": 1
+        },
+        "reasons": {
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 7,
+        "title": "Microsoft Excel",
+        "count": 225,
+        "scorable": 222,
+        "types": {
+          "mc": 212,
+          "image": 1,
+          "ce": 12
+        },
+        "reasons": {
+          "imagem": 1,
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 8,
+        "title": "LibreOffice Calc",
+        "count": 124,
+        "scorable": 124,
+        "types": {
+          "mc": 105,
+          "ce": 19
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 9,
+        "title": "Microsoft Word",
+        "count": 203,
+        "scorable": 201,
+        "types": {
+          "image": 1,
+          "mc": 192,
+          "ce": 9,
+          "open": 1
+        },
+        "reasons": {
+          "imagem": 1,
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 10,
+        "title": "LibreOffice Writer",
+        "count": 147,
+        "scorable": 146,
+        "types": {
+          "mc": 135,
+          "ce": 12
+        },
+        "reasons": {
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [
+          105
+        ],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 11,
+        "title": "Microsoft PowerPoint",
+        "count": 76,
+        "scorable": 73,
+        "types": {
+          "mc": 66,
+          "ce": 8,
+          "open": 1,
+          "image": 1
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 12,
+        "title": "LibreOffice Impress",
+        "count": 54,
+        "scorable": 54,
+        "types": {
+          "mc": 39,
+          "ce": 15
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 13,
+        "title": "Windows 10",
+        "count": 177,
+        "scorable": 177,
+        "types": {
+          "mc": 160,
+          "ce": 17
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 14,
+        "title": "Hardware",
+        "count": 227,
+        "scorable": 224,
+        "types": {
+          "mc": 169,
+          "ce": 57,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 15,
+        "title": "Software",
+        "count": 53,
+        "scorable": 53,
+        "types": {
+          "mc": 38,
+          "ce": 15
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      }
+    ],
+    "scorable": 2720,
+    "unresolvedTexto": 0,
+    "missingComment": 1,
+    "anomalyCount": 1,
+    "imageOnly": 3,
+    "withTextoBase": 1
   }
 ]

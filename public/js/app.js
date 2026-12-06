@@ -3,7 +3,12 @@ const FILTER_KEY = "porfarrev-filter";
 const SUBJECTS = [
   { id: "farmacia", name: "Farmácia" },
   { id: "portugues", name: "Português" },
+  { id: "informatica", name: "Informática" },
 ];
+
+function tone(id) {
+  return { farmacia: "farm", portugues: "port", informatica: "info" }[id] || "";
+}
 
 const state = loadState();
 const memory = new Map();
@@ -304,7 +309,7 @@ async function renderHome(indexes, token) {
     const place = state.resume.bySubject[subject.id];
     const href = place ? `#/${subject.id}/${place.aula}` : `#/${subject.id}`;
     const label = place ? "Continuar" : "Abrir aulas";
-    return `<article class="card ${subject.id === "farmacia" ? "farm" : "port"}">
+    return `<article class="card ${tone(subject.id)}">
       <p class="eyebrow">${escapeHtml(subject.name)}</p>
       <h2>${escapeHtml(subject.name)}</h2>
       <p class="meta">${formatInt(index.aulas.length)} aulas · ${formatInt(total)} questões</p>
@@ -322,7 +327,7 @@ async function renderHome(indexes, token) {
   main.innerHTML = `<section class="hero">
       <p class="eyebrow">Concursos públicos</p>
       <h1>PorFarRev</h1>
-      <p class="lede">Farmácia e Português, uma questão por vez. O progresso fica neste aparelho.</p>
+      <p class="lede">Farmácia, Português e Informática, uma questão por vez. O progresso fica neste aparelho.</p>
     </section>
     ${resumeBlock}
     <div class="stats-row">
@@ -376,7 +381,7 @@ function renderPainel(indexes) {
     const rows = index.aulas.map((aula) => {
       const aulaStats = tally(`${subject.id}:${aula.slug}:`, aula.count);
       const href = aula.count ? `#/${subject.id}/${aula.slug}` : "#/painel";
-      return `<a class="row ${subject.id === "portugues" ? "port" : ""}" href="${href}">
+      return `<a class="row ${tone(subject.id)}" href="${href}">
         <strong>${String(aula.n).padStart(2, "0")} · ${escapeHtml(aula.title)}</strong>
         <span>${formatInt(aulaStats.done)}/${formatInt(aula.count)}</span>
         <span class="wide">${bar(aula.count ? (aulaStats.done / aula.count) * 100 : 0, aula.title)}</span>

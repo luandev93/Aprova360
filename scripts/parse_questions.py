@@ -71,6 +71,30 @@ SUBJECTS = (
         "file": "Portugues_Consolidado_Aulas_00-16_9220.md",
         "expected": 2066,
     },
+    {
+        "id": "informatica",
+        "name": "Informática",
+        "file": "Informatica_Consolidado_Aulas_00-15.md",
+        "expected": 2740,
+        "expected_aulas": {
+            0: 105,
+            1: 127,
+            2: 431,
+            3: 315,
+            4: 58,
+            5: 128,
+            6: 290,
+            7: 225,
+            8: 124,
+            9: 203,
+            10: 147,
+            11: 76,
+            12: 54,
+            13: 177,
+            14: 227,
+            15: 53,
+        },
+    },
 )
 
 
@@ -195,7 +219,7 @@ def parse_gabarito(raw: str) -> dict:
             "reason": "anulada",
         }
     match = re.match(
-        r"^(?P<key>CERTO|ERRADO|CORRETO|INCORRETO|[A-E])\b(?P<rest>.*)$",
+        r"^(?P<key>CERT[AO]|ERRAD[AO]|CORRET[AO]|INCORRET[AO]|[A-E])\b(?P<rest>.*)$",
         text,
         re.IGNORECASE,
     )
@@ -217,9 +241,9 @@ def parse_gabarito(raw: str) -> dict:
     if rest.endswith(")") and rest.lower().startswith("conforme"):
         rest = rest[:-1].strip()
     note = rest or None
-    if key == "CORRETO":
+    if key in {"CERTO", "CERTA", "CORRETO", "CORRETA"}:
         norm = "CERTO"
-    elif key == "INCORRETO":
+    elif key in {"ERRADO", "ERRADA", "INCORRETO", "INCORRETA"}:
         norm = "ERRADO"
     else:
         norm = key
@@ -280,7 +304,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         comment = inline_comment
 
     gab = parse_gabarito(gab_raw)
-    word_key = bool(re.match(r"^(CERTO|ERRADO|CORRETO|INCORRETO)\b", gab_raw, re.IGNORECASE))
+    word_key = bool(re.match(r"^(CERT[AO]|ERRAD[AO]|CORRET[AO]|INCORRET[AO])\b", gab_raw, re.IGNORECASE))
     labeled = {letter.upper(): word.lower() for letter, word in CE_LABELED_RE.findall(body)}
     force_ce = labeled.get("C", "").startswith("cert") and labeled.get("E", "").startswith("errad")
     if force_ce:
@@ -386,6 +410,13 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         record["statement"] = image_note
         record["imageOnly"] = True
         record["type"] = "image"
+    if record["imageOnly"]:
+        # The statement is only the PDF note, so the item cannot be answered.
+        record["type"] = "image"
+        record["scorable"] = False
+        record["gabarito"] = None
+        record["alternatives"] = []
+        record["reason"] = record["reason"] or "imagem"
     return record
 
 
@@ -653,6 +684,16 @@ def main() -> int:
             ok = False
         if report["failures"]:
             ok = False
+        expected_aulas = subject.get("expected_aulas")
+        if expected_aulas:
+            got = {aula["n"]: aula["count"] for aula in report["aulas"]}
+            if got != expected_aulas:
+                ok = False
+                print(f"ERRO: contagem por aula de {subject['name']} não bate.", file=sys.stderr)
+                for number, count in sorted(expected_aulas.items()):
+                    actual = got.get(number)
+                    if actual != count:
+                        print(f"  aula {number:02d}: extraídas {actual}, esperado {count}", file=sys.stderr)
     (DATA / "relatorio.json").write_text(
         json.dumps(reports, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -671,6 +712,12 @@ def main() -> int:
     assert q81.get("textoBase") and "140 toques" in q81["textoBase"]["text"], "texto-base"
     q21 = next(q for q in aula1["questions"] if q["n"] == 21)
     assert q21["imageOnly"] and q21["scorable"] is False, q21
+    info06 = json.loads((DATA / "informatica" / "aula-06.json").read_text(encoding="utf-8"))
+    q99 = next(q for q in info06["questions"] if q["n"] == 99)
+    assert q99["type"] == "ce" and q99["gabarito"] == "ERRADO" and q99["scorable"], q99
+    info07 = json.loads((DATA / "informatica" / "aula-07.json").read_text(encoding="utf-8"))
+    qimg = next(q for q in info07["questions"] if q["n"] == 2)
+    assert qimg["imageOnly"] and qimg["scorable"] is False, qimg
     if not ok:
         print("ERRO: contagem ou falha de parse.", file=sys.stderr)
         return 1
