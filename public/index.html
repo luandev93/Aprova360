@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e3b34">
+  <meta name="description" content="PorFarRev — questões de Farmácia e Português para concursos públicos.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PorFarRev">
+  <title>PorFarRev</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}");
+      var theme = saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "dark" ? "#121614" : "#0e3b34";
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="#/"><span class="b1">Por</span><span class="b2">Far</span><span class="b3">Rev</span></a>
+    <span class="spacer"></span>
+    <button type="button" class="install-btn" id="install" hidden>Instalar app</button>
+    <button type="button" class="icon-btn" id="theme" aria-pressed="false" aria-label="Ativar modo escuro">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path>
+      </svg>
+    </button>
+  </header>
+  <main id="conteudo" tabindex="-1"></main>
+  <div id="confetti" aria-hidden="true"></div>
+  <dialog id="dialog"></dialog>
+  <script src="version.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

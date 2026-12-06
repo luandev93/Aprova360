@@ -1,0 +1,965 @@
+[
+  {
+    "subject": "farmacia",
+    "name": "Farmácia",
+    "source": "Farmacia_Consolidado_Aulas_00-35_4531.md",
+    "headerCount": 1292,
+    "parsed": 1292,
+    "expected": 1292,
+    "failures": [],
+    "aulas": [
+      {
+        "n": 0,
+        "title": "Farmacocinética",
+        "count": 40,
+        "scorable": 37,
+        "types": {
+          "mc": 40
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 1,
+        "title": "Sistema Nervoso",
+        "count": 48,
+        "scorable": 48,
+        "types": {
+          "mc": 46,
+          "ce": 2
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Principais Classes de Fármacos que Atuam no Sistema Cardiovascular",
+        "count": 36,
+        "scorable": 36,
+        "types": {
+          "mc": 36
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 3,
+        "title": "Farmacologia e Farmacoterapia da Dor e Inflamação",
+        "count": 52,
+        "scorable": 51,
+        "types": {
+          "mc": 52
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 4,
+        "title": "Farmacologia e Farmacoterapia dos Antineoplásicos e Antirretrovirais",
+        "count": 37,
+        "scorable": 37,
+        "types": {
+          "mc": 36,
+          "ce": 1
+        },
+        "reasons": {
+          "letra_acrescentada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 5,
+        "title": "Farmacologia e Farmacoterapia do Diabetes Mellitus",
+        "count": 33,
+        "scorable": 33,
+        "types": {
+          "mc": 33
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 6,
+        "title": "Sistema Digestório",
+        "count": 30,
+        "scorable": 30,
+        "types": {
+          "mc": 30
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 7,
+        "title": "Lei 3.820/1960, Decreto 85.878/1981 e Resolução 724/2022",
+        "count": 43,
+        "scorable": 42,
+        "types": {
+          "mc": 43
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 8,
+        "title": "Medicamentos Sujeitos a Controle Especial",
+        "count": 31,
+        "scorable": 31,
+        "types": {
+          "mc": 31
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 9,
+        "title": "Boas Práticas de Manipulação de Preparações Magistrais e Oficinais",
+        "count": 35,
+        "scorable": 31,
+        "types": {
+          "open": 1,
+          "mc": 34
+        },
+        "reasons": {
+          "nao_explicitado": 4,
+          "letra_acrescentada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [
+          1,
+          3
+        ],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 10,
+        "title": "RDC nº 471/2021",
+        "count": 20,
+        "scorable": 20,
+        "types": {
+          "mc": 20
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 11,
+        "title": "Regulamento Técnico de Funcionamento para os Serviços de Terapia Antineoplásica",
+        "count": 24,
+        "scorable": 24,
+        "types": {
+          "mc": 24
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 12,
+        "title": "Boas Práticas Farmacêuticas para o Controle Sanitário",
+        "count": 30,
+        "scorable": 30,
+        "types": {
+          "mc": 30
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 13,
+        "title": "Cálculos Farmacêuticos",
+        "count": 55,
+        "scorable": 55,
+        "types": {
+          "mc": 51,
+          "ce": 4
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 14,
+        "title": "Assistência Farmacêutica",
+        "count": 86,
+        "scorable": 86,
+        "types": {
+          "mc": 74,
+          "ce": 12
+        },
+        "reasons": {
+          "letra_acrescentada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 15,
+        "title": "Medicamentos: Interações Medicamentosas e Reações Adversas a Medicamentos",
+        "count": 55,
+        "scorable": 55,
+        "types": {
+          "mc": 52,
+          "ce": 3
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 16,
+        "title": "Regulamentação das Atribuições Clínicas do Farmacêutico",
+        "count": 19,
+        "scorable": 19,
+        "types": {
+          "mc": 19
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 17,
+        "title": "Farmacoepidemiologia e Farmacoeconomia",
+        "count": 53,
+        "scorable": 53,
+        "types": {
+          "mc": 52,
+          "ce": 1
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 18,
+        "title": "Conceitos Básicos em Toxicologia",
+        "count": 47,
+        "scorable": 45,
+        "types": {
+          "mc": 35,
+          "open": 1,
+          "ce": 11
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 19,
+        "title": "Intoxicação e Toxicocinética",
+        "count": 52,
+        "scorable": 49,
+        "types": {
+          "ce": 10,
+          "mc": 42
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 20,
+        "title": "Relação Dose-Resposta e Estudos de Toxicidade",
+        "count": 21,
+        "scorable": 21,
+        "types": {
+          "ce": 6,
+          "mc": 15
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 21,
+        "title": "Toxicologia Social",
+        "count": 34,
+        "scorable": 33,
+        "types": {
+          "mc": 23,
+          "ce": 11
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 22,
+        "title": "Cannabis, Heroína, GHB, Alucinógenos, Ecstasy e Álcool",
+        "count": 53,
+        "scorable": 53,
+        "types": {
+          "mc": 36,
+          "ce": 17
+        },
+        "reasons": {
+          "letra_acrescentada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 23,
+        "title": "Barbitúricos, Benzodiazepínicos e Opiáceos/Opioides",
+        "count": 63,
+        "scorable": 61,
+        "types": {
+          "mc": 44,
+          "open": 1,
+          "ce": 18
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 24,
+        "title": "Cálculos em Farmácia Hospitalar",
+        "count": 42,
+        "scorable": 40,
+        "types": {
+          "mc": 39,
+          "ce": 3
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 25,
+        "title": "Sistemas de Distribuição e CCIH (Farmácia Hospitalar)",
+        "count": 13,
+        "scorable": 13,
+        "types": {
+          "mc": 13
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 26,
+        "title": "Farmácia Hospitalar – Farmacotécnica",
+        "count": 16,
+        "scorable": 14,
+        "types": {
+          "mc": 16
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 27,
+        "title": "Farmacovigilância",
+        "count": 27,
+        "scorable": 27,
+        "types": {
+          "mc": 24,
+          "ce": 3
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 28,
+        "title": "Delineamento de Formas Farmacêuticas",
+        "count": 24,
+        "scorable": 24,
+        "types": {
+          "mc": 22,
+          "image": 1,
+          "ce": 1
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [
+          1,
+          3
+        ],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 29,
+        "title": "Produção de Medicamentos e Delineamento de Formas Farmacêuticas",
+        "count": 25,
+        "scorable": 25,
+        "types": {
+          "mc": 24,
+          "ce": 1
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 30,
+        "title": "Boas Práticas de Fabricação: Disposições Iniciais, Sistema da Qualidade, Pessoal, Instalações e Documentação",
+        "count": 38,
+        "scorable": 38,
+        "types": {
+          "mc": 21,
+          "image": 1,
+          "ce": 16
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 31,
+        "title": "Resolução RDC nº 658, de 30 de março de 2022",
+        "count": 16,
+        "scorable": 16,
+        "types": {
+          "mc": 13,
+          "ce": 3
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 32,
+        "title": "Lei nº 5.991/73",
+        "count": 29,
+        "scorable": 29,
+        "types": {
+          "mc": 22,
+          "ce": 7
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 33,
+        "title": "Lei nº 6.360/76 e Decreto nº 8.077/13",
+        "count": 26,
+        "scorable": 24,
+        "types": {
+          "ce": 8,
+          "mc": 17,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 34,
+        "title": "Medicamentos Essenciais e Assistência Farmacêutica na Atenção Básica",
+        "count": 20,
+        "scorable": 20,
+        "types": {
+          "mc": 20
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 35,
+        "title": "Ensaios Farmacopeicos",
+        "count": 19,
+        "scorable": 19,
+        "types": {
+          "mc": 16,
+          "ce": 3
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      }
+    ],
+    "scorable": 1269,
+    "unresolvedTexto": 0,
+    "missingComment": 4,
+    "anomalyCount": 0,
+    "imageOnly": 2,
+    "withTextoBase": 0
+  },
+  {
+    "subject": "portugues",
+    "name": "Português",
+    "source": "Portugues_Consolidado_Aulas_00-16_9220.md",
+    "headerCount": 2066,
+    "parsed": 2066,
+    "expected": 2066,
+    "failures": [],
+    "aulas": [
+      {
+        "n": 0,
+        "title": "Ortografia e Acentuação",
+        "count": 229,
+        "scorable": 228,
+        "types": {
+          "mc": 160,
+          "ce": 69
+        },
+        "reasons": {
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 1,
+        "title": "Classes de Palavras I (Substantivo, Adjetivo, Advérbio, Artigo, Numeral, Interjeição)",
+        "count": 130,
+        "scorable": 128,
+        "types": {
+          "ce": 39,
+          "mc": 90,
+          "image": 1
+        },
+        "reasons": {
+          "nao_explicitado": 1,
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Classes de Palavras II (Preposições e Conjunções)",
+        "count": 153,
+        "scorable": 152,
+        "types": {
+          "mc": 85,
+          "ce": 67,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 3,
+        "title": "Pronomes e Colocação Pronominal",
+        "count": 103,
+        "scorable": 102,
+        "types": {
+          "ce": 49,
+          "mc": 54
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 4,
+        "title": "Verbos (Tempos e Modos, Formas Nominais, Transitividade, Classificação)",
+        "count": 138,
+        "scorable": 137,
+        "types": {
+          "ce": 61,
+          "mc": 75,
+          "image": 2
+        },
+        "reasons": {
+          "nao_explicitado": 1,
+          "letra_acrescentada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 5,
+        "title": "Correlação e Vozes Verbais",
+        "count": 52,
+        "scorable": 52,
+        "types": {
+          "ce": 22,
+          "mc": 30
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 6,
+        "title": "Formação de Palavras",
+        "count": 61,
+        "scorable": 59,
+        "types": {
+          "mc": 50,
+          "ce": 10,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 1,
+          "sem_alternativas": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [
+          {
+            "n": 14,
+            "gabaritoRaw": "A *(obs.: o comentário do PDF aponta CERTO; mantido o gabarito oficial da tabela)*",
+            "alts": [],
+            "type": "open",
+            "reason": "sem_alternativas"
+          }
+        ],
+        "anomalyCount": 1
+      },
+      {
+        "n": 7,
+        "title": "Sintaxe – Funções Sintáticas; Frase, Oração e Período",
+        "count": 115,
+        "scorable": 114,
+        "types": {
+          "mc": 59,
+          "ce": 56
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 8,
+        "title": "Sintaxe do Período (Coordenação e Subordinação; Palavras QUE, SE, COMO)",
+        "count": 102,
+        "scorable": 100,
+        "types": {
+          "mc": 47,
+          "ce": 53,
+          "image": 1,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 1,
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 9,
+        "title": "Pontuação",
+        "count": 150,
+        "scorable": 147,
+        "types": {
+          "ce": 63,
+          "open": 2,
+          "image": 3,
+          "mc": 82
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 10,
+        "title": "Concordância",
+        "count": 162,
+        "scorable": 162,
+        "types": {
+          "ce": 55,
+          "mc": 107
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 11,
+        "title": "Regência e Crase",
+        "count": 154,
+        "scorable": 153,
+        "types": {
+          "ce": 49,
+          "mc": 105
+        },
+        "reasons": {
+          "anulada": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 12,
+        "title": "Coesão, Coerência e Reescritura",
+        "count": 90,
+        "scorable": 90,
+        "types": {
+          "mc": 62,
+          "ce": 28
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 13,
+        "title": "Semântica e Figuras de Linguagem",
+        "count": 143,
+        "scorable": 141,
+        "types": {
+          "mc": 106,
+          "ce": 35,
+          "open": 2
+        },
+        "reasons": {
+          "sem_alternativas": 1,
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [
+          83
+        ],
+        "missingComment": [],
+        "anomalies": [
+          {
+            "n": 30,
+            "gabaritoRaw": "D",
+            "alts": [],
+            "type": "open",
+            "reason": "sem_alternativas"
+          }
+        ],
+        "anomalyCount": 1
+      },
+      {
+        "n": 14,
+        "title": "Tipologia Textual, Funções da Linguagem e Interpretação de Textos",
+        "count": 223,
+        "scorable": 221,
+        "types": {
+          "mc": 169,
+          "ce": 51,
+          "image": 2,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 15,
+        "title": "Variação Linguística",
+        "count": 61,
+        "scorable": 61,
+        "types": {
+          "mc": 48,
+          "ce": 13
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 16,
+        "title": "Resumos (Somente em PDF)",
+        "count": 0,
+        "scorable": 0,
+        "types": {},
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      }
+    ],
+    "scorable": 2047,
+    "unresolvedTexto": 0,
+    "missingComment": 0,
+    "anomalyCount": 2,
+    "imageOnly": 9,
+    "withTextoBase": 91
+  }
+]
