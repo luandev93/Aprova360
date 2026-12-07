@@ -1287,5 +1287,339 @@
     "anomalyCount": 1,
     "imageOnly": 3,
     "withTextoBase": 1
+  },
+  {
+    "subject": "raciocinio",
+    "name": "Raciocínio Lógico",
+    "source": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
+    "headerCount": 1824,
+    "parsed": 1824,
+    "expected": 1824,
+    "failures": [],
+    "aulas": [
+      {
+        "n": 0,
+        "title": "Lógica de Proposições – Proposições, Conectivos, Tabela-Verdade, Tautologia",
+        "count": 262,
+        "scorable": 259,
+        "types": {
+          "ce": 68,
+          "mc": 192,
+          "image": 1,
+          "open": 1
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 1,
+        "title": "Equivalências Lógicas e Álgebra de Proposições",
+        "count": 164,
+        "scorable": 162,
+        "types": {
+          "mc": 131,
+          "ce": 32,
+          "image": 1
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Diagramas Lógicos, Proposições Quantificadas e Validade de Argumentos",
+        "count": 85,
+        "scorable": 84,
+        "types": {
+          "mc": 68,
+          "ce": 17
+        },
+        "reasons": {
+          "nao_explicitado": 1
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 3,
+        "title": "Conectivos Lógicos (Questões Clássicas) e Lógica de Argumentação",
+        "count": 119,
+        "scorable": 119,
+        "types": {
+          "mc": 96,
+          "ce": 23
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 4,
+        "title": "Teoria dos Conjuntos e Princípio da Inclusão-Exclusão",
+        "count": 86,
+        "scorable": 84,
+        "types": {
+          "mc": 67,
+          "ce": 17,
+          "open": 2
+        },
+        "reasons": {
+          "sem_alternativas": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [
+          71,
+          75,
+          76,
+          78,
+          85
+        ],
+        "missingComment": [
+          66,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "anomalies": [
+          {
+            "n": 68,
+            "gabaritoRaw": "A",
+            "alts": [],
+            "type": "open",
+            "reason": "sem_alternativas"
+          },
+          {
+            "n": 79,
+            "gabaritoRaw": "D",
+            "alts": [],
+            "type": "open",
+            "reason": "sem_alternativas"
+          }
+        ],
+        "anomalyCount": 2
+      },
+      {
+        "n": 5,
+        "title": "Conjuntos Numéricos e Problemas",
+        "count": 57,
+        "scorable": 57,
+        "types": {
+          "mc": 42,
+          "ce": 15
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 6,
+        "title": "Operações Fundamentais, Potenciação, Radiciação e Expressões",
+        "count": 129,
+        "scorable": 126,
+        "types": {
+          "mc": 120,
+          "image": 3,
+          "ce": 6
+        },
+        "reasons": {
+          "nao_explicitado": 3
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 7,
+        "title": "Potências de Dez e Unidades de Medida",
+        "count": 82,
+        "scorable": 82,
+        "types": {
+          "mc": 74,
+          "ce": 8
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 8,
+        "title": "Múltiplos, Divisores, MMC e MDC",
+        "count": 116,
+        "scorable": 116,
+        "types": {
+          "mc": 100,
+          "ce": 16
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 9,
+        "title": "Frações, Razão, Proporção e Proporcionalidade",
+        "count": 201,
+        "scorable": 199,
+        "types": {
+          "mc": 182,
+          "ce": 19
+        },
+        "reasons": {
+          "nao_explicitado": 2
+        },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 10,
+        "title": "Regra de Três Simples e Composta",
+        "count": 64,
+        "scorable": 64,
+        "types": {
+          "mc": 57,
+          "ce": 7
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 11,
+        "title": "Porcentagem",
+        "count": 88,
+        "scorable": 88,
+        "types": {
+          "mc": 69,
+          "ce": 19
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [
+          76,
+          83
+        ],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 12,
+        "title": "Juros Simples",
+        "count": 114,
+        "scorable": 114,
+        "types": {
+          "mc": 71,
+          "ce": 43
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 13,
+        "title": "Juros Compostos",
+        "count": 62,
+        "scorable": 62,
+        "types": {
+          "mc": 50,
+          "ce": 12
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 14,
+        "title": "Equações e Inequações (1º e 2º Graus)",
+        "count": 101,
+        "scorable": 101,
+        "types": {
+          "mc": 92,
+          "ce": 9
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 15,
+        "title": "Sequências, Progressão Aritmética e Progressão Geométrica",
+        "count": 94,
+        "scorable": 94,
+        "types": {
+          "mc": 82,
+          "ce": 12
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      }
+    ],
+    "scorable": 1811,
+    "unresolvedTexto": 0,
+    "missingComment": 19,
+    "anomalyCount": 2,
+    "imageOnly": 5,
+    "withTextoBase": 10
   }
 ]

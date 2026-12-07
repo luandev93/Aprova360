@@ -9,6 +9,7 @@
   --farm-ink: #f4efe4;
   --port: #8d3d32;
   --info: #1d4f91;
+  --logic: #8a5a12;
   --good: #0f6b56;
   --good-soft: #e5f4ee;
   --bad: #a33b32;
@@ -35,6 +36,7 @@ html[data-theme="dark"] {
   --farm-ink: #08241c;
   --port: #f0a598;
   --info: #9ec4f0;
+  --logic: #e3b15a;
   --good: #3dbe9a;
   --good-soft: #16352c;
   --bad: #ff8d7d;
@@ -158,6 +160,7 @@ main {
 .card.farm { box-shadow: inset 4px 0 0 var(--farm), var(--shadow); }
 .card.port { box-shadow: inset 4px 0 0 var(--port), var(--shadow); }
 .card.info { box-shadow: inset 4px 0 0 var(--info), var(--shadow); }
+.card.logic { box-shadow: inset 4px 0 0 var(--logic), var(--shadow); }
 .bar {
   height: 8px;
   border-radius: 99px;
@@ -174,6 +177,7 @@ main {
 }
 .card.port .bar > i, .row.port .bar > i { background: var(--port); }
 .card.info .bar > i, .row.info .bar > i { background: var(--info); }
+.card.logic .bar > i, .row.logic .bar > i { background: var(--logic); }
 .meta { color: var(--muted); margin: 0; font-size: 0.92rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .primary {
@@ -296,12 +300,20 @@ html[data-theme="dark"] .chip[aria-pressed="true"] {
   font-size: 1.15rem;
   margin: 0 0 10px;
 }
-.statement, .texto-body, .comment {
+.statement, .texto-body, .comment, .opt .otxt {
   font-family: var(--serif);
   font-size: 1.05rem;
   line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
-.statement p, .texto-body p, .comment p { margin: 0 0 0.8em; }
+.statement p, .texto-body p, .comment p, .opt .otxt p { margin: 0 0 0.8em; }
+.opt .otxt p { margin: 0; }
+.formula {
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+  white-space: pre-wrap;
+}
 .texto {
   border: 1px dashed var(--line);
   border-radius: 14px;
@@ -412,6 +424,9 @@ table.md td, table.md th {
   border: 1px solid var(--line);
   padding: 6px 8px;
   vertical-align: top;
+  white-space: pre-wrap;
+  font-family: "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace;
+  font-size: 0.86rem;
 }
 .dash-list { display: grid; gap: 8px; }
 .row {
@@ -482,7 +497,7 @@ dialog h2 { font-family: var(--serif); margin-top: 0; }
   .qcard { padding: 22px; }
 }
 @media (min-width: 1100px) {
-  .subject-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .subject-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
   .stats-row { grid-template-columns: 1fr 1fr 1fr; }
