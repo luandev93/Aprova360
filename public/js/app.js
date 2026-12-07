@@ -4,10 +4,11 @@ const SUBJECTS = [
   { id: "farmacia", name: "Farmácia" },
   { id: "portugues", name: "Português" },
   { id: "informatica", name: "Informática" },
+  { id: "raciocinio", name: "Raciocínio Lógico" },
 ];
 
 function tone(id) {
-  return { farmacia: "farm", portugues: "port", informatica: "info" }[id] || "";
+  return { farmacia: "farm", portugues: "port", informatica: "info", raciocinio: "logic" }[id] || "";
 }
 
 const state = loadState();
@@ -84,11 +85,18 @@ function unescapeMd(value) {
   return String(value).replace(/\\([\\`*_{}\[\]()#+\-.!|])/g, "$1");
 }
 
+const FORMULA_RE = /[√⁰¹²³⁴⁵⁶⁷⁸⁹ⁿₐₑₒₓₕₖₗₘₙₚₛₜ∈∉⊂⊃⊆⊇∀∃∧∨¬→↔⇒⇔∑∏±×÷≤≥≠≈∞∪∩∅]|\([^)\n]{1,24}\)\/\(|\^[A-Za-z0-9]+_/;
+
 function inlineHtml(value) {
   let html = escapeHtml(unescapeMd(value));
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
-  return html.replace(/\n/g, "<br>");
+  return html;
+}
+
+function lineHtml(line) {
+  if (FORMULA_RE.test(line)) return `<span class="formula">${escapeHtml(unescapeMd(line))}</span>`;
+  return inlineHtml(line);
 }
 
 function isTable(block) {
@@ -106,7 +114,7 @@ function tableHtml(block) {
   const body = rows.map((line) => {
     const cells = line.replace(/^\|/, "").replace(/\|$/, "").split("|");
     const tag = /---/.test(line) ? "th" : "td";
-    return `<tr>${cells.map((cell) => `<${tag}>${inlineHtml(cell.trim())}</${tag}>`).join("")}</tr>`;
+    return `<tr>${cells.map((cell) => `<${tag}>${lineHtml(cell.trim())}</${tag}>`).join("")}</tr>`;
   }).join("");
   return `<table class="md">${body}</table>`;
 }
@@ -115,7 +123,7 @@ function richHtml(text) {
   if (!text) return "";
   return String(text).split(/\n{2,}/).map((block) => {
     if (isTable(block)) return tableHtml(block);
-    return `<p>${inlineHtml(block)}</p>`;
+    return `<p class="keep">${block.split("\n").map(lineHtml).join("\n")}</p>`;
   }).join("");
 }
 
@@ -137,7 +145,7 @@ function commentHtml(text) {
       } else if (isTable(chunk)) {
         html += tableHtml(chunk);
       } else {
-        html += `<p>${inlineHtml(chunk)}</p>`;
+        html += `<p class="keep">${chunk.split("\n").map(lineHtml).join("\n")}</p>`;
       }
       buffer = [];
     };
@@ -327,7 +335,7 @@ async function renderHome(indexes, token) {
   main.innerHTML = `<section class="hero">
       <p class="eyebrow">Concursos públicos</p>
       <h1>PorFarRev</h1>
-      <p class="lede">Farmácia, Português e Informática, uma questão por vez. O progresso fica neste aparelho.</p>
+      <p class="lede">Farmácia, Português, Informática e Raciocínio Lógico, uma questão por vez. O progresso fica neste aparelho.</p>
     </section>
     ${resumeBlock}
     <div class="stats-row">
@@ -421,7 +429,7 @@ function optionButton(question, alt, record) {
   if (picked) classes.push("is-picked");
   if (show && question.scorable && alt.id === question.gabarito) classes.push("is-right");
   if (show && question.scorable && picked && record.correct === false) classes.push("is-wrong");
-  const text = alt.text ? `<span class="otxt">${inlineHtml(alt.text)}</span>` : "";
+  const text = alt.text ? `<div class="otxt">${richHtml(alt.text)}</div>` : "";
   const pressed = picked ? "true" : "false";
   return `<button type="button" class="${classes.join(" ")}" data-choice="${escapeHtml(alt.id)}" aria-pressed="${pressed}" ${show ? "disabled" : ""}>
     <span class="lid">${escapeHtml(alt.id === "CERTO" ? "C" : alt.id === "ERRADO" ? "E" : alt.id)}</span>

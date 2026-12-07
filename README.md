@@ -1,6 +1,6 @@
 # PorFarRev
 
-Site estático para estudar questões de **Farmácia**, **Português** e **Informática** para concursos públicos. A interface é em português (pt-BR), funciona no celular e pode ser instalada como aplicativo.
+Site estático para estudar questões de **Farmácia**, **Português**, **Informática** e **Raciocínio Lógico** para concursos públicos. A interface é em português (pt-BR), funciona no celular e pode ser instalada como aplicativo.
 
 O endereço publicado é [https://luandev93.github.io/PorFarRev/](https://luandev93.github.io/PorFarRev/).
 

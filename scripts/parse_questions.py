@@ -95,6 +95,30 @@ SUBJECTS = (
             15: 53,
         },
     },
+    {
+        "id": "raciocinio",
+        "name": "Raciocínio Lógico",
+        "file": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
+        "expected": 1824,
+        "expected_aulas": {
+            0: 262,
+            1: 164,
+            2: 85,
+            3: 119,
+            4: 86,
+            5: 57,
+            6: 129,
+            7: 82,
+            8: 116,
+            9: 201,
+            10: 64,
+            11: 88,
+            12: 114,
+            13: 62,
+            14: 101,
+            15: 94,
+        },
+    },
 )
 
 
@@ -718,6 +742,11 @@ def main() -> int:
     info07 = json.loads((DATA / "informatica" / "aula-07.json").read_text(encoding="utf-8"))
     qimg = next(q for q in info07["questions"] if q["n"] == 2)
     assert qimg["imageOnly"] and qimg["scorable"] is False, qimg
+    logica = json.loads((DATA / "raciocinio" / "index.json").read_text(encoding="utf-8"))
+    expected = SUBJECTS[-1]["expected_aulas"]
+    got = {aula["n"]: aula["count"] for aula in logica["aulas"]}
+    assert got == expected, got
+    assert sum(got.values()) == 1824
     if not ok:
         print("ERRO: contagem ou falha de parse.", file=sys.stderr)
         return 1
