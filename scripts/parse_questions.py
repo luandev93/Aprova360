@@ -30,6 +30,10 @@ IMAGE_RE = re.compile(
     r"^\*\((Enunciado/alternativas em imagem no PDF original[^)]*)\)\*\s*$",
     re.IGNORECASE,
 )
+FIGURE_RE = re.compile(
+    r"^\*\((Figura no PDF original, p\. .+? do arquivo)\)\*\s*$",
+    re.IGNORECASE,
+)
 TEXTO_RE = re.compile(
     r"^\*\(Texto-base:\s*o mesmo da Questão\s+(\d+)[^)]*\)\*\s*$",
     re.IGNORECASE,
@@ -117,6 +121,24 @@ SUBJECTS = (
             13: 62,
             14: 101,
             15: 94,
+        },
+    },
+    {
+        "id": "harrison",
+        "name": "Harrison (Autoavaliação)",
+        "file": "Harrison_Autoavaliacao_20ed_Consolidado_Secoes_I-X.md",
+        "expected": 1281,
+        "expected_aulas": {
+            1: 156,
+            2: 95,
+            3: 286,
+            4: 171,
+            5: 95,
+            6: 46,
+            7: 118,
+            8: 95,
+            9: 123,
+            10: 96,
         },
     },
 )
@@ -243,7 +265,7 @@ def parse_gabarito(raw: str) -> dict:
             "reason": "anulada",
         }
     match = re.match(
-        r"^(?P<key>CERT[AO]|ERRAD[AO]|CORRET[AO]|INCORRET[AO]|[A-E])\b(?P<rest>.*)$",
+        r"^(?P<key>CERT[AO]|ERRAD[AO]|CORRET[AO]|INCORRET[AO]|[A-G])\b(?P<rest>.*)$",
         text,
         re.IGNORECASE,
     )
@@ -307,13 +329,18 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
 
     body_lines = block[1:gab_i]
     image_note = None
+    figure_notes = []
     texto_ref = None
     kept_body = []
     for line in body_lines:
         image_match = IMAGE_RE.match(line.strip())
+        figure_match = FIGURE_RE.match(line.strip())
         texto_match = TEXTO_RE.match(line.strip())
         if image_match and image_note is None:
             image_note = image_match.group(1).strip()
+            continue
+        if figure_match:
+            figure_notes.append(figure_match.group(1).strip())
             continue
         if texto_match and texto_ref is None:
             texto_ref = int(texto_match.group(1))
@@ -339,7 +366,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         elif gab["key"] == "E":
             gab["key"] = "ERRADO"
     prefer = None
-    if not word_key and gab["key"] in set("ABCDE"):
+    if not word_key and gab["key"] in set("ABCDEFG"):
         prefer = gab["key"]
     if word_key:
         # Julgue-style items sometimes quote lettered examples inside the stem.
@@ -394,7 +421,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
             ]
             gab["scorable"] = False
 
-    if qtype == "mc" and gab["key"] in set("ABCDE"):
+    if qtype == "mc" and gab["key"] in set("ABCDEFG"):
         ids = {alt["id"] for alt in alts}
         if gab["key"] not in ids and alts:
             alts.append({"id": gab["key"], "text": ""})
@@ -407,7 +434,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
     if qtype == "image":
         statement = image_note or statement
 
-    if qtype == "open" and gab["key"] in {"A", "B", "C", "D", "E"}:
+    if qtype == "open" and gab["key"] in set("ABCDEFG"):
         gab["scorable"] = False
         gab["reason"] = gab["reason"] or "sem_alternativas"
 
@@ -427,6 +454,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         "imageOnly": qtype == "image" or bool(image_note and not alts and qtype != "mc"),
         "imageNote": image_note,
         "textoBaseRef": texto_ref,
+        "figureNote": "\n".join(figure_notes),
     }
     if image_note and qtype != "image":
         record["imageOnly"] = False
@@ -588,6 +616,8 @@ def public_question(question: dict) -> dict:
     }
     if question.get("imageNote"):
         out["imageNote"] = question["imageNote"]
+    if question.get("figureNote"):
+        out["figureNote"] = question["figureNote"]
     if question.get("textoBase"):
         out["textoBase"] = question["textoBase"]
     if question.get("textoBaseMissing"):
@@ -743,10 +773,20 @@ def main() -> int:
     qimg = next(q for q in info07["questions"] if q["n"] == 2)
     assert qimg["imageOnly"] and qimg["scorable"] is False, qimg
     logica = json.loads((DATA / "raciocinio" / "index.json").read_text(encoding="utf-8"))
-    expected = SUBJECTS[-1]["expected_aulas"]
+    expected = next(item for item in SUBJECTS if item["id"] == "raciocinio")["expected_aulas"]
     got = {aula["n"]: aula["count"] for aula in logica["aulas"]}
     assert got == expected, got
     assert sum(got.values()) == 1824
+    harrison = json.loads((DATA / "harrison" / "index.json").read_text(encoding="utf-8"))
+    expected_h = next(item for item in SUBJECTS if item["id"] == "harrison")["expected_aulas"]
+    got_h = {aula["n"]: aula["count"] for aula in harrison["aulas"]}
+    assert got_h == expected_h, got_h
+    assert sum(got_h.values()) == 1281
+    sec1 = json.loads((DATA / "harrison" / "aula-01.json").read_text(encoding="utf-8"))
+    q43 = next(q for q in sec1["questions"] if q["n"] == 43)
+    assert q43["scorable"] and q43["gabarito"] == "C", q43["gabaritoRaw"]
+    assert q43.get("figureNote") == "Figura no PDF original, p. 17 do arquivo", q43.get("figureNote")
+    assert "Figura no PDF" not in q43["statement"]
     if not ok:
         print("ERRO: contagem ou falha de parse.", file=sys.stderr)
         return 1

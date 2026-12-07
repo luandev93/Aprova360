@@ -5,10 +5,17 @@ const SUBJECTS = [
   { id: "portugues", name: "Português" },
   { id: "informatica", name: "Informática" },
   { id: "raciocinio", name: "Raciocínio Lógico" },
+  { id: "harrison", name: "Harrison (Autoavaliação)" },
 ];
 
 function tone(id) {
-  return { farmacia: "farm", portugues: "port", informatica: "info", raciocinio: "logic" }[id] || "";
+  return {
+    farmacia: "farm",
+    portugues: "port",
+    informatica: "info",
+    raciocinio: "logic",
+    harrison: "harrison",
+  }[id] || "";
 }
 
 const state = loadState();
@@ -335,7 +342,7 @@ async function renderHome(indexes, token) {
   main.innerHTML = `<section class="hero">
       <p class="eyebrow">Concursos públicos</p>
       <h1>PorFarRev</h1>
-      <p class="lede">Farmácia, Português, Informática e Raciocínio Lógico, uma questão por vez. O progresso fica neste aparelho.</p>
+      <p class="lede">Farmácia, Português, Informática, Raciocínio Lógico e Harrison (Autoavaliação), uma questão por vez. O progresso fica neste aparelho.</p>
     </section>
     ${resumeBlock}
     <div class="stats-row">
@@ -522,6 +529,7 @@ function renderQuiz(pack, route) {
       <h2 class="q-title" id="q-title" tabindex="-1">${escapeHtml(question.source || subject.name)}</h2>
       ${base}
       ${statement}
+      ${question.figureNote ? `<p class="figure-note">${escapeHtml(question.figureNote)}</p>` : ""}
       <div class="options" role="group" aria-label="Alternativas">
         ${question.alternatives.map((alt) => optionButton(question, alt, record)).join("")}
       </div>
