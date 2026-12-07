@@ -1621,5 +1621,172 @@
     "anomalyCount": 2,
     "imageOnly": 5,
     "withTextoBase": 10
+  },
+  {
+    "subject": "harrison",
+    "name": "Harrison (Autoavaliação)",
+    "source": "Harrison_Autoavaliacao_20ed_Consolidado_Secoes_I-X.md",
+    "headerCount": 1281,
+    "parsed": 1281,
+    "expected": 1281,
+    "failures": [],
+    "aulas": [
+      {
+        "n": 1,
+        "title": "Manifestações Cardinais das Doenças (Seção I)",
+        "count": 156,
+        "scorable": 156,
+        "types": {
+          "mc": 156
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Oncologia e Hematologia (Seção II)",
+        "count": 95,
+        "scorable": 95,
+        "types": {
+          "mc": 95
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 3,
+        "title": "Doenças Infecciosas (Seção III)",
+        "count": 286,
+        "scorable": 286,
+        "types": {
+          "mc": 286
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 4,
+        "title": "Distúrbios do Sistema Cardiovascular (Seção IV)",
+        "count": 171,
+        "scorable": 171,
+        "types": {
+          "mc": 171
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 5,
+        "title": "Distúrbios do Sistema Respiratório e Doenças Críticas (Seção V)",
+        "count": 95,
+        "scorable": 95,
+        "types": {
+          "mc": 95
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 6,
+        "title": "Distúrbios dos Rins e do Trato Urinário (Seção VI)",
+        "count": 46,
+        "scorable": 46,
+        "types": {
+          "mc": 46
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 7,
+        "title": "Distúrbios do Sistema Gastrointestinal (Seção VII)",
+        "count": 118,
+        "scorable": 118,
+        "types": {
+          "mc": 118
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 8,
+        "title": "Reumatologia e Imunologia (Seção VIII)",
+        "count": 95,
+        "scorable": 95,
+        "types": {
+          "mc": 95
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 9,
+        "title": "Endocrinologia e Metabolismo (Seção IX)",
+        "count": 123,
+        "scorable": 123,
+        "types": {
+          "mc": 123
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 10,
+        "title": "Distúrbios Neurológicos (Seção X)",
+        "count": 96,
+        "scorable": 96,
+        "types": {
+          "mc": 96
+        },
+        "reasons": {},
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      }
+    ],
+    "scorable": 1281,
+    "unresolvedTexto": 0,
+    "missingComment": 0,
+    "anomalyCount": 0,
+    "imageOnly": 0,
+    "withTextoBase": 0
   }
 ]
