@@ -1,6 +1,6 @@
 # Harrison – Medicina Interna: Autoavaliação e Revisão para Provas (20ª ed., 2021) — Consolidado (questões)
 
-Material consolidado a partir do PDF "Harrison's Principles of Internal Medicine Self-Assessment and Board Review, 20th Edition" (McGraw-Hill, 2021). Todas as questões das 10 seções do livro, com número original, enunciado completo, todas as alternativas, gabarito oficial e comentário explicativo (justificativa técnica). Seções do livro = "Aulas" 01–10. Texto traduzido do inglês para o português do Brasil por tradução automática (fiel ao original; nomes de fármacos, unidades e valores mantidos). Figuras e tabelas do livro não são reproduzidas: quando a questão ou o comentário depende de uma figura/tabela, há uma indicação com a página do PDF original. Sem conteúdo externo.
+Material consolidado a partir do PDF "Harrison's Principles of Internal Medicine Self-Assessment and Board Review, 20th Edition" (McGraw-Hill, 2021). Todas as questões das 10 seções do livro, com número original, enunciado completo, todas as alternativas, gabarito oficial e comentário explicativo (justificativa técnica). Seções do livro = "Aulas" 01–10. Texto traduzido do inglês para o português do Brasil por tradução automática (fiel ao original; nomes de fármacos, unidades e valores mantidos). As figuras do livro (imagens clínicas, exames, gráficos e algoritmos) foram recortadas do PDF original e incluídas junto de cada questão ou comentário, com a indicação da página do PDF original; o texto dentro das figuras permanece no idioma original (inglês). As tabelas do livro não são reproduzidas como imagem: quando o comentário depende de uma tabela, há uma indicação com a página do PDF original. Sem conteúdo externo.
 
 
 # Aula 01 – Manifestações Cardinais das Doenças (Seção I)
@@ -407,7 +407,10 @@ Uma mulher de 66 anos com história de infarto do miocárdio (IAM) há 3 anos, h
 
 **Gabarito:** A
 
-**Comentário:** A isquemia miocárdica causando desconforto no peito, denominada angina pectoris, é uma preocupação clínica primária em pacientes com sintomas no peito. O local do desconforto geralmente é retroesternal, não inframamário, mas a radiação é comum e geralmente ocorre na superfície ulnar do braço esquerdo; o braço direito, ambos os braços, pescoço, mandíbula ou ombros também podem estar envolvidos (Figura I-29). As vias neurais envolvidas na dor cardíaca isquêmica são mal compreendidas, mas podem causar uma sensação de pressão. Pensa-se que episódios isquêmicos excitam receptores quimiosensíveis e mecanorreceptores locais que, por sua vez, estimulam a liberação de adenosina, bradicinina e outras substâncias que ativam as extremidades sensoriais de fibras aferentes simpáticas e vagais. As fibras aferentes atravessam os nervos que se conectam aos cinco gânglios superiores do tórax e às cinco raízes torácicas distais da medula espinhal. A partir daí, impulsos são transmitidos para o tálamo. Dentro da medula espinhal, cardíaca *[Figura I-29 no PDF original, p. 50 do arquivo]* impulsos aferentes simpáticos podem convergir com impulsos de estruturas torácicas somáticas, e essa convergência pode ser a base para a dor cardíaca referida. Além disso, as fibras aferentes vagais cardíacas sinapse no núcleo tracto solitário da medula e, em seguida, descer para o trato espinotalâmico cervical superior, e esta rota pode contribuir para a dor anginal experimentada no pescoço e mandíbula.
+**Comentário:** A isquemia miocárdica causando desconforto no peito, denominada angina pectoris, é uma preocupação clínica primária em pacientes com sintomas no peito. O local do desconforto geralmente é retroesternal, não inframamário, mas a radiação é comum e geralmente ocorre na superfície ulnar do braço esquerdo; o braço direito, ambos os braços, pescoço, mandíbula ou ombros também podem estar envolvidos (Figura I-29). As vias neurais envolvidas na dor cardíaca isquêmica são mal compreendidas, mas podem causar uma sensação de pressão. Pensa-se que episódios isquêmicos excitam receptores quimiosensíveis e mecanorreceptores locais que, por sua vez, estimulam a liberação de adenosina, bradicinina e outras substâncias que ativam as extremidades sensoriais de fibras aferentes simpáticas e vagais. As fibras aferentes atravessam os nervos que se conectam aos cinco gânglios superiores do tórax e às cinco raízes torácicas distais da medula espinhal. A partir daí, impulsos são transmitidos para o tálamo. Dentro da medula espinhal, cardíaca impulsos aferentes simpáticos podem convergir com impulsos de estruturas torácicas somáticas, e essa convergência pode ser a base para a dor cardíaca referida. Além disso, as fibras aferentes vagais cardíacas sinapse no núcleo tracto solitário da medula e, em seguida, descer para o trato espinotalâmico cervical superior, e esta rota pode contribuir para a dor anginal experimentada no pescoço e mandíbula.
+
+![Figura I-29](figs/harrison/secaoI_q029_exp_a.jpg)
+*Figura da página 50 do PDF original (figura do comentário)*
 
 ### Questão 30 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-30 – Cap. 11)
 
@@ -421,7 +424,10 @@ Sua mãe te liga tarde da noite dizendo que seu tio Albert, de 63 anos, foi ao p
 
 **Gabarito:** B
 
-**Comentário:** O desconforto no peito é a terceira razão mais comum para visitas ao pronto-socorro (DE) nos Estados Unidos, resultando em 6-7 milhões de visitas de emergência a cada ano (Figura I-30). Mais de 60% dos pacientes com esta apresentação são hospitalizados para testes adicionais, e o resto passa por investigação adicional na DE. Menos de 25% dos pacientes avaliados são eventualmente diagnosticados com síndrome coronariana aguda (SCA), com taxas de 5–15% na maioria das séries de populações não selecionadas. No restante, os diagnósticos mais comuns são causas gastrointestinais, e menos de 10% são outras condições cardiopulmonares com risco de vida. Em uma grande proporção de pacientes com desconforto agudo transitório no peito, a SCA ou outra causa cardiopulmonar aguda é excluída, mas a causa não é determinada. Um desconcertante 2-6% dos pacientes com desconforto no peito de etiologia não-isquêmica presumida que são dispensados da disfunção erétil são mais tarde considerados como tendo tido um infarto do miocárdio (IM) perdido. Pacientes com um diagnóstico de IM perdido têm um risco de morte de 30 dias que é o dobro do de seus homólogos que estão hospitalizados. *[Figura I-30 no PDF original, p. 51 do arquivo]*
+**Comentário:** O desconforto no peito é a terceira razão mais comum para visitas ao pronto-socorro (DE) nos Estados Unidos, resultando em 6-7 milhões de visitas de emergência a cada ano (Figura I-30). Mais de 60% dos pacientes com esta apresentação são hospitalizados para testes adicionais, e o resto passa por investigação adicional na DE. Menos de 25% dos pacientes avaliados são eventualmente diagnosticados com síndrome coronariana aguda (SCA), com taxas de 5–15% na maioria das séries de populações não selecionadas. No restante, os diagnósticos mais comuns são causas gastrointestinais, e menos de 10% são outras condições cardiopulmonares com risco de vida. Em uma grande proporção de pacientes com desconforto agudo transitório no peito, a SCA ou outra causa cardiopulmonar aguda é excluída, mas a causa não é determinada. Um desconcertante 2-6% dos pacientes com desconforto no peito de etiologia não-isquêmica presumida que são dispensados da disfunção erétil são mais tarde considerados como tendo tido um infarto do miocárdio (IM) perdido. Pacientes com um diagnóstico de IM perdido têm um risco de morte de 30 dias que é o dobro do de seus homólogos que estão hospitalizados.
+
+![Figura I-30](figs/harrison/secaoI_q030_exp_a.jpg)
+*Figura da página 51 do PDF original (figura do comentário)*
 
 ### Questão 31 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-31 – Cap. 13)
 
@@ -591,7 +597,8 @@ Um garoto de 18 anos de Nova York se apresenta para a clínica de saúde estudan
 
 Um garoto de 18 anos apresenta 6 semanas de fadiga, febre, erupção cutânea, dor de cabeça, tosse e mialgias. Ele já foi visto em cuidados urgentes após 2 semanas de sintomas e prescreveu um curso de antibióticos sem qualquer melhora nos sintomas. Ele nega qualquer viagem recente ou contatos doentes. Ele está atualizado com todas as vacinas. Seus sinais vitais são notáveis por uma temperatura de 38.5°C (101.3°F), frequência cardíaca de 105 batimentos / min, pressão arterial de 110/65, frequência respiratória de 18 respirações / min e um SaO2 de 97% no ar ambiente. Seu exame oral é mostrado na Figura I-43. O paciente está em risco de desenvolver qual dos seguintes no futuro?
 
-*(Figura no PDF original, p. 17 do arquivo)*
+![Figura I-43](figs/harrison/secaoI_q043_a.jpg)
+*Figura da página 17 do PDF original*
 
 - a) Encefalite
 - b) Epiglotite
@@ -649,7 +656,8 @@ Uma mulher de 23 anos com úlcera crônica de membros inferiores relacionada a t
 
 Um agrimensor de 42 anos de Connecticut apresenta um histórico de 2 dias da erupção visto na Figura I-47. Qual dos seguintes sinais ou sintomas também se desenvolverá neste paciente?
 
-*(Figura no PDF original, p. 18 do arquivo)*
+![Figura I-47](figs/harrison/secaoI_q047_a.jpg)
+*Figura da página 18 do PDF original*
 
 - a) Um murmúrio holossistólico mais alto no ápice cardíaco e irradiando para a axila
 - b) Um lábio fissurado, língua de morango e aneurismas coronários
@@ -665,7 +673,8 @@ Um agrimensor de 42 anos de Connecticut apresenta um histórico de 2 dias da eru
 
 Um homem de 32 anos com histórico de epilepsia se apresenta ao pronto-socorro depois de ter uma convulsão. Ele está em manutenção levetiracetam para profilaxia convulsiva em casa e tem tomado seus medicamentos como prescrito. No pronto-socorro, ele tem outra convulsão tônico-clônica generalizada e é pós-ictal após o evento. Ele recebe uma dose de fenobarbital e é internado no hospital. Ao longo das 24 horas seguintes, uma erupção difusa da pele, como descrito na Figura I-48, desenvolveu, o que demonstra descamação precoce. Ele também desenvolveu hipotensão exigindo aumento do suporte vasopressor, edema facial, linfadenopatia generalizada, testes anormais de função hepática e hepatomegalia. Diferenciais em seu hemograma completo são neutrófilos 72%, linfócitos 10%, eosinófilos 17%, monócitos 1% e basófilos nenhum detectado. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 18 do arquivo)*
+![Figura I-48](figs/harrison/secaoI_q048_a.jpg)
+*Figura da página 18 do PDF original*
 
 - a) Reação de drogas com eosinofilia e sintomas sistêmicos
 - b) Linfoma não-Hodgkin eosinofílico com síndrome doce
@@ -681,7 +690,8 @@ Um homem de 32 anos com histórico de epilepsia se apresenta ao pronto-socorro d
 
 Um homem de 27 anos apresenta-se para avaliação das lesões de pele retratadas na Figura I-49. Ao exame, ele tem nódulos profundos e dolorosos e placas nas extremidades inferiores. Todas as seguintes doenças são classicamente associadas a este achado de pele EXCETO:
 
-*(Figura no PDF original, p. 18 do arquivo)*
+![Figura I-49](figs/harrison/secaoI_q049_a.jpg)
+*Figura da página 18 do PDF original*
 
 - a) Exposição a drogas
 - b) Doença inflamatória intestinal
@@ -753,7 +763,8 @@ Qual das seguintes afirmações sobre síncope é verdade?
 
 Uma mulher de 42 anos se apresenta com a sensação de que o quarto está girando nas últimas 2 horas. Ela também relata náuseas associadas, vômitos, oscillopsia e uma sensação de desequilíbrio. Estes sintomas estão presentes com movimento e em repouso. Ao exame, seus sinais vitais estão dentro dos limites normais. O teste de impulso de cabeça demonstra a sacada para a esquerda após uma rotação para a direita. Ela tem 5/5 de força nas extremidades superiores e inferiores bilaterais. A sensação está intacta ao toque leve bilateralmente. Os reflexos estão 2+ por toda parte. Ela tem uma erupção vesicular eritematosa anotada em seu ouvido externo (Figura I-54). Tudo o que se segue pode ser útil para o tratamento de sua condição, exceto:
 
-*(Figura no PDF original, p. 20 do arquivo)*
+![Figura I-54](figs/harrison/secaoI_q054_a.jpg)
+*Figura da página 20 do PDF original*
 
 - a) Terapias antivirais
 - b) Glucocorticóides
@@ -820,7 +831,10 @@ I-58. Um homem de 40 anos, novo na sua clínica, apresenta fraqueza no braço di
 
 **Gabarito:** A
 
-**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Figura I-60 no PDF original, p. 60 do arquivo]* *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+
+![Figura I-60](figs/harrison/secaoI_q060_exp_a.jpg)
+*Figura da página 61 do PDF original (figura do comentário)*
 
 ### Questão 59 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-59 – Cap. 21)
 
@@ -835,7 +849,10 @@ I-59. Um homem de 40 anos apresenta fraqueza bilateral nas pernas. Não há atro
 
 **Gabarito:** C
 
-**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Figura I-60 no PDF original, p. 60 do arquivo]* *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+
+![Figura I-60](figs/harrison/secaoI_q060_exp_a.jpg)
+*Figura da página 61 do PDF original (figura do comentário)*
 
 ### Questão 60 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-60 – Cap. 21)
 
@@ -850,7 +867,10 @@ I-60. Um homem de 40 anos que tem dificuldade em pentear o cabelo e se levantar 
 
 **Gabarito:** B
 
-**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Figura I-60 no PDF original, p. 60 do arquivo]* *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+**Comentário:** Comentário conjunto das questões I-58, I-59 e I-60 (respostas: A, C e B, respectivamente). Lesões dos neurônios motores superiores ou seus axônios descendentes para a medula espinhal (Figura I-60A) produzem fraqueza através da diminuição da ativação dos neurônios motores inferiores. Em geral, os grupos musculares distais são afetados mais severamente do que os proximais, e os movimentos axiais são poupados a menos que a lesão seja grave e bilateral. A espasticidade é típica, mas pode não estar presente agudamente. A fraqueza psicogênica pode ocorrer sem uma base orgânica reconhecível. Ele tende a ser variável, inconsistente, e com um padrão de distribuição que não pode ser explicado em uma base neuroanatômica. Em testes formais, antagonistas podem contrair quando o paciente está supostamente ativando o músculo agonista. A gravidade da fraqueza está fora de sintonia com as atividades diárias do paciente. A fraqueza miopática é produzida por uma diminuição no número ou força contrátil de fibras musculares ativadas dentro das unidades motoras. Com distrofias musculares, miopatias inflamatórias, ou miopatias com necrose de fibra muscular, o número de fibras musculares é reduzido em muitas unidades motoras. No eletromiograma, o tamanho de cada potencial de ação da unidade motora diminui, e as unidades motoras devem ser recrutadas mais rapidamente do que o normal para produzir a potência desejada. Algumas miopatias produzem fraqueza através da perda de força contrátil de fibras musculares ou através de envolvimento relativamente seletivo de fibras tipo 2 (rápidas). Essas miopatias podem não afetar o tamanho dos potenciais de ação da unidade motora individual e são detectadas por uma discrepância entre a atividade elétrica e a força de um músculo. O padrão de fraqueza do neurônio motor inferior resulta de distúrbios dos neurônios motores inferiores nos núcleos motores do tronco cerebral e do chifre anterior da medula espinhal ou da disfunção dos axônios desses neurônios à medida que passam para o músculo esquelético (Figura I-60B). Fraqueza é devido a uma diminuição no número de fibras musculares que podem ser ativadas através de uma perda de neurônios motores ou interrupção de suas conexões com o músculo. A perda de neurônios motores gama não causa fraqueza, mas diminui a tensão nos fusos musculares, o que diminui o tônus muscular e atenua os reflexos do alongamento. Um reflexo de estiramento ausente sugere envolvimento de fibras aferentes do fuso (Tabela I-60). *[Tabela I-60 no PDF original, a partir da p. 60 do arquivo: Causas da fraqueza generalizada episódica]*
+
+![Figura I-60](figs/harrison/secaoI_q060_exp_a.jpg)
+*Figura da página 61 do PDF original (figura do comentário)*
 
 ### Questão 61 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-61 – Cap. 21)
 
@@ -878,7 +898,10 @@ Um homem de 65 anos, com uma longa história de hipertensão, apresenta dormênc
 
 **Gabarito:** A
 
-**Comentário:** Padrões cruzados de distúrbio sensorial, em que um lado da face e o lado oposto do corpo são afetados, localizam-se na medula lateral (Figura I-62). Aqui uma pequena lesão pode danificar tanto o trato trigêmeo descendente ipsilateral quanto as fibras espinotalâmicas ascendentes, subservindo o braço, a perna e o hemitorso opostos. Uma lesão no tegmento do pons e do mesencéfalo, onde os tratos lemniscal e espinotalâmico se fundem, causa perda pansensorial contralateral. Perturbação hemisensorial com formigamento dormência da cabeça aos pés é muitas vezes de origem talâmica, mas também pode surgir a partir da região parietal anterior. Com lesões do lobo parietal envolvendo o córtex ou a substância branca subjacente, os sintomas mais proeminentes são hemineglect contralateral, hemi-inatenção, e uma tendência a não usar a mão e o braço afetados. Em testes sensoriais corticais (por exemplo, discriminação de dois pontos, grafestesia), anormalidades são frequentemente encontradas, mas a sensação primária geralmente está intacta. Se a medula espinhal é transectada, toda a sensação é perdida abaixo do nível de transecção. A função da bexiga e do intestino também estão perdidas, assim como a função motora. *[Figura I-62 no PDF original, p. 62 do arquivo]*
+**Comentário:** Padrões cruzados de distúrbio sensorial, em que um lado da face e o lado oposto do corpo são afetados, localizam-se na medula lateral (Figura I-62). Aqui uma pequena lesão pode danificar tanto o trato trigêmeo descendente ipsilateral quanto as fibras espinotalâmicas ascendentes, subservindo o braço, a perna e o hemitorso opostos. Uma lesão no tegmento do pons e do mesencéfalo, onde os tratos lemniscal e espinotalâmico se fundem, causa perda pansensorial contralateral. Perturbação hemisensorial com formigamento dormência da cabeça aos pés é muitas vezes de origem talâmica, mas também pode surgir a partir da região parietal anterior. Com lesões do lobo parietal envolvendo o córtex ou a substância branca subjacente, os sintomas mais proeminentes são hemineglect contralateral, hemi-inatenção, e uma tendência a não usar a mão e o braço afetados. Em testes sensoriais corticais (por exemplo, discriminação de dois pontos, grafestesia), anormalidades são frequentemente encontradas, mas a sensação primária geralmente está intacta. Se a medula espinhal é transectada, toda a sensação é perdida abaixo do nível de transecção. A função da bexiga e do intestino também estão perdidas, assim como a função motora.
+
+![Figura I-62](figs/harrison/secaoI_q062_exp_a.jpg)
+*Figura da página 62 do PDF original (figura do comentário)*
 
 ### Questão 63 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-63 – Cap. 22)
 
@@ -892,7 +915,10 @@ Um homem sedentário de 58 anos apresenta dor aguda na parte inferior das costas
 
 **Gabarito:** C
 
-**Comentário:** Em lesões do tronco do nervo focal, anormalidades sensoriais são prontamente mapeadas e geralmente têm limites discretos (Figura I-63). Lesões radiculares frequentemente são acompanhadas por dor profunda e dolorosa ao longo do tronco nervoso relacionado. Com a compressão de uma quinta raiz lombar (L5) ou primeira raiz sacral (S1), a partir de um disco intervertebral rompido, a ciática (dor radicular relacionada ao tronco do nervo ciático) é uma manifestação comum. Com uma lesão afetando uma única raiz, os déficits sensoriais podem ser mínimos. *[Figura I-63 no PDF original, p. 62 do arquivo]* ou ausente porque os territórios radiculares adjacentes se sobrepõem extensivamente. Mononeuropatias isoladas podem causar sintomas além do território fornecido pelo nervo afetado, mas anormalidades no exame normalmente se limitam a limites anatômicos apropriados. A perna medial inferior é fornecida pela raiz nervosa L4 e é, portanto, a causa mais provável da dor dessa pessoa.
+**Comentário:** Em lesões do tronco do nervo focal, anormalidades sensoriais são prontamente mapeadas e geralmente têm limites discretos (Figura I-63). Lesões radiculares frequentemente são acompanhadas por dor profunda e dolorosa ao longo do tronco nervoso relacionado. Com a compressão de uma quinta raiz lombar (L5) ou primeira raiz sacral (S1), a partir de um disco intervertebral rompido, a ciática (dor radicular relacionada ao tronco do nervo ciático) é uma manifestação comum. Com uma lesão afetando uma única raiz, os déficits sensoriais podem ser mínimos. ou ausente porque os territórios radiculares adjacentes se sobrepõem extensivamente. Mononeuropatias isoladas podem causar sintomas além do território fornecido pelo nervo afetado, mas anormalidades no exame normalmente se limitam a limites anatômicos apropriados. A perna medial inferior é fornecida pela raiz nervosa L4 e é, portanto, a causa mais provável da dor dessa pessoa.
+
+![Figura I-63](figs/harrison/secaoI_q063_exp_a.jpg)
+*Figura da página 63 do PDF original (figura do comentário)*
 
 ### Questão 64 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-64 – Cap. 22)
 
@@ -989,7 +1015,10 @@ Um homem de 81 anos com histórico de fibrilação atrial e alcoolismo crônico 
 
 **Gabarito:** B
 
-**Comentário:** A apresentação deste paciente é típica da demência de Alzheimer (DA). Em AD, os déficits iniciais envolvem memória episódica, geração de categorias ("nomeie quantos animais você puder em 1 minuto"), e habilidade visuoconstrutiva. Geralmente déficits na memória episódica verbal ou visual são as primeiras anormalidades neuropsicológicas detectadas, e tarefas que exigem que o paciente se lembre de uma longa lista de palavras ou uma série de imagens após um atraso predeterminado demonstrarão déficits na maioria dos pacientes. O AD típico poupa os sistemas motores até mais tarde no curso. O suporte para o diagnóstico de DA inclui atrofia do hipocampo, além da atrofia cortical predominante posterior. Atrofia focal frontal, insular e/ou temporal anterior sugere demência frontotemporal. Demência com corpos de Lewy muitas vezes apresenta atrofia menos proeminente, com maior envolvimento de amígdala do que hipocampo. Na doença de Creutzfeldt-Jakob, a difusão por ressonância magnética revela difusão restrita dentro da fita cortical e/ou gânglios basais na maioria dos pacientes. Extensas anormalidades multifocais da substância branca sugerem uma etiologia vascular. Comunicando hidrocefalia com apagamento de vértices *[Figura I-70 no PDF original, p. 66 do arquivo]* gyri/sulci de convexidade), fissuras de Sylvia, apesar da atrofia cortical mínima, e características adicionais mostradas na Figura I-70, partes AC, sugerem hidrocefalia de pressão normal.
+**Comentário:** A apresentação deste paciente é típica da demência de Alzheimer (DA). Em AD, os déficits iniciais envolvem memória episódica, geração de categorias ("nomeie quantos animais você puder em 1 minuto"), e habilidade visuoconstrutiva. Geralmente déficits na memória episódica verbal ou visual são as primeiras anormalidades neuropsicológicas detectadas, e tarefas que exigem que o paciente se lembre de uma longa lista de palavras ou uma série de imagens após um atraso predeterminado demonstrarão déficits na maioria dos pacientes. O AD típico poupa os sistemas motores até mais tarde no curso. O suporte para o diagnóstico de DA inclui atrofia do hipocampo, além da atrofia cortical predominante posterior. Atrofia focal frontal, insular e/ou temporal anterior sugere demência frontotemporal. Demência com corpos de Lewy muitas vezes apresenta atrofia menos proeminente, com maior envolvimento de amígdala do que hipocampo. Na doença de Creutzfeldt-Jakob, a difusão por ressonância magnética revela difusão restrita dentro da fita cortical e/ou gânglios basais na maioria dos pacientes. Extensas anormalidades multifocais da substância branca sugerem uma etiologia vascular. Comunicando hidrocefalia com apagamento de vértices gyri/sulci de convexidade), fissuras de Sylvia, apesar da atrofia cortical mínima, e características adicionais mostradas na Figura I-70, partes AC, sugerem hidrocefalia de pressão normal.
+
+![Figura I-70](figs/harrison/secaoI_q070_exp_a.jpg)
+*Figura da página 67 do PDF original (figura do comentário)*
 
 ### Questão 71 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-71 – Cap. 25)
 
@@ -1037,8 +1066,6 @@ Qual das seguintes afirmações sobre a doença de Alzheimer é verdade?
 
 Um homem de 58 anos com histórico de hipertensão e diabetes mal controlada é levado ao hospital porque estava sentado com a esposa em casa tomando café da manhã quando, de repente, começou a dizer palavras que não faziam sentido. No pronto-socorro, ele foi avaliado por acidente vascular cerebral agudo. Descobriu-se que ele tinha um êmbolo na divisão inferior da artéria cerebral média afetando a área de Wernicke. Qual dos seguintes você esperaria encontrar no exame?
 
-*(Figura no PDF original, p. 22 do arquivo)*
-
 - a) Compreensão; repetição, nomeação prejudicada; fluência intacta
 - b) Compreensão intacta; repetição, nomeação, fluência prejudicada
 - c) Compreensão; repetição, nomeação e deficiência de fluência
@@ -1052,7 +1079,8 @@ Um homem de 58 anos com histórico de hipertensão e diabetes mal controlada é 
 
 Um homem de 65 anos experimenta um acidente vascular cerebral isquêmico que afeta o território da artéria cerebral anterior direita. Após o acidente vascular cerebral, uma avaliação revela as descobertas mostradas na Figura I-75. Qual dos seguintes diagnósticos esse número sugere?
 
-*(Figura no PDF original, p. 23 do arquivo)*
+![Figura I-75](figs/harrison/secaoI_q075_a.jpg)
+*Figura da página 23 do PDF original*
 
 - a) Construção de apraxia
 - b) Hemianopia.
@@ -1068,7 +1096,8 @@ Um homem de 65 anos experimenta um acidente vascular cerebral isquêmico que afe
 
 Um homem de 74 anos, com histórico de hipertensão bem tratada, apresenta uma visão desfocada e indolor de um lado. Você faz o teste da lanterna giratória e os resultados são mostrados na Figura I-76. O painel A mostra o paciente sentado em um quarto escuro, o painel B mostra-o com a lanterna brilhando em seu olho direito, e o painel C mostra a lanterna brilhando em seu olho esquerdo. Qual é a provável causa do defeito mostrado?
 
-*(Figura no PDF original, p. 24 do arquivo)*
+![Figura I-76](figs/harrison/secaoI_q076_a.jpg)
+*Figura da página 24 do PDF original*
 
 - a) Neuropatia óptica bilateral
 - b) Lesão do quiasma óptico
@@ -1084,7 +1113,8 @@ Um homem de 74 anos, com histórico de hipertensão bem tratada, apresenta uma v
 
 Uma mulher de 28 anos vem ao pronto-socorro com dores de cabeça novas, bilaterais e severas. Ela só toma tetraciclina para acne. Seus sinais vitais são pressão arterial 124/78, frequência cardíaca 102 batimentos/min, SaO2 98% e frequência respiratória 14 respirações/min. O exame neurológico está dentro dos limites normais. A oftalmoscopia do olho esquerdo é mostrada na Figura I-77. Qual dos seguintes é a melhor recomendação para diagnóstico e tratamento?
 
-*(Figura no PDF original, p. 24 do arquivo)*
+![Figura I-77](figs/harrison/secaoI_q077_a.jpg)
+*Figura da página 24 do PDF original*
 
 - a) Acetaminofeno, aspirina, cafeína
 - b) Verifique os laboratórios para glicose elevada, comece a insulina
@@ -1122,7 +1152,10 @@ Você está vendo a Sra. Ruth hoje na clínica. Nas 6 semanas anteriores, ela n�
 
 **Gabarito:** C
 
-**Comentário:** Este paciente tem uma clássica hemianopsia. Nesta condição, as células ganglionares nasais descussam o trato óptico contralateral. Fibras decussantes são sensíveis à pressão e, portanto, mais facilmente danificadas. Como as células ganglionares nasais são responsáveis pela visão nos campos temporais, o dano produz uma hemianopsia bitempórica. As condições associadas incluem lesões pituitária ou outras lesões selárias, como craniofaringiomas ou aneurismas. A imagem do sistema nervoso central está garantida. Danos na retina direita produziriam perda de visão apenas no olho direito. Da mesma forma, danos ao nervo óptico esquerdo produziriam perda de visão apenas no olho esquerdo; ambas as lesões são chamadas de "pré-quiasmáticas" porque estão presentes antes do quiasma óptico. Lesões do lobo occipital direito, como um acidente vascular cerebral, produziriam uma hemianopsia homônima dos campos visuais esquerdos, muitas vezes com poupamento macular. Danos no lobo parietal esquerdo produziriam uma quadrantopsia inferior direita, como visto na Figura I-79, que mostra a localização da lesão cerebral e o resultado do padrão de perda do campo visual. Defeitos do campo pré-quiasmal monocular: Defeitos do campo quiasmal ou pós-quiasmal binocular: Esquerda direita *[Figura I-79 no PDF original, p. 71 do arquivo]*
+**Comentário:** Este paciente tem uma clássica hemianopsia. Nesta condição, as células ganglionares nasais descussam o trato óptico contralateral. Fibras decussantes são sensíveis à pressão e, portanto, mais facilmente danificadas. Como as células ganglionares nasais são responsáveis pela visão nos campos temporais, o dano produz uma hemianopsia bitempórica. As condições associadas incluem lesões pituitária ou outras lesões selárias, como craniofaringiomas ou aneurismas. A imagem do sistema nervoso central está garantida. Danos na retina direita produziriam perda de visão apenas no olho direito. Da mesma forma, danos ao nervo óptico esquerdo produziriam perda de visão apenas no olho esquerdo; ambas as lesões são chamadas de "pré-quiasmáticas" porque estão presentes antes do quiasma óptico. Lesões do lobo occipital direito, como um acidente vascular cerebral, produziriam uma hemianopsia homônima dos campos visuais esquerdos, muitas vezes com poupamento macular. Danos no lobo parietal esquerdo produziriam uma quadrantopsia inferior direita, como visto na Figura I-79, que mostra a localização da lesão cerebral e o resultado do padrão de perda do campo visual. Defeitos do campo pré-quiasmal monocular: Defeitos do campo quiasmal ou pós-quiasmal binocular: Esquerda direita
+
+![Figura I-79](figs/harrison/secaoI_q079_exp_a.jpg)
+*Figura da página 72 do PDF original (figura do comentário)*
 
 ### Questão 80 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-80 – Cap. 29)
 
@@ -1164,7 +1197,10 @@ Todos os nervos cranianos da lista são combinados corretamente com seu territó
 
 **Gabarito:** D
 
-**Comentário:** A informação do sabor (Figura I-82) é enviada ao cérebro através de três nervos cranianos (NCs): CN VII (o nervo facial), que envolve o nervo intermediário com seus ramos, os nervos petrosal e corda timpâni maiores; CN IX (o nervo glossofaríngeo); e CN X (o nervo vago). CN VII inerva a língua anterior e todo o palato mole; CN IX inerva a língua posterior; e CN X inerva a superfície laríngea da epiglote, laringe e porção proximal do esôfago. O ramo mandibular da CN V (V3) transmite informações somatossensorial (por exemplo, toque, queima, resfriamento, irritação) para o cérebro. Embora não seja tecnicamente um nervo gustativo, a CN V compartilha as rotas nervosas primárias com muitas das fibras nervosas gustativas e adiciona temperatura, textura, pungência e espidez à experiência do sabor. O nervo corda tímpano é famoso por fazer um curso recorrente através do canal facial na porção petrosal do osso temporal, passando pelo ouvido médio, e depois saindo do crânio através do petrotímpano. *[Figura I-82 no PDF original, p. 73 do arquivo]* fissura, onde se junta ao nervo lingual (uma divisão da CN V) perto da língua. Este nervo também transporta fibras parassimpáticas para as glândulas submandibulares e sublinguais, enquanto o nervo petrosal maior fornece as glândulas palatinas, influenciando a produção de saliva.
+**Comentário:** A informação do sabor (Figura I-82) é enviada ao cérebro através de três nervos cranianos (NCs): CN VII (o nervo facial), que envolve o nervo intermediário com seus ramos, os nervos petrosal e corda timpâni maiores; CN IX (o nervo glossofaríngeo); e CN X (o nervo vago). CN VII inerva a língua anterior e todo o palato mole; CN IX inerva a língua posterior; e CN X inerva a superfície laríngea da epiglote, laringe e porção proximal do esôfago. O ramo mandibular da CN V (V3) transmite informações somatossensorial (por exemplo, toque, queima, resfriamento, irritação) para o cérebro. Embora não seja tecnicamente um nervo gustativo, a CN V compartilha as rotas nervosas primárias com muitas das fibras nervosas gustativas e adiciona temperatura, textura, pungência e espidez à experiência do sabor. O nervo corda tímpano é famoso por fazer um curso recorrente através do canal facial na porção petrosal do osso temporal, passando pelo ouvido médio, e depois saindo do crânio através do petrotímpano. fissura, onde se junta ao nervo lingual (uma divisão da CN V) perto da língua. Este nervo também transporta fibras parassimpáticas para as glândulas submandibulares e sublinguais, enquanto o nervo petrosal maior fornece as glândulas palatinas, influenciando a produção de saliva.
+
+![Figura I-82](figs/harrison/secaoI_q082_exp_a.jpg)
+*Figura da página 73 do PDF original (figura do comentário)*
 
 ### Questão 83 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-83 – Cap. 29)
 
@@ -1254,7 +1290,8 @@ Um homem de 63 anos se apresenta na clínica com 1 dia de dificuldade com a fala
 
 Uma estudante de câmbio de 18 ano de idade vem para a clínica de saúde da universidade reclamando de 1 dia de febres para 39.4°C (103°F) e dor de garganta grave ao ponto que ela não pode engolir suas secreções orais. Seu exame é notável por estridor inspiratório e desconforto respiratório. A radiografia lateral do pescoço dela é mostrada na Figura I-89. Qual das seguintes vacinas diminuiu a incidência desta condição em crianças?
 
-*(Figura no PDF original, p. 26 do arquivo)*
+![Figura I-89](figs/harrison/secaoI_q089_a.jpg)
+*Figura da página 26 do PDF original*
 
 - a) Hemophilus influenzae tipo B
 - b) MMR (cereais-bombas-rubéola)
@@ -1270,7 +1307,8 @@ Uma estudante de câmbio de 18 ano de idade vem para a clínica de saúde da uni
 
 Um estudante universitário de 19 anos apresenta 3 dias de dor no lado esquerdo abaixo da orelha e se sentindo febril. Ele notou congestão nasal nas últimas 2 semanas devido à alta contagem de pólen. A dor piorou apesar de tomar descongestionantes e paracetamol. Ele tem um histórico de rinite alérgica e vários episódios de otite média. Ao exame, há sensibilidade, algum inchaço no processo da mastoide esquerda, e fluido atrás da membrana temporal esquerda. Por causa de sua história, uma tomografia computadorizada é obtida e é mostrada na Figura I-90. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 26 do arquivo)*
+![Figura I-90](figs/harrison/secaoI_q090_a.jpg)
+*Figura da página 27 do PDF original*
 
 - a) Mastoidite aguda
 - b) Otite externa
@@ -1314,7 +1352,8 @@ Qual dos seguintes é verdade sobre xerostomia ou boca seca?
 
 Um homem de 58 anos vem à clínica para um exame físico de rotina. Ele tem um histórico de hiperlipidemia e hipertensão controlada com atorvastatina e enalapril. Apesar do aconselhamento, ele fuma 1 maço de cigarros por dia. Ao exame físico, você percebe algumas ulcerações na boca abaixo da língua (Figura I-93). As lesões não são dolorosas, e o paciente não relata sintomas recentes da boca. Este paciente está em maior risco de qual dos seguintes distúrbios?
 
-*(Figura no PDF original, p. 27 do arquivo)*
+![Figura I-93](figs/harrison/secaoI_q093_a.jpg)
+*Figura da página 27 do PDF original*
 
 - a) Doença celíaca.
 - b) Doença de Crohn
@@ -1337,7 +1376,10 @@ Todos os seguintes sintomas descritos pelos pacientes são corretamente combinad
 
 **Gabarito:** D
 
-**Comentário:** Dispneia é definida como a experiência subjetiva de desconforto respiratório que consiste em sensações qualitativamente distintas que variam em intensidade. A experiência deriva de interações entre múltiplos fatores fisiológicos, psicológicos, sociais e ambientais e pode induzir respostas fisiológicas e comportamentais secundárias. A dispneia, um sintoma, só pode ser percebida pela pessoa que a experimenta e, portanto, deve ser auto-relatada. Em contraste, sinais de aumento do trabalho respiratório, como taquipneia, uso de músculos acessórios e retração intercostal, podem ser medidos e relatados pelos médicos. Até metade dos pacientes internados e um quarto dos pacientes ambulatoriais experimentam dispneia. Além disso, é cada vez mais apreciado que o grau de dispneia pode prever melhor os resultados da doença pulmonar obstrutiva crônica (DPOC) do que o volume expiratório forçado em 1 segundo (VEF1), e medidas formais de dispneia foram incorporadas às diretrizes de avaliação da gravidade da DPOC de 2017. A dispneia crônica, que é definida como sintomas que duram mais de 1 mês, pode surgir de uma ampla gama de diferentes condições subjacentes, mais comumente atribuíveis a condições pulmonares ou cardíacas que representam até 85% das causas subjacentes da dispneia. No entanto, até um terço dos pacientes pode ter razões multifatoriais subjacentes à dispneia (Figura I-94). *[Figura I-94 no PDF original, p. 77 do arquivo]* Os sinais aferentes desencadeiam o sistema nervoso central (cérebro e/ou córtex) e incluem principalmente (1) quimiorreceptores periféricos no corpo carotídeo e o arco da aorta e quimiorreceptores centrais na medula que são ativados por hipoxemia, hipercapnia ou acidemia, e podem produzir uma sensação de “fome do ar”, e (2) mecanorreceptores da parede do tórax associados a uma via aérea superior, pulmões (incluindo os receptores de alongamento).
+**Comentário:** Dispneia é definida como a experiência subjetiva de desconforto respiratório que consiste em sensações qualitativamente distintas que variam em intensidade. A experiência deriva de interações entre múltiplos fatores fisiológicos, psicológicos, sociais e ambientais e pode induzir respostas fisiológicas e comportamentais secundárias. A dispneia, um sintoma, só pode ser percebida pela pessoa que a experimenta e, portanto, deve ser auto-relatada. Em contraste, sinais de aumento do trabalho respiratório, como taquipneia, uso de músculos acessórios e retração intercostal, podem ser medidos e relatados pelos médicos. Até metade dos pacientes internados e um quarto dos pacientes ambulatoriais experimentam dispneia. Além disso, é cada vez mais apreciado que o grau de dispneia pode prever melhor os resultados da doença pulmonar obstrutiva crônica (DPOC) do que o volume expiratório forçado em 1 segundo (VEF1), e medidas formais de dispneia foram incorporadas às diretrizes de avaliação da gravidade da DPOC de 2017. A dispneia crônica, que é definida como sintomas que duram mais de 1 mês, pode surgir de uma ampla gama de diferentes condições subjacentes, mais comumente atribuíveis a condições pulmonares ou cardíacas que representam até 85% das causas subjacentes da dispneia. No entanto, até um terço dos pacientes pode ter razões multifatoriais subjacentes à dispneia (Figura I-94). Os sinais aferentes desencadeiam o sistema nervoso central (cérebro e/ou córtex) e incluem principalmente (1) quimiorreceptores periféricos no corpo carotídeo e o arco da aorta e quimiorreceptores centrais na medula que são ativados por hipoxemia, hipercapnia ou acidemia, e podem produzir uma sensação de “fome do ar”, e (2) mecanorreceptores da parede do tórax associados a uma via aérea superior, pulmões (incluindo os receptores de alongamento).
+
+![Figura I-94](figs/harrison/secaoI_q094_exp_a.jpg)
+*Figura da página 78 do PDF original (figura do comentário)*
 
 ### Questão 95 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-95 – Cap. 34)
 
@@ -1365,7 +1407,10 @@ Vai de ônibus para casa depois de uma clínica ocupada um dia. Um homem se sent
 
 **Gabarito:** A
 
-**Comentário:** Embora comum na vida cotidiana, o reflexo da tosse é bastante complexo. A tosse espontânea é desencadeada pela estimulação de terminações nervosas sensoriais que se pensa serem principalmente receptores de adaptação rápida e fibras C. Ambos os estímulos químicos (por exemplo, capsaicina) e mecânicos (por exemplo, partículas na poluição do ar) podem iniciar o reflexo da tosse. Um canal de íons catiônicos - o potencial de receptor transitório vanilloid 1 (TRPV1) - encontrado em receptores de rápida adaptação e fibras C é o receptor de capsaicina, e sua expressão é aumentada em pacientes com tosse crônica. As terminações nervosas aferentes inervam ricamente a faringe, a laringe e as vias aéreas até o nível dos bronquíolos terminais e se estendem para o parênquima pulmonar. Eles também podem estar localizados no meato auditivo externo (o ramo auricular do nervo vago, ou nervo Arnold) e no esôfago. Sinais sensoriais viajam através do vago e nervos laríngeos superiores para uma região do tronco cerebral no núcleo do tracto solitário vagamente identificado como o "centro de tosse". O aduto das cordas vocais, levando à oclusão transitória das vias aéreas superiores. Os músculos expiratórios se contraem, gerando pressões intratorácicas positivas de até 300 mmHg. Com a liberação súbita da contração laríngea, fluxos expiratórios rápidos são gerados, excedendo o "envelope" normal do fluxo expiratório máximo visto na curva de fluxo-volume (Figura I-96). A contração do músculo liso brônquico, juntamente com a compressão dinâmica das vias aéreas, estreita os lúmens das vias aéreas e maximiza a velocidade da expiração. A energia cinética *[Figura I-96 no PDF original, p. 79 do arquivo]* disponível para desalojar muco do interior das paredes das vias aéreas é diretamente proporcional ao quadrado da velocidade do fluxo de ar expiratório. Uma respiração profunda antes de uma tosse otimiza a função dos músculos expiratórios; uma série de tosses repetitivas em volumes pulmonares sucessivamente mais baixos varre o ponto de velocidade expiratória máxima progressivamente para a periferia pulmonar.
+**Comentário:** Embora comum na vida cotidiana, o reflexo da tosse é bastante complexo. A tosse espontânea é desencadeada pela estimulação de terminações nervosas sensoriais que se pensa serem principalmente receptores de adaptação rápida e fibras C. Ambos os estímulos químicos (por exemplo, capsaicina) e mecânicos (por exemplo, partículas na poluição do ar) podem iniciar o reflexo da tosse. Um canal de íons catiônicos - o potencial de receptor transitório vanilloid 1 (TRPV1) - encontrado em receptores de rápida adaptação e fibras C é o receptor de capsaicina, e sua expressão é aumentada em pacientes com tosse crônica. As terminações nervosas aferentes inervam ricamente a faringe, a laringe e as vias aéreas até o nível dos bronquíolos terminais e se estendem para o parênquima pulmonar. Eles também podem estar localizados no meato auditivo externo (o ramo auricular do nervo vago, ou nervo Arnold) e no esôfago. Sinais sensoriais viajam através do vago e nervos laríngeos superiores para uma região do tronco cerebral no núcleo do tracto solitário vagamente identificado como o "centro de tosse". O aduto das cordas vocais, levando à oclusão transitória das vias aéreas superiores. Os músculos expiratórios se contraem, gerando pressões intratorácicas positivas de até 300 mmHg. Com a liberação súbita da contração laríngea, fluxos expiratórios rápidos são gerados, excedendo o "envelope" normal do fluxo expiratório máximo visto na curva de fluxo-volume (Figura I-96). A contração do músculo liso brônquico, juntamente com a compressão dinâmica das vias aéreas, estreita os lúmens das vias aéreas e maximiza a velocidade da expiração. A energia cinética disponível para desalojar muco do interior das paredes das vias aéreas é diretamente proporcional ao quadrado da velocidade do fluxo de ar expiratório. Uma respiração profunda antes de uma tosse otimiza a função dos músculos expiratórios; uma série de tosses repetitivas em volumes pulmonares sucessivamente mais baixos varre o ponto de velocidade expiratória máxima progressivamente para a periferia pulmonar.
+
+![Figura I-96](figs/harrison/secaoI_q096_exp_a.jpg)
+*Figura da página 80 do PDF original (figura do comentário)*
 
 ### Questão 97 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-97 – Cap. 35)
 
@@ -1463,7 +1508,10 @@ A Sra. Copell é uma dançarina profissional de 39 anos que vem te ver para perg
 
 **Gabarito:** B
 
-**Comentário:** O prolapso da válvula mitral (MVP), também chamado de síndrome do clique-muro sistólico, síndrome de Barlow, síndrome da válvula de disquete e síndrome do folheto mitral, é uma síndrome clínica relativamente comum, mas altamente variável, resultante de diversos mecanismos patológicos do aparelho da válvula mitral. MVP é a anormalidade mais comum que leva à insuficiência mitral primária (RM). Um som nonjection midsystolic (C) ocorre em MVP e é seguido por um sopro sistólico tardio que crescendos ao segundo som do coração (S2). Um sopro sistólico tardio que é melhor ouvido no ápice do ventrículo esquerdo é geralmente devido ao MVP. De pé diminui o retorno venoso, o coração torna-se menor, C se aproxima do primeiro som do coração (S1), e o murmúrio mitral regurgitante tem um início anterior. Com agachamento rápido, retorno venoso e aumento da carga; o coração se torna maior; C se move em direção a S2; e a duração do murmúrio encurta (Figura I-103). *[Figura I-103 no PDF original, p. 82 do arquivo]*
+**Comentário:** O prolapso da válvula mitral (MVP), também chamado de síndrome do clique-muro sistólico, síndrome de Barlow, síndrome da válvula de disquete e síndrome do folheto mitral, é uma síndrome clínica relativamente comum, mas altamente variável, resultante de diversos mecanismos patológicos do aparelho da válvula mitral. MVP é a anormalidade mais comum que leva à insuficiência mitral primária (RM). Um som nonjection midsystolic (C) ocorre em MVP e é seguido por um sopro sistólico tardio que crescendos ao segundo som do coração (S2). Um sopro sistólico tardio que é melhor ouvido no ápice do ventrículo esquerdo é geralmente devido ao MVP. De pé diminui o retorno venoso, o coração torna-se menor, C se aproxima do primeiro som do coração (S1), e o murmúrio mitral regurgitante tem um início anterior. Com agachamento rápido, retorno venoso e aumento da carga; o coração se torna maior; C se move em direção a S2; e a duração do murmúrio encurta (Figura I-103).
+
+![Figura I-103](figs/harrison/secaoI_q103_exp_a.jpg)
+*Figura da página 82 do PDF original (figura do comentário)*
 
 ### Questão 104 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-104 – Cap. 38)
 
@@ -1477,7 +1525,10 @@ O Sr. Carpentier se apresenta na sala de emergência com 2 semanas de febre e 30
 
 **Gabarito:** D
 
-**Comentário:** A regurgitação mitral aguda e grave (RM) em um átrio esquerdo normal, relativamente não compatível, resulta em um sopro sistólico precoce decrescendo melhor ouvido ou apenas medial ao impulso apical (Figura I-104). Este murmúrio é muitas vezes muito suave, e de fato, cerca de 50% dos casos de RM aguda grave não têm nenhum murmúrio. Essas características refletem a atenuação progressiva do gradiente de pressão entre o ventrículo esquerdo e o átrio esquerdo durante a sístole devido ao rápido aumento da pressão atrial esquerda causada pela carga súbita de volume em uma câmara despreparada e não compatível e contrastam acentuadamente com as características auscultatórias da RM crônica. As configurações clínicas em que a RM aguda e grave ocorrem incluem (1) ruptura muscular papilar complicando infarto agudo do miocárdio, (2) ruptura de cordae tendineae no cenário da doença da valva mitral mixomatosa, (3) endocardite infecciosa (que provavelmente é o caso do Sr. Carpentier) e (4) traumatismo da parede torácica. O murmúrio deve ser distinguido daquele associado à ruptura do septo ventricular pós-infarto miocárdico, que é acompanhada por uma emoção sistólica na borda esternal esquerda em quase todos os pacientes e é holossistólica em duração. O sopro holossistólico da RM crônica é melhor ouvido no ápice do ventrículo esquerdo e irradia para a axila; geralmente é agudo e estabilizado na configuração por causa da grande diferença entre a pressão do ventrículo esquerdo e do átrio esquerdo em toda a sístole. Em contraste com o MR agudo, a conformidade atrial esquerda é *[Figura I-104 no PDF original, p. 82 do arquivo]* normal ou até mesmo aumentada em RM crônica. Como resultado, há apenas um pequeno aumento na pressão atrial esquerda para qualquer aumento no volume regurgitante.
+**Comentário:** A regurgitação mitral aguda e grave (RM) em um átrio esquerdo normal, relativamente não compatível, resulta em um sopro sistólico precoce decrescendo melhor ouvido ou apenas medial ao impulso apical (Figura I-104). Este murmúrio é muitas vezes muito suave, e de fato, cerca de 50% dos casos de RM aguda grave não têm nenhum murmúrio. Essas características refletem a atenuação progressiva do gradiente de pressão entre o ventrículo esquerdo e o átrio esquerdo durante a sístole devido ao rápido aumento da pressão atrial esquerda causada pela carga súbita de volume em uma câmara despreparada e não compatível e contrastam acentuadamente com as características auscultatórias da RM crônica. As configurações clínicas em que a RM aguda e grave ocorrem incluem (1) ruptura muscular papilar complicando infarto agudo do miocárdio, (2) ruptura de cordae tendineae no cenário da doença da valva mitral mixomatosa, (3) endocardite infecciosa (que provavelmente é o caso do Sr. Carpentier) e (4) traumatismo da parede torácica. O murmúrio deve ser distinguido daquele associado à ruptura do septo ventricular pós-infarto miocárdico, que é acompanhada por uma emoção sistólica na borda esternal esquerda em quase todos os pacientes e é holossistólica em duração. O sopro holossistólico da RM crônica é melhor ouvido no ápice do ventrículo esquerdo e irradia para a axila; geralmente é agudo e estabilizado na configuração por causa da grande diferença entre a pressão do ventrículo esquerdo e do átrio esquerdo em toda a sístole. Em contraste com o MR agudo, a conformidade atrial esquerda é normal ou até mesmo aumentada em RM crônica. Como resultado, há apenas um pequeno aumento na pressão atrial esquerda para qualquer aumento no volume regurgitante.
+
+![Figura I-104](figs/harrison/secaoI_q104_exp_a.jpg)
+*Figura da página 83 do PDF original (figura do comentário)*
 
 ### Questão 105 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-105 – Cap. 38)
 
@@ -1640,7 +1691,10 @@ O Sr. Gruakar é um homem de 63 anos com inchaço abdominal nos últimos meses. 
 
 **Gabarito:** E
 
-**Comentário:** Com base no alto gradiente de albumina ascite sérica (SAAG) e baixa proteína ascítica, ele provavelmente tem cirrose (Figura I-115). O tratamento inicial para ascite cirrótica é a restrição da ingestão de sódio para 2 g/d. Quando a restrição de sódio por si só é inadequada para controlar ascite, diuréticos orais - tipicamente a combinação de espironolactona e furosemida - são usados. A espironolactona é um antagonista da aldosterona que inibe a reabsorção de sódio no túbulo contorcido distal do rim. O uso de espironolactona pode ser limitado por hiponatremia, hipercalemia e ginecomastia dolorosa. Ascite maligna não responde à restrição de sódio ou diuréticos. *[Figura I-115 no PDF original, p. 86 do arquivo]*
+**Comentário:** Com base no alto gradiente de albumina ascite sérica (SAAG) e baixa proteína ascítica, ele provavelmente tem cirrose (Figura I-115). O tratamento inicial para ascite cirrótica é a restrição da ingestão de sódio para 2 g/d. Quando a restrição de sódio por si só é inadequada para controlar ascite, diuréticos orais - tipicamente a combinação de espironolactona e furosemida - são usados. A espironolactona é um antagonista da aldosterona que inibe a reabsorção de sódio no túbulo contorcido distal do rim. O uso de espironolactona pode ser limitado por hiponatremia, hipercalemia e ginecomastia dolorosa. Ascite maligna não responde à restrição de sódio ou diuréticos.
+
+![Figura I-115](figs/harrison/secaoI_q115_exp_a.jpg)
+*Figura da página 87 do PDF original (figura do comentário)*
 
 ### Questão 116 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-116 – Cap. 46)
 
@@ -1857,8 +1911,6 @@ Um homem de 55 anos com uma recente colectomia parcial do lado direito para cân
 | pH arterial | 7.50 |
 | PaCO2 | 47 mmHg |
 
-*(Figura no PDF original, p. 34 do arquivo)*
-
 - a) Acidose metabólica
 - b) Alcalose metabólica
 - c) Acidose respiratória
@@ -1886,7 +1938,8 @@ John Rickerd é um homem de 18 anos com um histórico de depressão que se apres
 
 Um homem de 51 anos vem à sua clínica por causa de mudanças progressivas na cor da pele de suas mãos. Uma foto de suas mãos é mostrada na Figura I-131. Qual das seguintes técnicas de diagnóstico confirmaria o diagnóstico?
 
-*(Figura no PDF original, p. 34 do arquivo)*
+![Figura I-131](figs/harrison/secaoI_q131_a.jpg)
+*Figura da página 34 do PDF original*
 
 - a) Diascopia com aparência marrom-rosa de geléia de maçã
 - b) Preparação de KOH mostrando pseudo-hifas
@@ -1916,7 +1969,8 @@ Vacinas contra a varíola foram interrompidas há várias décadas para a popula
 
 Um menino de 6 anos é trazido por sua mãe reclamando de aproximadamente 6 meses de coceira e descamação da pele dentro dos cotovelos (Figura I-133). A área fica vermelha ocasionalmente e melhora com over-the-counter cremes esteróides tópicos. Não há febre, calafrios, suores noturnos, ou estrias vermelhas subindo o braço. A família tem um gato de estimação e vive em um apartamento limpo. Todas as seguintes afirmações sobre esta criança são verdadeiras, EXCETO:
 
-*(Figura no PDF original, p. 35 do arquivo)*
+![Figura I-133](figs/harrison/secaoI_q133_a.jpg)
+*Figura da página 35 do PDF original*
 
 - a) Ambos os pais têm um histórico de dermatite atópica.
 - b) Ele provavelmente tem história de asma ou rinite atópica.
@@ -1932,7 +1986,8 @@ Um menino de 6 anos é trazido por sua mãe reclamando de aproximadamente 6 mese
 
 Uma mulher de 42 anos apresenta novas úlceras em suas extremidades inferiores bilaterais. Eles começaram como pústulas, mas depois se transformaram em úlceras com bordas necróticas e um halo eritematoso periférico. Uma imagem da lesão é mostrada na Figura I-134. Ela nunca teve lesões como esta antes. Seu histórico médico é notável apenas por colite ulcerativa e uma trombose venosa profunda diagnosticada há 4 meses atrás para a qual ela está em varfarina desde então. Qual das seguintes é a causa mais provável de suas úlceras?
 
-*(Figura no PDF original, p. 35 do arquivo)*
+![Figura I-134](figs/harrison/secaoI_q134_a.jpg)
+*Figura da página 35 do PDF original*
 
 - a) Colesterol emboli
 - b) Eritema multiforme
@@ -1962,7 +2017,8 @@ Uma mulher de 45 anos se queixa de perda de cabelo. Ela afirma que sempre que es
 
 Um homem de 29 anos se apresenta à sua clínica com lesões de pele no rosto, couro cabeludo e ao redor das orelhas, como visto na Figura I-136. As lesões inicialmente eram pápulas eritematosas com uma escala espessa e aderente que, quando removida, sua parte inferior mostra pequenas excrescências que se correlacionam com as aberturas dos folículos pilosos. Qual dos seguintes seria esperado na biópsia de uma dessas lesões?
 
-*(Figura no PDF original, p. 36 do arquivo)*
+![Figura I-136](figs/harrison/secaoI_q136_a.jpg)
+*Figura da página 36 do PDF original*
 
 - a) Depósitos de IgG na superfície de queratinócitos.
 - b) A imunofluorescência direta provavelmente será normal.
@@ -1978,7 +2034,8 @@ Um homem de 29 anos se apresenta à sua clínica com lesões de pele no rosto, c
 
 Um homem de 73 anos desenvolve lesões pruriginosas em sua parte inferior do abdômen, virilha e pernas. As lesões começam com placas vermelhas levantadas e progridem para bolhas tensas. Após a ruptura, essas lesões se curaram em grande parte sem cicatrizes, exceto quando excessivamente inflamadas por escoriação. Ele não teve alterações em seus medicamentos crônicos para diabetes mellitus, gota e hipertrofia prostática benigna. Ele foi tratado anteriormente por carcinoma de células renais há 15 anos. Uma imagem de sua erupção é mostrada na Figura I-137. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 36 do arquivo)*
+![Figura I-137](figs/harrison/secaoI_q137_a.jpg)
+*Figura da página 36 do PDF original*
 
 - a) Pemphigoid bolhoso
 - b) Epidermólise bolhosa aquiseita
@@ -2016,7 +2073,10 @@ Quais dos seguintes tipos de erupções cutâneas são as reações cutâneas ma
 
 **Gabarito:** A
 
-**Comentário:** Em uma série de 48.0005 pacientes internados ao longo de um período de 20 anos, erupção morbiliforme (91%) e urticária (6%) foram as reações cutâneas mais frequentes (Figura I-139). Erupções morbiliformes ou maculopapulares são as mais comuns de todas as reações induzidas por drogas, muitas vezes começam no tronco ou em áreas intertriginosas, e consistem em máculas e pápulas eritematosas que são simétricas e confluentes. Envolvimento de membranas mucosas é raro e deve levar em consideração a síndrome de Stevens-Johnson. Reações graves são muito raras para serem detectadas em tais coortes. Embora raras, reações cutâneas graves a drogas têm um impacto importante na saúde por causa de sequelas significativas, incluindo mortalidade. O diagnóstico de erupções morbiliformes raramente é assistido por testes laboratoriais. A biópsia da pele muitas vezes mostra alterações inflamatórias inespecíficas. As erupções adversas de drogas são responsáveis pela hospitalização, aumentam a duração da internação e podem ser fatais. *[Figura I-139 no PDF original, p. 94 do arquivo]*
+**Comentário:** Em uma série de 48.0005 pacientes internados ao longo de um período de 20 anos, erupção morbiliforme (91%) e urticária (6%) foram as reações cutâneas mais frequentes (Figura I-139). Erupções morbiliformes ou maculopapulares são as mais comuns de todas as reações induzidas por drogas, muitas vezes começam no tronco ou em áreas intertriginosas, e consistem em máculas e pápulas eritematosas que são simétricas e confluentes. Envolvimento de membranas mucosas é raro e deve levar em consideração a síndrome de Stevens-Johnson. Reações graves são muito raras para serem detectadas em tais coortes. Embora raras, reações cutâneas graves a drogas têm um impacto importante na saúde por causa de sequelas significativas, incluindo mortalidade. O diagnóstico de erupções morbiliformes raramente é assistido por testes laboratoriais. A biópsia da pele muitas vezes mostra alterações inflamatórias inespecíficas. As erupções adversas de drogas são responsáveis pela hospitalização, aumentam a duração da internação e podem ser fatais.
+
+![Figura I-139](figs/harrison/secaoI_q139_exp_a.jpg)
+*Figura da página 94 do PDF original (figura do comentário)*
 
 ### Questão 140 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-140 – Cap. 57)
 
@@ -2030,7 +2090,10 @@ Todos os seguintes testes laboratoriais são úteis para determinar a causa da f
 
 **Gabarito:** E
 
-**Comentário:** As porfirinas circulam na corrente sanguínea e se difundem na pele, onde absorvem energia solar, ficam fotoexcitadas, geram espécies reativas de oxigênio (ROS) e evocam fotossensibilidade cutânea. O mecanismo de fotossensibilização da porfirina é conhecido por ser fotodinâmico, ou dependente de oxigênio, e é mediado por ROS como oxigênio singleto e ânions superóxido. O lúpus também está associado à fotossensibilidade e anticorpos antinucleares e anticorpos anti-Ro e anti-La são úteis nesse diagnóstico. Os níveis de vitamina D podem ser afetados pela exposição ao sol, mas não são úteis para determinar a causa da fotossensibilidade (Figura I-140). *[Figura I-140 no PDF original, p. 95 do arquivo]*
+**Comentário:** As porfirinas circulam na corrente sanguínea e se difundem na pele, onde absorvem energia solar, ficam fotoexcitadas, geram espécies reativas de oxigênio (ROS) e evocam fotossensibilidade cutânea. O mecanismo de fotossensibilização da porfirina é conhecido por ser fotodinâmico, ou dependente de oxigênio, e é mediado por ROS como oxigênio singleto e ânions superóxido. O lúpus também está associado à fotossensibilidade e anticorpos antinucleares e anticorpos anti-Ro e anti-La são úteis nesse diagnóstico. Os níveis de vitamina D podem ser afetados pela exposição ao sol, mas não são úteis para determinar a causa da fotossensibilidade (Figura I-140).
+
+![Figura I-140](figs/harrison/secaoI_q140_exp_a.jpg)
+*Figura da página 95 do PDF original (figura do comentário)*
 
 ### Questão 141 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-141 – Cap. 57)
 
@@ -2064,7 +2127,8 @@ Um glóbulo vermelho normal tem aproximadamente o tamanho de qual dos seguintes:
 
 Um homem de 65 anos está sendo avaliado por anemia. Anote os leucócitos vistos na Figura I-143. Qual é o possível tratamento para esse paciente?
 
-*(Figura no PDF original, p. 37 do arquivo)*
+![Figura I-143](figs/harrison/secaoI_q143_a.jpg)
+*Figura da página 37 do PDF original*
 
 - a) Antibióticos, como este é um sinal de sepse bacteriana
 - b) Quimioterapia, como este é um sinal de leucemia mielóide aguda
@@ -2080,7 +2144,8 @@ Um homem de 65 anos está sendo avaliado por anemia. Anote os leucócitos vistos
 
 Uma mulher de 36 anos se apresenta ao seu consultório reclamando de fácil fatigabilidade. Ela relata uma história de homens pesados e tem seguido uma dieta vegetariana. O exame físico dela é normal, com exceção da conjuntiva pálida. Seus laboratórios são notáveis por uma hemoglobina de 9,1 g/dL e hematócrito 27,6%. O volume corpuscular médio é de 65 fL, a hemoglobina corpuscular média é de 24 pg e a concentração de hemoglobina corpuscular média é de 26%. A distribuição de hemácias é de 16,7%. Um esfregaço de sangue periférico é mostrado na Figura I-144. Qual dos seguintes você também esperaria encontrar?
 
-*(Figura no PDF original, p. 37 do arquivo)*
+![Figura I-144A](figs/harrison/secaoI_q144_a.jpg)
+*Figura da página 37 do PDF original*
 
 - a) Os níveis de eritropoietina diminuiriam.
 - b) Hipoxia-induzível factor-1α seria diminuída.
@@ -2089,7 +2154,10 @@ Uma mulher de 36 anos se apresenta ao seu consultório reclamando de fácil fati
 
 **Gabarito:** C
 
-**Comentário:** Este paciente está apresentando anemia por deficiência de ferro. O esfregaço de sangue periférico na Figura I-144A mostra hemácias microcíticos e hipocrômicos menores que o núcleo de um linfócito associado a uma variação acentuada de tamanho (anisocitose) e forma (poikilocitose). Com anemia crônica, os níveis intracelulares de 2,3-bisfosfoglicerato aumentam, deslocando a curva de dissociação para a direita e facilitando a descarga de O2. Este mecanismo compensatório só pode manter a entrega normal de tecido O2 em face de um déficit de concentração de hemoglobina de 20-30 g / L (2-3 g/dL). Quando a concentração de hemoglobina cai abaixo de 100–120 g/L (10–12 g/dL), os níveis plasmáticos de eritropoietina (EPO) aumentam proporcionalmente à gravidade da anemia (Figura I-144B). O EPO atua ligando-se a receptores específicos na superfície dos precursores eritróides da medula, induzindo-os a proliferar e amadurecer. A chave para a regulação do gene EPO é o fator hipóxia-induzível (HIF)-1α. Na presença de O2, o HIF-1α é hidroxilado em uma prolina chave, permitindo que o HIF-1α seja ubiquitinado e degradado pela via proteassômica. Se O2 torna-se limitante, esta etapa crítica da hidroxilação não ocorre, permitindo que HIF-1α faça parceria com outras proteínas, transloque-se ao núcleo, e regule acima a expressão do gene do EPO, entre outros. Portanto, tanto EPO e HIF-1α seria esperado para ser aumentado. Dada a falta de nutrientes (ferro neste caso), a contagem de reticulócitos não seria adequadamente aumentada para o grau de anemia. *[Figura I-144B no PDF original, p. 96 do arquivo]*
+**Comentário:** Este paciente está apresentando anemia por deficiência de ferro. O esfregaço de sangue periférico na Figura I-144A mostra hemácias microcíticos e hipocrômicos menores que o núcleo de um linfócito associado a uma variação acentuada de tamanho (anisocitose) e forma (poikilocitose). Com anemia crônica, os níveis intracelulares de 2,3-bisfosfoglicerato aumentam, deslocando a curva de dissociação para a direita e facilitando a descarga de O2. Este mecanismo compensatório só pode manter a entrega normal de tecido O2 em face de um déficit de concentração de hemoglobina de 20-30 g / L (2-3 g/dL). Quando a concentração de hemoglobina cai abaixo de 100–120 g/L (10–12 g/dL), os níveis plasmáticos de eritropoietina (EPO) aumentam proporcionalmente à gravidade da anemia (Figura I-144B). O EPO atua ligando-se a receptores específicos na superfície dos precursores eritróides da medula, induzindo-os a proliferar e amadurecer. A chave para a regulação do gene EPO é o fator hipóxia-induzível (HIF)-1α. Na presença de O2, o HIF-1α é hidroxilado em uma prolina chave, permitindo que o HIF-1α seja ubiquitinado e degradado pela via proteassômica. Se O2 torna-se limitante, esta etapa crítica da hidroxilação não ocorre, permitindo que HIF-1α faça parceria com outras proteínas, transloque-se ao núcleo, e regule acima a expressão do gene do EPO, entre outros. Portanto, tanto EPO e HIF-1α seria esperado para ser aumentado. Dada a falta de nutrientes (ferro neste caso), a contagem de reticulócitos não seria adequadamente aumentada para o grau de anemia.
+
+![Figura I-144B](figs/harrison/secaoI_q144_exp_a.jpg)
+*Figura da página 97 do PDF original (figura do comentário)*
 
 ### Questão 145 (Harrison Autoavaliação 20ª ed. – Seção I, questão I-145 – Cap. 59)
 
@@ -2122,7 +2190,8 @@ Um homem de 45 anos vem à sua clínica com dores de cabeça frequentes. O traba
 
 Um jovem de 18 anos vem até você pela primeira vez depois de se mudar de uma área remota com cuidados médicos limitados. Ele tem um histórico de múltiplas infecções bacterianas graves e albinismo. Um esfregaço de sangue periférico representativo é mostrado na Figura I-147. Que diagnóstico é mais consistente com essa história e exame de sangue?
 
-*(Figura no PDF original, p. 38 do arquivo)*
+![Figura I-147](figs/harrison/secaoI_q147_a.jpg)
+*Figura da página 38 do PDF original*
 
 - a) leucemia mielóide aguda.
 - b) Síndrome de Chédiak-Higashi
@@ -2303,7 +2372,10 @@ Nas últimas décadas, muitas taxas de mortalidade por câncer estão diminuindo
 
 **Gabarito:** B
 
-**Comentário:** O câncer uterino em mulheres e o câncer de fígado em homens e mulheres têm aumentado na última década (Figura II-3). Todos os outros tipos de câncer listados viram um declínio nas taxas de mortalidade. *[Figura II-3 no PDF original, p. 118 do arquivo]*
+**Comentário:** O câncer uterino em mulheres e o câncer de fígado em homens e mulheres têm aumentado na última década (Figura II-3). Todos os outros tipos de câncer listados viram um declínio nas taxas de mortalidade.
+
+![Figura II-3](figs/harrison/secaoII_q003_exp_a.jpg)
+*Figura da página 118 do PDF original (figura do comentário)*
 
 ### Questão 4 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-4 – Cap. 65)
 
@@ -2359,7 +2431,10 @@ Todos os seguintes são alterações genéticas comuns vistas em cânceres EXCET
 
 **Gabarito:** C
 
-**Comentário:** O papel normal dos genes supressores de tumor é restringir o crescimento celular, e a função desses genes é inativada em muitos tipos de câncer. Os três principais tipos de lesões somáticas observadas em genes supressores de tumor durante o desenvolvimento do tumor são mutações pontuais, pequenas inserções e/ou deleções conhecidas como indels e grandes deleções. Mutações pontuais ou indels na região de codificação de genes supressores de tumor frequentemente levam a produtos proteicos truncados ou perda alelo-específica da expressão de RNA pelo processo de decaimento mediado por absurdos. Ao contrário das mutações de ponto altamente recorrentes que são encontradas em posições críticas de oncogenes ativados, conhecidos como hotspots mutacionais, as mutações de ponto que causam a inativação do gene tumor-supressor tendem a ser distribuídas por todo o quadro de leitura aberto. Grandes deleções levam à perda de um produto funcional e às vezes abrangem todo o gene ou até mesmo todo o braço cromossômico, levando à perda de heterozigosidade (LOH) no DNA do tumor em comparação com o DNA do tecido normal correspondente (Figura II-7). Os tumores sólidos geralmente contêm um número anormal de cromossomos, um estado conhecido como aneuploidia; cromossomos de tumores aneuploides exibem alterações estruturais, como translocações, deleções e amplificações. Essas anormalidades refletem um defeito subjacente em células cancerígenas conhecidas como instabilidade cromossômica. Enquanto a aneuploidia é um fenótipo celular impressionante, a instabilidade cromossômica se manifesta como apenas um pequeno aumento na tendência das células a ganhar, perder ou reorganizar cromossomos durante qualquer ciclo celular. Mutação de ponto (alternativamente conhecida como substituição de nucleotídeo único) é um mecanismo comum de ativação de oncogene. O padrão restrito de mutações observadas em oncogenes em comparação com os genes supressores de tumor reflete o fato de que mutações de ganho de função devem ocorrer em locais específicos, enquanto uma ampla variedade de mutações pode levar à perda de atividade. O silenciamento gênico, uma mudança epigenética que leva à perda da expressão gênica, ocorre em conjunto com a hipermetilação do promotor e a desacetilação da histona, e *[Figura II-7 no PDF original, p. 121 do arquivo]* é outro mecanismo de inativação do gene tumor-supressor. Uma modificação epigenética refere-se a uma modificação covalente da cromatina, hereditária por descendência celular que pode envolver DNA, mas não envolve uma mudança na sequência do DNA.
+**Comentário:** O papel normal dos genes supressores de tumor é restringir o crescimento celular, e a função desses genes é inativada em muitos tipos de câncer. Os três principais tipos de lesões somáticas observadas em genes supressores de tumor durante o desenvolvimento do tumor são mutações pontuais, pequenas inserções e/ou deleções conhecidas como indels e grandes deleções. Mutações pontuais ou indels na região de codificação de genes supressores de tumor frequentemente levam a produtos proteicos truncados ou perda alelo-específica da expressão de RNA pelo processo de decaimento mediado por absurdos. Ao contrário das mutações de ponto altamente recorrentes que são encontradas em posições críticas de oncogenes ativados, conhecidos como hotspots mutacionais, as mutações de ponto que causam a inativação do gene tumor-supressor tendem a ser distribuídas por todo o quadro de leitura aberto. Grandes deleções levam à perda de um produto funcional e às vezes abrangem todo o gene ou até mesmo todo o braço cromossômico, levando à perda de heterozigosidade (LOH) no DNA do tumor em comparação com o DNA do tecido normal correspondente (Figura II-7). Os tumores sólidos geralmente contêm um número anormal de cromossomos, um estado conhecido como aneuploidia; cromossomos de tumores aneuploides exibem alterações estruturais, como translocações, deleções e amplificações. Essas anormalidades refletem um defeito subjacente em células cancerígenas conhecidas como instabilidade cromossômica. Enquanto a aneuploidia é um fenótipo celular impressionante, a instabilidade cromossômica se manifesta como apenas um pequeno aumento na tendência das células a ganhar, perder ou reorganizar cromossomos durante qualquer ciclo celular. Mutação de ponto (alternativamente conhecida como substituição de nucleotídeo único) é um mecanismo comum de ativação de oncogene. O padrão restrito de mutações observadas em oncogenes em comparação com os genes supressores de tumor reflete o fato de que mutações de ganho de função devem ocorrer em locais específicos, enquanto uma ampla variedade de mutações pode levar à perda de atividade. O silenciamento gênico, uma mudança epigenética que leva à perda da expressão gênica, ocorre em conjunto com a hipermetilação do promotor e a desacetilação da histona, e é outro mecanismo de inativação do gene tumor-supressor. Uma modificação epigenética refere-se a uma modificação covalente da cromatina, hereditária por descendência celular que pode envolver DNA, mas não envolve uma mudança na sequência do DNA.
+
+![Figura II-7](figs/harrison/secaoII_q007_exp_a.jpg)
+*Figura da página 122 do PDF original (figura do comentário)*
 
 ### Questão 8 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-8 – Cap. 67)
 
@@ -2373,7 +2448,10 @@ Um homem de 39 anos vem à sua clínica para sua rotina física anual. Ele não 
 
 **Gabarito:** D
 
-**Comentário:** Um algoritmo para avaliação de risco de câncer e tomada de decisão em famílias de alto risco usando testes genéticos é mostrado na Figura II-8. Pacientes que são de uma família com uma síndrome conhecida do câncer, de uma família com uma história de câncer, ou têm um início precoce de câncer devem passar por um novo teste de aconselhamento. Em pacientes sem uma história familiar clara (neste caso, com um único membro da família que teve uma exposição ambiental clara), o significado dessas descobertas de sequência de DNA não será aparente. Até mesmo mutações em genes supressores de tumores são difíceis de interpretar, a menos que haja uma implicação funcional óbvia, como a truncação do quadro de leitura aberto, ou que uma mutação em particular tenha sido previamente associada ao câncer. Uma vez que uma mutação é descoberta em uma família, testes subsequentes de membros da família assintomática podem ser cruciais na manejo de pacientes. Um teste genético negativo nesses indivíduos pode prevenir anos de ansiedade sabendo que o risco de câncer deles não é maior do que o da população em geral. Por outro lado, um teste positivo pode levar à alteração do manejo clínico, como aumento da frequência de rastreamento do câncer e, quando possível e apropriado, cirurgia profilática. Potenciais consequências negativas de um resultado positivo de teste incluem sofrimento psicológico (ansiedade, depressão) e discriminação, embora a Lei de Não Discriminação de Informações Genéticas torne ilegal que informações genéticas preditivas sejam usadas para discriminar em seguro de saúde ou emprego. Os testes não devem ser conduzidos sem aconselhamento antes e depois da divulgação do resultado do teste. A idade e o rastreamento do câncer não são relevantes para a decisão de passar por testes genéticos. *[Figura II-8 no PDF original, p. 122 do arquivo]*
+**Comentário:** Um algoritmo para avaliação de risco de câncer e tomada de decisão em famílias de alto risco usando testes genéticos é mostrado na Figura II-8. Pacientes que são de uma família com uma síndrome conhecida do câncer, de uma família com uma história de câncer, ou têm um início precoce de câncer devem passar por um novo teste de aconselhamento. Em pacientes sem uma história familiar clara (neste caso, com um único membro da família que teve uma exposição ambiental clara), o significado dessas descobertas de sequência de DNA não será aparente. Até mesmo mutações em genes supressores de tumores são difíceis de interpretar, a menos que haja uma implicação funcional óbvia, como a truncação do quadro de leitura aberto, ou que uma mutação em particular tenha sido previamente associada ao câncer. Uma vez que uma mutação é descoberta em uma família, testes subsequentes de membros da família assintomática podem ser cruciais na manejo de pacientes. Um teste genético negativo nesses indivíduos pode prevenir anos de ansiedade sabendo que o risco de câncer deles não é maior do que o da população em geral. Por outro lado, um teste positivo pode levar à alteração do manejo clínico, como aumento da frequência de rastreamento do câncer e, quando possível e apropriado, cirurgia profilática. Potenciais consequências negativas de um resultado positivo de teste incluem sofrimento psicológico (ansiedade, depressão) e discriminação, embora a Lei de Não Discriminação de Informações Genéticas torne ilegal que informações genéticas preditivas sejam usadas para discriminar em seguro de saúde ou emprego. Os testes não devem ser conduzidos sem aconselhamento antes e depois da divulgação do resultado do teste. A idade e o rastreamento do câncer não são relevantes para a decisão de passar por testes genéticos.
+
+![Figura II-8](figs/harrison/secaoII_q008_exp_a.jpg)
+*Figura da página 123 do PDF original (figura do comentário)*
 
 ### Questão 9 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-9 – Cap. 68)
 
@@ -2387,7 +2465,10 @@ Todos os seguintes são mecanismos para as células cancerosas fugirem do sistem
 
 **Gabarito:** D
 
-**Comentário:** Os cânceres têm uma série de mecanismos que lhes permitem evitar a detecção e a eliminação pelo sistema imunológico (Figura II-9). Estes incluem downregulation de proteínas de superfície celular envolvidas no reconhecimento imunológico (incluindo as principais proteínas complexas de histocompatibilidade e antígenos específicos do tumor), expressão de outras proteínas de superfície celular que inibem a função imunológica (incluindo CTLA-4, PD-L1), secreção de proteínas, citocinas imunossupressoras e outras moléculas que são imunossupressoras, recrutamento e expansão (não regulação descendente) de células imunossupressoras, como células T reguladoras e indução de macrófagos. Devido à marcada heterogeneidade de células dentro de um câncer, uma variedade de mecanismos supressores imunológicos estão continuamente ocorrendo e mudando. Além disso, os efeitos inflamatórios de algumas das células mediadoras imunes no microambiente tumoral (especialmente macrófagos associados ao tecido e células supressoras derivadas de mieloides) podem suprimir as respostas das células T ao tumor, bem como estimular a inflamação que pode aumentar o crescimento do tumor. A terapia do câncer mudou recentemente para incluir a imunoterapia, que visa ativar a resposta imune contra tumores usando moléculas imunoestimuladoras, como interferões, interleucina-2 e mecanismos de direcionamento de anticorpos monoclonais mencionados acima. *[Figura II-9 no PDF original, p. 123 do arquivo]*
+**Comentário:** Os cânceres têm uma série de mecanismos que lhes permitem evitar a detecção e a eliminação pelo sistema imunológico (Figura II-9). Estes incluem downregulation de proteínas de superfície celular envolvidas no reconhecimento imunológico (incluindo as principais proteínas complexas de histocompatibilidade e antígenos específicos do tumor), expressão de outras proteínas de superfície celular que inibem a função imunológica (incluindo CTLA-4, PD-L1), secreção de proteínas, citocinas imunossupressoras e outras moléculas que são imunossupressoras, recrutamento e expansão (não regulação descendente) de células imunossupressoras, como células T reguladoras e indução de macrófagos. Devido à marcada heterogeneidade de células dentro de um câncer, uma variedade de mecanismos supressores imunológicos estão continuamente ocorrendo e mudando. Além disso, os efeitos inflamatórios de algumas das células mediadoras imunes no microambiente tumoral (especialmente macrófagos associados ao tecido e células supressoras derivadas de mieloides) podem suprimir as respostas das células T ao tumor, bem como estimular a inflamação que pode aumentar o crescimento do tumor. A terapia do câncer mudou recentemente para incluir a imunoterapia, que visa ativar a resposta imune contra tumores usando moléculas imunoestimuladoras, como interferões, interleucina-2 e mecanismos de direcionamento de anticorpos monoclonais mencionados acima.
+
+![Figura II-9](figs/harrison/secaoII_q009_exp_a.jpg)
+*Figura da página 124 do PDF original (figura do comentário)*
 
 ### Questão 10 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-10 – Cap. 69)
 
@@ -2428,7 +2509,10 @@ Um homem de 47 anos sem histórico de tabagismo ou uso de álcool está passando
 
 **Gabarito:** D
 
-**Comentário:** Pacientes neutropénicos são excepcionalmente suscetíveis à infecção por uma grande variedade de bactérias; assim, na presença de febre e infecção presumida, a terapia antibiótica de amplo espectro IV deve ser iniciada prontamente para cobrir possíveis patógenos se houver suspeita de infecção. De fato, o início precoce de agentes antibacterianos é obrigatório para evitar a morte nesses pacientes suscetíveis. Como a maioria dos pacientes imunocomprometidos, os pacientes neutropénicos são ameaçados por sua própria flora microbiana, incluindo organismos gram-positivos e gram-negativos encontrados comumente na pele e membranas mucosas e no intestino (Tabela II-12). Porque o tratamento com agentes de espectro estreito pode não tratar todos os agentes infecciosos prováveis com o regime inicial, deve visar todos os patógenos prováveis de serem as causas iniciais de infecção bacteriana em hospedeiros neutropénicos. Ensaios randomizados indicaram a segurança dos regimes de antibióticos orais no tratamento de pacientes de "baixo risco" com febre e neutropenia. Pacientes que são esperados para *[Figura II-12 no PDF original, p. 126 do arquivo]* permanecer neutropénico por <10 dias e que não têm problemas médicos concomitantes (como hipotensão, comprometimento pulmonar ou dor abdominal) podem ser classificados como de baixo risco e tratados com um regime oral de amplo espectro. Este paciente não se qualificaria como de baixo risco devido a sintomas, hipotensão e taquicardia. Portanto, a terapia IV está indicada. Como observado no algoritmo (Figura II-12), a administração de agentes antimicrobianos é rotineiramente continuada até que a neutropenia se resolva, ou seja, a contagem de granulócitos é mantida acima de 500/μL por pelo menos 2 dias. A febre pode não se resolver antes da recuperação dos granulócitos. Em alguns casos, os pacientes permanecem febris após a resolução da neutropenia. Nestes casos, o risco de morte súbita por bacteremia esmagadora é muito reduzido, e os seguintes diagnósticos devem ser seriamente considerados: (1) infecção fúngica, (2) abscessos bacterianos ou focos não drenados de infecção, e (3) febre de drogas (incluindo reações a agentes antimicrobianos, bem como a quimioterapia ou citocinas). No ambiente apropriado, infecção viral ou doença de enxerto versus hospedeiro deve ser considerada. Na prática clínica, a terapia antibacteriana é geralmente interrompida quando o paciente não é mais neutropénico e todas as evidências de doença bacteriana foram eliminadas. *[Tabela II-12 no PDF original, a partir da p. 126 do arquivo: Organismos propensos a causar infecções em]*
+**Comentário:** Pacientes neutropénicos são excepcionalmente suscetíveis à infecção por uma grande variedade de bactérias; assim, na presença de febre e infecção presumida, a terapia antibiótica de amplo espectro IV deve ser iniciada prontamente para cobrir possíveis patógenos se houver suspeita de infecção. De fato, o início precoce de agentes antibacterianos é obrigatório para evitar a morte nesses pacientes suscetíveis. Como a maioria dos pacientes imunocomprometidos, os pacientes neutropénicos são ameaçados por sua própria flora microbiana, incluindo organismos gram-positivos e gram-negativos encontrados comumente na pele e membranas mucosas e no intestino (Tabela II-12). Porque o tratamento com agentes de espectro estreito pode não tratar todos os agentes infecciosos prováveis com o regime inicial, deve visar todos os patógenos prováveis de serem as causas iniciais de infecção bacteriana em hospedeiros neutropénicos. Ensaios randomizados indicaram a segurança dos regimes de antibióticos orais no tratamento de pacientes de "baixo risco" com febre e neutropenia. Pacientes que são esperados para permanecer neutropénico por <10 dias e que não têm problemas médicos concomitantes (como hipotensão, comprometimento pulmonar ou dor abdominal) podem ser classificados como de baixo risco e tratados com um regime oral de amplo espectro. Este paciente não se qualificaria como de baixo risco devido a sintomas, hipotensão e taquicardia. Portanto, a terapia IV está indicada. Como observado no algoritmo (Figura II-12), a administração de agentes antimicrobianos é rotineiramente continuada até que a neutropenia se resolva, ou seja, a contagem de granulócitos é mantida acima de 500/μL por pelo menos 2 dias. A febre pode não se resolver antes da recuperação dos granulócitos. Em alguns casos, os pacientes permanecem febris após a resolução da neutropenia. Nestes casos, o risco de morte súbita por bacteremia esmagadora é muito reduzido, e os seguintes diagnósticos devem ser seriamente considerados: (1) infecção fúngica, (2) abscessos bacterianos ou focos não drenados de infecção, e (3) febre de drogas (incluindo reações a agentes antimicrobianos, bem como a quimioterapia ou citocinas). No ambiente apropriado, infecção viral ou doença de enxerto versus hospedeiro deve ser considerada. Na prática clínica, a terapia antibacteriana é geralmente interrompida quando o paciente não é mais neutropénico e todas as evidências de doença bacteriana foram eliminadas. *[Tabela II-12 no PDF original, a partir da p. 126 do arquivo: Organismos propensos a causar infecções em]*
+
+![Figura II-12](figs/harrison/secaoII_q012_exp_a.jpg)
+*Figura da página 126 do PDF original (figura do comentário)*
 
 ### Questão 13 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-13 – Cap. 70)
 
@@ -2518,7 +2602,8 @@ No paciente descrito na questão II-17, todos os seguintes seriam importantes pa
 
 Um afro-americano de 65 anos vem à clínica com um "ponto" no pé. Ele notou há alguns meses e disse que estava ficando maior. Está no fundo do pé, então ele não tem certeza exatamente quando apareceu. Ele nega qualquer outro sintoma local ou sistêmico. Ele toma metformina para diabetes e losartan para hipertensão. Ao exame físico, seus sinais vitais estão dentro dos limites normais. O pé dele aparece como ilustrado na Figura II-19. Qual é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 104 do arquivo)*
+![Figura II-19](figs/harrison/secaoII_q019_a.jpg)
+*Figura da página 104 do PDF original*
 
 - a) Melanoma lentigino acral
 - b) Nevos displásicos
@@ -2584,7 +2669,10 @@ Um homem de 65 anos apresentou-se ao seu médico de cuidados primários inicialm
 
 **Gabarito:** A
 
-**Comentário:** Os cânceres avançados de cabeça e pescoço em qualquer local podem causar dor severa, otalgia, obstrução das vias aéreas, neuropatias cranianas, trismo, odinofagia, disfagia, diminuição da mobilidade da língua, fístulas, envolvimento da pele e linfadenopatia cervical maciça, que pode ser unilateral ou bilateral. Alguns pacientes têm linfonodos aumentados, embora nenhuma lesão primária possa ser detectada por endoscopia ou biópsia; esses pacientes são considerados como tendo carcinoma de primário desconhecido. A amigdalectomia e as biópsias direcionadas da base da língua podem frequentemente identificar um pequeno tumor primário que frequentemente estará relacionado ao HPV. Se os nós aumentados estão localizados no pescoço superior e *[Figura II-23 no PDF original, p. 130 do arquivo]* células tumorais são de histologia de células escamosas, a malignidade provavelmente surgiu de uma superfície mucosa na cabeça ou no pescoço. Células tumorais em linfonodos supraclaviculares também podem surgir de um local primário no peito ou abdômen. O procedimento de estadiamento definitivo é um exame endoscópico sob anestesia, que pode incluir laringoscopia, esofagoscopia e broncoscopia; durante esse procedimento, várias amostras de biópsia são obtidas para estabelecer um diagnóstico primário, definir a extensão da doença primária e identificar quaisquer lesões pré-malignas adicionais ou segundas primárias. Não há marcadores tumorais específicos usados no diagnóstico de câncer de cabeça e pescoço. Repetir biópsia não seria útil a menos que o primeiro fosse não-diagnóstico, o que não é o caso aqui. Uma tomografia por emissão de pósitrons (PET) também pode ser administrada e pode ajudar a identificar ou excluir metástases distantes, mas normalmente é feita depois que um local primário é identificado. TC e PET também podem ser úteis na avaliação da resposta à terapia. A observação não seria apropriada para este paciente que teve uma malignidade diagnosticada. A avaliação de um paciente com adenopatia cervical está resumida na Figura II-23.
+**Comentário:** Os cânceres avançados de cabeça e pescoço em qualquer local podem causar dor severa, otalgia, obstrução das vias aéreas, neuropatias cranianas, trismo, odinofagia, disfagia, diminuição da mobilidade da língua, fístulas, envolvimento da pele e linfadenopatia cervical maciça, que pode ser unilateral ou bilateral. Alguns pacientes têm linfonodos aumentados, embora nenhuma lesão primária possa ser detectada por endoscopia ou biópsia; esses pacientes são considerados como tendo carcinoma de primário desconhecido. A amigdalectomia e as biópsias direcionadas da base da língua podem frequentemente identificar um pequeno tumor primário que frequentemente estará relacionado ao HPV. Se os nós aumentados estão localizados no pescoço superior e células tumorais são de histologia de células escamosas, a malignidade provavelmente surgiu de uma superfície mucosa na cabeça ou no pescoço. Células tumorais em linfonodos supraclaviculares também podem surgir de um local primário no peito ou abdômen. O procedimento de estadiamento definitivo é um exame endoscópico sob anestesia, que pode incluir laringoscopia, esofagoscopia e broncoscopia; durante esse procedimento, várias amostras de biópsia são obtidas para estabelecer um diagnóstico primário, definir a extensão da doença primária e identificar quaisquer lesões pré-malignas adicionais ou segundas primárias. Não há marcadores tumorais específicos usados no diagnóstico de câncer de cabeça e pescoço. Repetir biópsia não seria útil a menos que o primeiro fosse não-diagnóstico, o que não é o caso aqui. Uma tomografia por emissão de pósitrons (PET) também pode ser administrada e pode ajudar a identificar ou excluir metástases distantes, mas normalmente é feita depois que um local primário é identificado. TC e PET também podem ser úteis na avaliação da resposta à terapia. A observação não seria apropriada para este paciente que teve uma malignidade diagnosticada. A avaliação de um paciente com adenopatia cervical está resumida na Figura II-23.
+
+![Figura II-23](figs/harrison/secaoII_q023_exp_a.jpg)
+*Figura da página 130 do PDF original (figura do comentário)*
 
 ### Questão 24 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-24 – Cap. 74)
 
@@ -2612,7 +2700,10 @@ O Sr. Blank é um homem de 75 anos com um histórico de 40 anos fumando. Ele fin
 
 **Gabarito:** B
 
-**Comentário:** O sistema de classificação da Organização Mundial da Saúde (OMS) divide os cânceres de pulmão epiteliais em quatro tipos principais de células: câncer de pulmão de pequenas células (SCLC), adenocarcinoma, carcinoma de células escamosas e carcinoma de grandes células; os três últimos tipos são conhecidos coletivamente como carcinomas de pequenas células (NSCLCs). Além de distinguir entre câncer de pulmão de células pequenas e câncer de pulmão de células não pequenas porque esses tumores têm histórias naturais e abordagens terapêuticas bastante diferentes, é necessário classificar se o NSCLC é escamoso ou não escamoso por causa do reconhecimento de que alguns agentes quimioterápicos ativos atuam de maneira bastante diferente em carcinomas escamosos versus adenocarcinomas e as diferentes recomendações para testes moleculares (Figura II-25). Portanto, esperar pelos resultados da patologia é fundamental. Mutações de EGFR são passíveis de tratamentos direcionados, como erlotinib ou cetuximab. Mutações KRAS, embora comuns em NSCLC, atualmente não têm alvos terapêuticos em NSCLC. Medidas sintomáticas adicionais, como toracocentese, podem ajudar a aliviar alguns dos sintomas que o paciente está experimentando agudamente enquanto aguarda os resultados da patologia. O derrame pleural maligno também classificaria isso como doença de estágio IV e a cirurgia não seria a terapia primária. *[Figura II-25 no PDF original, p. 132 do arquivo]*
+**Comentário:** O sistema de classificação da Organização Mundial da Saúde (OMS) divide os cânceres de pulmão epiteliais em quatro tipos principais de células: câncer de pulmão de pequenas células (SCLC), adenocarcinoma, carcinoma de células escamosas e carcinoma de grandes células; os três últimos tipos são conhecidos coletivamente como carcinomas de pequenas células (NSCLCs). Além de distinguir entre câncer de pulmão de células pequenas e câncer de pulmão de células não pequenas porque esses tumores têm histórias naturais e abordagens terapêuticas bastante diferentes, é necessário classificar se o NSCLC é escamoso ou não escamoso por causa do reconhecimento de que alguns agentes quimioterápicos ativos atuam de maneira bastante diferente em carcinomas escamosos versus adenocarcinomas e as diferentes recomendações para testes moleculares (Figura II-25). Portanto, esperar pelos resultados da patologia é fundamental. Mutações de EGFR são passíveis de tratamentos direcionados, como erlotinib ou cetuximab. Mutações KRAS, embora comuns em NSCLC, atualmente não têm alvos terapêuticos em NSCLC. Medidas sintomáticas adicionais, como toracocentese, podem ajudar a aliviar alguns dos sintomas que o paciente está experimentando agudamente enquanto aguarda os resultados da patologia. O derrame pleural maligno também classificaria isso como doença de estágio IV e a cirurgia não seria a terapia primária.
+
+![Figura II-25](figs/harrison/secaoII_q025_exp_a.jpg)
+*Figura da página 132 do PDF original (figura do comentário)*
 
 ### Questão 26 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-26 – Cap. 74)
 
@@ -2778,7 +2869,10 @@ Qual dos seguintes tipos de câncer tem visto um aumento nas taxas de incidênci
 
 **Gabarito:** D
 
-**Comentário:** O câncer de fígado é o sexto câncer mais comum em todo o mundo, a segunda principal causa de mortes relacionadas ao câncer, e uma das poucas neoplasias cujas taxas de incidência e mortalidade têm aumentado constantemente (Figura II-37). Embora a proporção de pacientes com câncer de próstata diagnosticado com doença metastática tenha aumentado recentemente, a mortalidade não está aumentando. *[Figura II-37 no PDF original, p. 136 do arquivo]*
+**Comentário:** O câncer de fígado é o sexto câncer mais comum em todo o mundo, a segunda principal causa de mortes relacionadas ao câncer, e uma das poucas neoplasias cujas taxas de incidência e mortalidade têm aumentado constantemente (Figura II-37). Embora a proporção de pacientes com câncer de próstata diagnosticado com doença metastática tenha aumentado recentemente, a mortalidade não está aumentando.
+
+![Figura II-37](figs/harrison/secaoII_q037_exp_a.jpg)
+*Figura da página 136 do PDF original (figura do comentário)*
 
 ### Questão 38 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-38 – Cap. 78)
 
@@ -2791,7 +2885,10 @@ Uma mulher de 69 anos apresentou-se à clínica inicialmente com icterícia indo
 
 **Gabarito:** C
 
-**Comentário:** No geral, a maioria dos tratamentos aprovados tem um nível modesto de evidência; assim, as diretrizes estão fornecendo aos médicos recomendações como padrões de prática, em vez de padrões de cuidados apoiados por dados robustos baseados em evidências (Figura II-38). A ressecção cirúrgica representa a única opção de tratamento curativo em 30-40% dos pacientes com uma sobrevida de 5 anos de 30%. A maior revisão sistemática, incluindo pacientes com colangiocarcinoma intra-hepático ~4500 submetidos à ressecção, relatou uma sobrevida mediana de 28 meses. Em indivíduos não cirróticos, os melhores candidatos para ressecção são pacientes no estágio I-II da MNT, enquanto que em pacientes com função hepática cirrose deve ser avaliado para carcinoma hepatocelular. Os principais preditores de recorrência (~50–60% em 3 anos) e sobrevivência são identificados no exame patológico, incluindo presença de invasão vascular, metástases linfonodal e má diferenciação. Não há terapia adjuvante estabelecida. O transplante de fígado permanece controverso, e poucos estudos têm relatado bons resultados para tumores isolados ≤2 cm. *[Figura II-38 no PDF original, p. 136 do arquivo]*
+**Comentário:** No geral, a maioria dos tratamentos aprovados tem um nível modesto de evidência; assim, as diretrizes estão fornecendo aos médicos recomendações como padrões de prática, em vez de padrões de cuidados apoiados por dados robustos baseados em evidências (Figura II-38). A ressecção cirúrgica representa a única opção de tratamento curativo em 30-40% dos pacientes com uma sobrevida de 5 anos de 30%. A maior revisão sistemática, incluindo pacientes com colangiocarcinoma intra-hepático ~4500 submetidos à ressecção, relatou uma sobrevida mediana de 28 meses. Em indivíduos não cirróticos, os melhores candidatos para ressecção são pacientes no estágio I-II da MNT, enquanto que em pacientes com função hepática cirrose deve ser avaliado para carcinoma hepatocelular. Os principais preditores de recorrência (~50–60% em 3 anos) e sobrevivência são identificados no exame patológico, incluindo presença de invasão vascular, metástases linfonodal e má diferenciação. Não há terapia adjuvante estabelecida. O transplante de fígado permanece controverso, e poucos estudos têm relatado bons resultados para tumores isolados ≤2 cm.
+
+![Figura II-38](figs/harrison/secaoII_q038_exp_a.jpg)
+*Figura da página 137 do PDF original (figura do comentário)*
 
 ### Questão 39 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-39 – Cap. 78)
 
@@ -2999,7 +3096,10 @@ Uma mulher de 42 anos busca avaliação por mais de 6 meses de sangramento pós-
 
 **Gabarito:** A
 
-**Comentário:** O câncer cervical é a segunda neoplasia maligna mais comum e letal em mulheres em todo o mundo, provavelmente devido à infecção generalizada com alto risco. *[Figura II-53 no PDF original, p. 142 do arquivo]* cepas de papilomavírus humano (HPV) e utilização limitada ou acesso ao exame de Papanicolaou em muitas nações do mundo. Quase 500.000 casos de câncer cervical são esperados em todo o mundo, com aproximadamente 240.000 mortes por ano. A incidência de câncer é particularmente alta em mulheres residentes na América Central e do Sul, no Caribe e no sul e leste da África. A taxa de mortalidade é desproporcionalmente alta na África. Nos Estados Unidos, 12.360 mulheres foram diagnosticadas com câncer cervical, e 4020 mulheres morreram da doença em 2014. O HPV é o principal evento de iniciação neoplásica na grande maioria das mulheres com câncer cervical invasivo. Este vírus de DNA de cadeia dupla infecta epitélio perto da zona de transformação do colo do útero. Mais de 60 tipos de HPV são conhecidos, com aproximadamente 20 tipos tendo a capacidade de gerar displasia e malignidade de alto grau. HPV-16 e -18 são os tipos mais frequentemente associados com displasia de alto grau e alvo de ambas as vacinas aprovadas pela Food and Drug Administration (FDA) dos EUA. A grande maioria dos adultos sexualmente ativos está exposta ao HPV, e a maioria das mulheres limpa a infecção sem intervenção específica. Fatores de risco para infecção por HPV e, em particular, displasia incluem um alto número de parceiros sexuais, idade precoce da primeira relação sexual e história de doença venérea. Fumar é um cofator; fumantes pesados têm maior risco de displasia com infecção por HPV. A infecção pelo HIV, especialmente quando associada à baixa contagem de células T CD4+, está associada a uma maior taxa de displasia de alto grau e provavelmente a um menor período de latência entre a infecção e a doença invasiva. A administração de terapia antirretroviral altamente ativa reduz o risco de displasia de alto grau associada à infecção pelo HPV. As vacinas atualmente aprovadas incluem as proteínas recombinantes para as proteínas tardias, L1 e L2, de HPV-16 e 18. A vacinação de mulheres antes do início da atividade sexual reduz drasticamente a taxa de infecção por HPV-16 e 18 e subsequente displasia. A doença do estágio I, que representa quase metade do estadiamento na apresentação, é definida pelo carcinoma confinado ao colo do útero e tem uma sobrevida de > 80% em 5 anos (Figura II-53).
+**Comentário:** O câncer cervical é a segunda neoplasia maligna mais comum e letal em mulheres em todo o mundo, provavelmente devido à infecção generalizada com alto risco. cepas de papilomavírus humano (HPV) e utilização limitada ou acesso ao exame de Papanicolaou em muitas nações do mundo. Quase 500.000 casos de câncer cervical são esperados em todo o mundo, com aproximadamente 240.000 mortes por ano. A incidência de câncer é particularmente alta em mulheres residentes na América Central e do Sul, no Caribe e no sul e leste da África. A taxa de mortalidade é desproporcionalmente alta na África. Nos Estados Unidos, 12.360 mulheres foram diagnosticadas com câncer cervical, e 4020 mulheres morreram da doença em 2014. O HPV é o principal evento de iniciação neoplásica na grande maioria das mulheres com câncer cervical invasivo. Este vírus de DNA de cadeia dupla infecta epitélio perto da zona de transformação do colo do útero. Mais de 60 tipos de HPV são conhecidos, com aproximadamente 20 tipos tendo a capacidade de gerar displasia e malignidade de alto grau. HPV-16 e -18 são os tipos mais frequentemente associados com displasia de alto grau e alvo de ambas as vacinas aprovadas pela Food and Drug Administration (FDA) dos EUA. A grande maioria dos adultos sexualmente ativos está exposta ao HPV, e a maioria das mulheres limpa a infecção sem intervenção específica. Fatores de risco para infecção por HPV e, em particular, displasia incluem um alto número de parceiros sexuais, idade precoce da primeira relação sexual e história de doença venérea. Fumar é um cofator; fumantes pesados têm maior risco de displasia com infecção por HPV. A infecção pelo HIV, especialmente quando associada à baixa contagem de células T CD4+, está associada a uma maior taxa de displasia de alto grau e provavelmente a um menor período de latência entre a infecção e a doença invasiva. A administração de terapia antirretroviral altamente ativa reduz o risco de displasia de alto grau associada à infecção pelo HPV. As vacinas atualmente aprovadas incluem as proteínas recombinantes para as proteínas tardias, L1 e L2, de HPV-16 e 18. A vacinação de mulheres antes do início da atividade sexual reduz drasticamente a taxa de infecção por HPV-16 e 18 e subsequente displasia. A doença do estágio I, que representa quase metade do estadiamento na apresentação, é definida pelo carcinoma confinado ao colo do útero e tem uma sobrevida de > 80% em 5 anos (Figura II-53).
+
+![Figura II-53](figs/harrison/secaoII_q053_exp_a.jpg)
+*Figura da página 143 do PDF original (figura do comentário)*
 
 ### Questão 54 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-54 – Cap. 87 and 190)
 
@@ -3089,7 +3189,8 @@ Qual das seguintes proteínas é a mais responsável pelo transporte de ferro no
 
 Um garoto de 13 anos entra no hospital com dor severa nos quadris, braços e dores corporais difusas. Ele teve episódios semelhantes, mas não precisou de hospitalização. Ele não está tomando nenhum medicamento. Ele joga futebol parte do ano, mas não tem jogado recentemente e não teve nenhum trauma. Nos laboratórios iniciais, seu painel metabólico abrangente é normal, exceto por uma bilirrubina total de 1,5 mg/dL. O hemograma completo é notável por anemia microcítica. Seu esfregaço periférico é mostrado na Figura II-60.
 
-*(Figura no PDF original, p. 110 do arquivo)*
+![Figura II-60](figs/harrison/secaoII_q060_a.jpg)
+*Figura da página 110 do PDF original*
 
 - a) Uma mutação somática que causa o splicing do RNA mensageiro do gene da globina.
 - b) Níveis elevados de monóxido de carbono.
@@ -3117,7 +3218,8 @@ Um homem de 22 anos com anemia falciforme conhecida é admitido na unidade de te
 
 Uma mulher de 28 anos é encaminhada para sua clínica para avaliação de anemia que foi encontrada em um exame de triagem de seguro de vida. Ela relata ser saudável, não toma nenhum medicamento além de um multivitamínico com ferro, e só admite alguma fadiga recente no esforço nos últimos 6-9 meses. Ela menstrua regularmente com menstruação de 3 a 4 dias que não mudaram em anos. Ela come uma dieta onívora normal, fuma um maço de cigarros por dia, e não usa drogas ilícitas. Os resultados de sua contagem sanguínea completa revelam uma contagem de leucócitos de 4.0/μL, contagem de plaquetas de 235,000/μL, e hemoglobina de 8 g/dL com um volume corpuscular médio de 105. Sua mancha de sangue é mostrada na Figura II-62. Qual dos seguintes é o mecanismo mais provável deste diagnóstico? e função hepática. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 110 do arquivo)*
+![Figura II-62](figs/harrison/secaoII_q062_a.jpg)
+*Figura da página 110 do PDF original*
 
 - a) Anemia mieloblástica aguda
 - b) Esferocitose hereditária
@@ -3159,13 +3261,17 @@ Contagem de plaquetas 119 × 109/L
 
 **Gabarito:** B
 
-**Comentário:** Este paciente apresenta os sinais clássicos, sintomas e anormalidades laboratoriais da hemoglobinúria paroxística noturna (PHN). A HPN é uma anemia hemolítica crônica adquirida (AH) caracterizada por hemólise intravascular persistente com exacerbações recorrentes ocasionais ou frequentes. Além de (1) hemólise, pode haver (2) pancitopenia e (3) uma tendência distinta para trombose venosa. Esta tríade faz da HNP uma condição clínica verdadeiramente única; no entanto, quando nem todas essas três características são manifestadas na apresentação, o diagnóstico é muitas vezes atrasado, embora possa sempre ser feito por investigações laboratoriais apropriadas. Ao procurar atendimento médico, o paciente pode relatar que uma manhã, ela ou ele "passaram sangue em vez de urina" (Figura II-64). Este evento angustiante ou assustador pode ser considerado como o clássico *[Figura II-64 no PDF original, p. 147 do arquivo]* apresentação; no entanto, mais frequentemente, este sintoma não é notado ou não relatado. De fato, o paciente muitas vezes se apresenta simplesmente como um problema no diagnóstico diferencial de anemia, seja sintomático ou descoberto incidentalmente. s vezes, a anemia é associada desde o início com neutropenia, trombocitopenia, ou ambos, sinalizando um elemento de falência da medula óssea. Alguns pacientes podem apresentar ataques recorrentes de dor abdominal intensa, eventualmente relacionados à trombose nas veias abdominais, ou atribuíveis à depleção de óxido nítrico associada à hemólise intravascular. Quando a trombose afeta a veia hepática pode produzir hepatomegalia aguda e ascite, ou seja, uma síndrome de Budd-Chiari de pleno direito, que, na ausência de doença hepática, deve levantar a suspeita de HPN. O achado de sangue mais consistente é a anemia, que pode variar de leve a moderada a muito grave. A anemia é geralmente normocítica a macrocítica, com morfologia de hemácias. O diagnóstico definitivo de HPN deve ser baseado na demonstração de que uma proporção substancial das células vermelhas do paciente tem uma maior suscetibilidade ao complemento (C), devido à deficiência em sua superfície de proteínas (particularmente CD59 e CD55) que normalmente protegem as células vermelhas da C ativada. O teste de hemólise de sacarose não é confiável; em contraste, o teste de soro acidificado (Ham) é altamente confiável, mas é realizado apenas em alguns laboratórios. O padrão ouro hoje é a citometria de fluxo, que pode ser realizada em granulócitos, bem como em células vermelhas, e tem uma sensibilidade muito alta. Em PNH, caracteristicamente, vê-se uma distribuição bimodal de células, com uma população discreta que é CD59 e CD55 negativo. Embora populações muito pequenas de células CD59 (-) sejam de interesse em termos de fisiopatologia (particularmente de anemia aplástica), nenhum paciente deve ser diagnosticado com HPN a menos que sua proporção seja substancial: na primeira aproximação, pelo menos 5% do total de células vermelhas e pelo menos 20% do total de granulócitos. A esferocitose hereditária se apresentará com numerosos esferócitos no sangue periférico, e a presença de fragilidade osmótica é o principal teste diagnóstico para a esferocitose hereditária. A presença do anticorpo Donath-Landsteiner provará hemoglobinúria fria paroxística (ocorrendo principalmente em crianças, geralmente desencadeadas por uma infecção viral, geralmente autolimitada). Mutações no gene da 6-fosfato desidrogenase (G6PD) levam à deficiência de G6PD, o que pode levar à hemólise com o tratamento de certas drogas. As hemoculturas identificariam septicemia que pode contribuir para a hemólise intravascular.
+**Comentário:** Este paciente apresenta os sinais clássicos, sintomas e anormalidades laboratoriais da hemoglobinúria paroxística noturna (PHN). A HPN é uma anemia hemolítica crônica adquirida (AH) caracterizada por hemólise intravascular persistente com exacerbações recorrentes ocasionais ou frequentes. Além de (1) hemólise, pode haver (2) pancitopenia e (3) uma tendência distinta para trombose venosa. Esta tríade faz da HNP uma condição clínica verdadeiramente única; no entanto, quando nem todas essas três características são manifestadas na apresentação, o diagnóstico é muitas vezes atrasado, embora possa sempre ser feito por investigações laboratoriais apropriadas. Ao procurar atendimento médico, o paciente pode relatar que uma manhã, ela ou ele "passaram sangue em vez de urina" (Figura II-64). Este evento angustiante ou assustador pode ser considerado como o clássico apresentação; no entanto, mais frequentemente, este sintoma não é notado ou não relatado. De fato, o paciente muitas vezes se apresenta simplesmente como um problema no diagnóstico diferencial de anemia, seja sintomático ou descoberto incidentalmente. s vezes, a anemia é associada desde o início com neutropenia, trombocitopenia, ou ambos, sinalizando um elemento de falência da medula óssea. Alguns pacientes podem apresentar ataques recorrentes de dor abdominal intensa, eventualmente relacionados à trombose nas veias abdominais, ou atribuíveis à depleção de óxido nítrico associada à hemólise intravascular. Quando a trombose afeta a veia hepática pode produzir hepatomegalia aguda e ascite, ou seja, uma síndrome de Budd-Chiari de pleno direito, que, na ausência de doença hepática, deve levantar a suspeita de HPN. O achado de sangue mais consistente é a anemia, que pode variar de leve a moderada a muito grave. A anemia é geralmente normocítica a macrocítica, com morfologia de hemácias. O diagnóstico definitivo de HPN deve ser baseado na demonstração de que uma proporção substancial das células vermelhas do paciente tem uma maior suscetibilidade ao complemento (C), devido à deficiência em sua superfície de proteínas (particularmente CD59 e CD55) que normalmente protegem as células vermelhas da C ativada. O teste de hemólise de sacarose não é confiável; em contraste, o teste de soro acidificado (Ham) é altamente confiável, mas é realizado apenas em alguns laboratórios. O padrão ouro hoje é a citometria de fluxo, que pode ser realizada em granulócitos, bem como em células vermelhas, e tem uma sensibilidade muito alta. Em PNH, caracteristicamente, vê-se uma distribuição bimodal de células, com uma população discreta que é CD59 e CD55 negativo. Embora populações muito pequenas de células CD59 (-) sejam de interesse em termos de fisiopatologia (particularmente de anemia aplástica), nenhum paciente deve ser diagnosticado com HPN a menos que sua proporção seja substancial: na primeira aproximação, pelo menos 5% do total de células vermelhas e pelo menos 20% do total de granulócitos. A esferocitose hereditária se apresentará com numerosos esferócitos no sangue periférico, e a presença de fragilidade osmótica é o principal teste diagnóstico para a esferocitose hereditária. A presença do anticorpo Donath-Landsteiner provará hemoglobinúria fria paroxística (ocorrendo principalmente em crianças, geralmente desencadeadas por uma infecção viral, geralmente autolimitada). Mutações no gene da 6-fosfato desidrogenase (G6PD) levam à deficiência de G6PD, o que pode levar à hemólise com o tratamento de certas drogas. As hemoculturas identificariam septicemia que pode contribuir para a hemólise intravascular.
+
+![Figura II-64](figs/harrison/secaoII_q064_exp_a.jpg)
+*Figura da página 147 do PDF original (figura do comentário)*
 
 ### Questão 65 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-65 – Cap. 96)
 
 Um homem de 24 anos retorna à clínica de cuidados agudos reclamando do dia 1 de piora do mal-estar, fraqueza, dor abdominal e urina escura descolorida. Ele estava na clínica ontem, onde foi diagnosticado com um possível carbúnculo de pele estafilocócica e tratado com trimetoprim/sulfametoxazol empírico. Seu exame físico é notável por icterícia leve, sinais vitais normais, e nenhuma descoberta focal além do carbúnculo em sua axila esquerda. Seu hemograma completo mostra que sua hemoglobina caiu de 13 para 8 g/dL e sua bilirrubina passou de normal para 3,0 mg/dL. Sua vareta de urina é positiva para a bilirrubina. Uma mancha de sangue periférica é obtida que demonstra uma anormalidade (Figura II-65, seta). Qual das seguintes é a causa mais provável de sua nova anemia?
 
-*(Figura no PDF original, p. 111 do arquivo)*
+![Figura II-65](figs/harrison/secaoII_q065_a.jpg)
+*Figura da página 111 do PDF original*
 
 - a) Deficiência de glucose 6-fosfato desidrogenase
 - b) Síndrome hemolítica-urêmica
@@ -3272,7 +3378,8 @@ Contagem de leucócitos: 14.000/L
 Hemoglobina: 9.2g/dL  
 Plaquetas: 11 × 109/L  
 
-*(Figura no PDF original, p. 112 do arquivo)*
+![Figura II-72](figs/harrison/secaoII_q072_a.jpg)
+*Figura da página 113 do PDF original*
 
 - a) T(8;21)
 - b) Inv(16)
@@ -3330,7 +3437,8 @@ Qual das seguintes afirmações sobre linfoma linfoblástico agudo (ALL) é verd
 
 Um homem de 73 anos vem para acompanhamento após uma recente hospitalização por um acidente de carro em que ele foi para trás. Ele não sofreu ferimentos e foi liberado da sala de emergência depois de um exame completo e monitoramento. Em laboratórios feitos na sala de emergência, observou-se que ele tinha uma contagem elevada de leucócitos para 95 × 109/L, predominantemente linfócitos. Você faz um esfregaço periférico, que é mostrado na Figura II-76. Qual dos seguintes é o melhor próximo passo?
 
-*(Figura no PDF original, p. 113 do arquivo)*
+![Figura II-76](figs/harrison/secaoII_q076_a.jpg)
+*Figura da página 113 do PDF original*
 
 - a) Admissão no hospital para quimioterapia de alta dose
 - b) Biópsia da medula óssea
@@ -3346,7 +3454,8 @@ Um homem de 73 anos vem para acompanhamento após uma recente hospitalização p
 
 Uma mulher de 29 anos vem ao seu consultório por causa de uma linfadenopatia cervical palpável e não terna que não foi resolvida depois de 1 mês. Ela tem suores noturnos intermitentes, mas de outra forma nega quaisquer sintomas. Ela não tem histórico de outras condições médicas. O exame físico está dentro dos limites normais. Contagem de sangue completa e painel metabólico abrangente estão dentro dos limites normais. Uma tomografia computadorizada demonstra linfonodos patologicamente aumentados no pescoço, axila e mediastino. Uma tomografia de emissão de pósitrons subsequente demonstra que estes são fluorodeoxiglicose-avid. A Figura II-77 é a parte representativa da biópsia excisional mostrando grandes células com um núcleo bilobado e nucleóli proeminente cercado por um infiltrado celular pleomórfico. Qual das seguintes afirmações sobre o diagnóstico deste paciente é verdade?
 
-*(Figura no PDF original, p. 114 do arquivo)*
+![Figura II-77](figs/harrison/secaoII_q077_a.jpg)
+*Figura da página 114 do PDF original*
 
 - a) O HTLV-1 está associado ao desenvolvimento desta doença.
 - b) A existência da mutação t(14;18) e a expressão anormal da proteína BCL-2 são confirmatórias.
@@ -3453,7 +3562,10 @@ Uma mulher de 56 anos passa por um transplante de medula óssea de sua filha de 
 
 **Gabarito:** B
 
-**Comentário:** Pacientes pós-transplante, particularmente receptores de transplante alogênico, requerem abordagens únicas para o problema da infecção (Figura II-84). No início do transplante, os pacientes são profundamente neutropénicos, e como o risco de infecção bacteriana é tão grande, a maioria dos centros coloca os pacientes em antibióticos de amplo espectro, uma vez que a contagem de granulócitos cai para <500/μL. No início, por causa da neutropenia e mucosite, os pacientes correm o risco de infecção por Candida. Profilaxia contra infecções fúngicas *[Figura II-84 no PDF original, p. 158 do arquivo]* reduz as taxas de infecção e melhora a sobrevivência geral. O fluconazol é frequentemente usado em pacientes com risco padrão, enquanto a profilaxia com agentes ativos de mofo (voriconazol ou posaconazol) deve ser considerada para pacientes com maior risco, como aqueles com infecção fúngica prévia. Apesar dessas medidas profiláticas, a maioria dos pacientes desenvolverá febre e sinais de infecção após o transplante. As outras infecções listadas normalmente se desenvolvem mais tarde no curso do transplante, como mostrado abaixo.
+**Comentário:** Pacientes pós-transplante, particularmente receptores de transplante alogênico, requerem abordagens únicas para o problema da infecção (Figura II-84). No início do transplante, os pacientes são profundamente neutropénicos, e como o risco de infecção bacteriana é tão grande, a maioria dos centros coloca os pacientes em antibióticos de amplo espectro, uma vez que a contagem de granulócitos cai para <500/μL. No início, por causa da neutropenia e mucosite, os pacientes correm o risco de infecção por Candida. Profilaxia contra infecções fúngicas reduz as taxas de infecção e melhora a sobrevivência geral. O fluconazol é frequentemente usado em pacientes com risco padrão, enquanto a profilaxia com agentes ativos de mofo (voriconazol ou posaconazol) deve ser considerada para pacientes com maior risco, como aqueles com infecção fúngica prévia. Apesar dessas medidas profiláticas, a maioria dos pacientes desenvolverá febre e sinais de infecção após o transplante. As outras infecções listadas normalmente se desenvolvem mais tarde no curso do transplante, como mostrado abaixo.
+
+![Figura II-84](figs/harrison/secaoII_q084_exp_a.jpg)
+*Figura da página 159 do PDF original (figura do comentário)*
 
 ### Questão 85 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-85 – Cap. 111)
 
@@ -3487,7 +3599,8 @@ Quando se suspeita de trombocitopenia induzida por heparina (HIT), não se deve 
 
 Uma mulher de 54 anos apresenta-se agudamente com alterações no estado mental e febre. Ela estava bem até 4 dias antes, quando começou a desenvolver queixas de mialgia e febre. Seus sintomas progrediram rapidamente, e hoje seu marido notou que ela estava letárgica e sem resposta quando ele acordou. Ela recentemente se sentiu bem de outra forma. Sua única medicação atual é atenolol 25 mg por dia para hipertensão. No exame físico, ela responde apenas à fricção esternal e não vocaliza. Seus sinais vitais são os seguintes: pressão arterial 165/92, frequência cardíaca 114 batimentos / min, temperatura 38.7°C (101.7°F), frequência respiratória 26 respirações / min, e saturação de oxigênio 92% no ar ambiente. Seu exame cardíaco mostra uma taquicardia regular. Seus pulmões têm crepitações bibasilares. O exame abdominal não é notável. Nenhuma hepatoesplenomegalia está presente. Há petéquias nas extremidades inferiores. Seu hemograma completo mostra uma hemoglobina de 8,8 g/dL, hematócrito de 26,4%, hemograma branco de 10,2/μL (89% de células polimorfonucleares, 10% de linfócitos e 1% de monócitos), e uma contagem de plaquetas de 54,000/μL. Uma mancha de sangue periférica é mostrada na Figura II-87. Seu painel metabólico básico mostra um sódio de 137 mEq/L, potássio de 5,4 mEq/L, cloreto de 98 mEq/L, bicarbonato de 18 mEq/L, nitrogênio de ureia no sangue de 89 mg/dL e creatinina de 2,9 mg/dL. Qual dos seguintes descreve mais corretamente a patogênese da condição do paciente?
 
-*(Figura no PDF original, p. 116 do arquivo)*
+![Figura II-87](figs/harrison/secaoII_q087_a.jpg)
+*Figura da página 116 do PDF original*
 
 - a) Desenvolvimento de autoanticorpos para uma metaloproteinase que cliva o fator von Willebrand
 - b) Desenvolvimento de autoanticorpos para o complexo heparina/fator plaquetário 4
@@ -3525,6 +3638,9 @@ A deficiência do fator VII deve ser considerada com qual das seguintes anormali
 **Gabarito:** A
 
 **Comentário:** Testes comumente usados de hemostasia fornecem a triagem inicial para a atividade do fator de coagulação, e o fenótipo da doença muitas vezes se correlaciona com o nível de atividade de coagulação (Figura II-89). Um tempo de protrombina anormal isolado (PT) sugere deficiência de fator VII, enquanto um tempo de tromboplastina parcial ativada prolongada (aPTT) indica mais comumente hemofilia ou deficiência de fator XI. O prolongamento de ambos PT e aPTT sugere deficiência dos fatores V, X e II, ou anormalidades fibrinogênicas. A adição do fator ausente em uma variedade de doses ao plasma do sujeito corrigirá os tempos anormais de coagulação; o resultado é expresso como uma porcentagem da atividade observada em indivíduos normais.
+
+![Figura II-89](figs/harrison/secaoII_q089_exp_a.jpg)
+*Figura da página 161 do PDF original (figura do comentário)*
 
 ### Questão 90 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-90 – Cap. 113)
 
@@ -3567,7 +3683,10 @@ II-92. Abciximab
 
 **Gabarito:** C
 
-**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como *[Figura II-95 no PDF original, p. 161 do arquivo]* heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+
+![Figura II-95](figs/harrison/secaoII_q095_exp_a.jpg)
+*Figura da página 162 do PDF original (figura do comentário)*
 
 ### Questão 93 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-93 – Cap. 114)
 
@@ -3582,7 +3701,10 @@ II-93. Apixaban
 
 **Gabarito:** B
 
-**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como *[Figura II-95 no PDF original, p. 161 do arquivo]* heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+
+![Figura II-95](figs/harrison/secaoII_q095_exp_a.jpg)
+*Figura da página 162 do PDF original (figura do comentário)*
 
 ### Questão 94 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-94 – Cap. 114)
 
@@ -3597,7 +3719,10 @@ II-94. Dabigatran
 
 **Gabarito:** D
 
-**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como *[Figura II-95 no PDF original, p. 161 do arquivo]* heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+
+![Figura II-95](figs/harrison/secaoII_q095_exp_a.jpg)
+*Figura da página 162 do PDF original (figura do comentário)*
 
 ### Questão 95 (Harrison Autoavaliação 20ª ed. – Seção II, questão II-95 – Cap. 114)
 
@@ -3612,7 +3737,10 @@ II-95. Enoxaparina
 
 **Gabarito:** A
 
-**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como *[Figura II-95 no PDF original, p. 161 do arquivo]* heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+**Comentário:** Comentário conjunto das questões II-92, II-93, II-94 e II-95 (respostas: C, B, D e A, respectivamente). As drogas anticoagulantes inibem os passos na cascata de coagulação (Figura II-95). Apixaban tem como alvo o fator Xa para causar inibição. Rivaroxabano e edoxabano também têm como alvo o fator Xa. Dabigatran, outro novo anticoagulante oral, tem como alvo e inibe a trombina. A aspirina inibe a síntese de tromboxano A2 (TXA2), acetilando irreversivelmente a ciclooxigenase-1 (COX-1). A redução da liberação de TXA2 atenua a ativação plaquetária e o recrutamento para o local da lesão vascular. Abciximab, eptifibatide e tireofiban inibem a via comum final de agregação plaquetária bloqueando a ligação do fator fibrinogênio e von Willebrand à glicoproteína ativada (Gp) IIb/IIIa. Como heparina, heparina de baixo peso molecular (LMWH) exerce sua atividade anticoagulante ativando a antitrombina. Com um peso molecular médio de 5000, o que corresponde a cerca de 17 unidades de sacarídeos, pelo menos metade das cadeias contendo pentassacarídeos de LMWH são muito curtas para ligar trombina a antitrombina.
+
+![Figura II-95](figs/harrison/secaoII_q095_exp_a.jpg)
+*Figura da página 162 do PDF original (figura do comentário)*
 
 
 # Aula 03 – Doenças Infecciosas (Seção III)
@@ -3631,7 +3759,10 @@ Todas as seguintes declarações sobre doenças infecciosas globais são verdade
 
 **Gabarito:** B
 
-**Comentário:** As doenças infecciosas continuam sendo a segunda principal causa de morte em todo o mundo. Embora a taxa de mortes relacionadas a doenças infecciosas tenha diminuído drasticamente nos últimos 25 anos, ainda houve 10,9 milhões dessas mortes em 2013. Essas mortes afetam desproporcionalmente crianças <1 anos de idade, adultos com mais de 70 anos e pessoas que vivem em países de baixa e média renda. Em 2013, 20% de todas as mortes no mundo estavam relacionadas a doenças infecciosas, com taxas acima de 50% na maioria dos países da África Subsaariana (Figura III-1). Dado que as doenças infecciosas ainda são uma das principais causas de mortalidade global, a compreensão da epidemiologia local da doença é criticamente importante na avaliação de pacientes. Doenças como HIV/AIDS dizimaram a África Subsaariana, com adultos infectados pelo HIV representando 19-29% da população total em países como África do Sul, Botswana e Suazilândia. Além disso, a tuberculose resistente a drogas é galopante em todos os antigos países do bloco soviético, ndia, China e África do Sul. A pronta disponibilidade desse tipo de informação permite que os médicos desenvolvam diagnósticos diferenciais apropriados e planos de tratamento para pacientes individuais. Programas como o Global Burden of Disease procuram quantificar as perdas humanas (por exemplo, mortes, anos de vida ajustados por incapacidade) devido a doenças por idade, sexo e país ao longo do tempo. Esses dados não só ajudam a informar a política de saúde local, nacional e internacional, mas também podem ajudar a orientar a tomada de decisões médicas locais. *[Figura III-1 no PDF original, p. 216 do arquivo]*
+**Comentário:** As doenças infecciosas continuam sendo a segunda principal causa de morte em todo o mundo. Embora a taxa de mortes relacionadas a doenças infecciosas tenha diminuído drasticamente nos últimos 25 anos, ainda houve 10,9 milhões dessas mortes em 2013. Essas mortes afetam desproporcionalmente crianças <1 anos de idade, adultos com mais de 70 anos e pessoas que vivem em países de baixa e média renda. Em 2013, 20% de todas as mortes no mundo estavam relacionadas a doenças infecciosas, com taxas acima de 50% na maioria dos países da África Subsaariana (Figura III-1). Dado que as doenças infecciosas ainda são uma das principais causas de mortalidade global, a compreensão da epidemiologia local da doença é criticamente importante na avaliação de pacientes. Doenças como HIV/AIDS dizimaram a África Subsaariana, com adultos infectados pelo HIV representando 19-29% da população total em países como África do Sul, Botswana e Suazilândia. Além disso, a tuberculose resistente a drogas é galopante em todos os antigos países do bloco soviético, ndia, China e África do Sul. A pronta disponibilidade desse tipo de informação permite que os médicos desenvolvam diagnósticos diferenciais apropriados e planos de tratamento para pacientes individuais. Programas como o Global Burden of Disease procuram quantificar as perdas humanas (por exemplo, mortes, anos de vida ajustados por incapacidade) devido a doenças por idade, sexo e país ao longo do tempo. Esses dados não só ajudam a informar a política de saúde local, nacional e internacional, mas também podem ajudar a orientar a tomada de decisões médicas locais.
+
+![Figura III-1](figs/harrison/secaoIII_q001_exp_a.jpg)
+*Figura da página 217 do PDF original (figura do comentário)*
 
 ### Questão 2 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-2 – Cap. 115)
 
@@ -3707,7 +3838,8 @@ O paciente em questão III-5 posteriormente desenvolve falência de órgãos mul
 
 Uma mulher de 44 anos com leucemia mielogênica aguda recidiva passou por um transplante de células-tronco alogênicas mieloablativas. Ela tem sido profundamente neutropénica por 21 dias e tem tido uma febre persistente nos últimos 7 dias. Hoje, ela apareceu séptica com hipotensão, taquicardia e uma nova necessidade de oxigênio. Uma enfermeira te chama para avaliar uma nova erupção. Ao exame, o paciente parece doente. Ela é taquipnéica e é rigorosa. O exame da pele revela algumas áreas dispersas de vesículas hemorrágicas, a maior medindo 3 cm de diâmetro, nas mãos e pernas (Figura III-7). Qual é o organismo causador mais provável?
 
-*(Figura no PDF original, p. 164 do arquivo)*
+![Figura III-7](figs/harrison/secaoIII_q007_a.jpg)
+*Figura da página 164 do PDF original*
 
 - a) Neisseria meningitidis
 - b) Pseudomonas aeruginosa
@@ -3723,7 +3855,8 @@ Uma mulher de 44 anos com leucemia mielogênica aguda recidiva passou por um tra
 
 Um homem de 63 anos com histórico médico de cirrose alcoólica apresentou 3 dias de dor na panturrilha direita, calafrios, febres, mal-estar e uma erupção cutânea bolhosa na extremidade inferior direita após uma refeição de bolos de caranguejo e ostras (Figura III-8). Ele se apresenta ao pronto-socorro com uma febre de 39.1°C (102.3°F), pressão arterial de 85/50, frequência cardíaca de 130 batimentos / min, frequência respiratória de 30 respirações / min, e saturação de oxigênio de 95% no ar ambiente. Que antibióticos você deve iniciar?
 
-*(Figura no PDF original, p. 164 do arquivo)*
+![Figura III-8](figs/harrison/secaoIII_q008_a.jpg)
+*Figura da página 164 do PDF original*
 
 - a) Ceftriaxona
 - b) Doxiciclina e ceftriaxona
@@ -3857,7 +3990,10 @@ Em qual das seguintes maneiras as doenças infecciosas devem mudar devido às mu
 
 **Gabarito:** E
 
-**Comentário:** A liberação de gases de efeito estufa, principalmente dióxido de carbono, na atmosfera da Terra desde o final do século 19 tem contribuído para um clima desconhecido para a nossa espécie, o Homo sapiens. Este novo clima já alterou a epidemiologia de algumas doenças infecciosas. A acumulação contínua de gases de efeito estufa na atmosfera alterará ainda mais o clima do planeta. Em alguns casos, a mudança climática pode estabelecer condições que favoreçam o surgimento de doenças infecciosas, enquanto em outros pode tornar as áreas que atualmente são adequadas para certas doenças inadequadas. Temperaturas mais altas promovem maiores taxas de picada de mosquito, ciclos reprodutivos de parasitas mais curtos, e o potencial para a sobrevivência de vetores de mosquito da infecção por Plasmodium em locais anteriormente muito frios para sustentá-los. A mudança climática pode criar condições favoráveis para a malária nas regiões subtropicais e temperadas das Américas, Europa e Ásia. Nas últimas décadas, Ixodes escapularis, o principal vetor de carrapatos para a doença de Lyme, bem como para anaplasmose e babesiose na Nova Inglaterra, se estabeleceu no Canadá por causa do aquecimento das temperaturas (Figura III-17). Embora nenhum limite claro de segurança das emissões de gases de efeito estufa tenha sido acordado, os governos nacionais dos principais países industrializados têm *[Figura III-17 no PDF original, p. 222 do arquivo]* concordou em estabelecer uma meta de aquecimento de <2°C acima dos níveis pré-industriais por 2050; a realização desta meta exigirá a redução das emissões de gases de efeito estufa por 40–70% abaixo dos níveis de 2010.
+**Comentário:** A liberação de gases de efeito estufa, principalmente dióxido de carbono, na atmosfera da Terra desde o final do século 19 tem contribuído para um clima desconhecido para a nossa espécie, o Homo sapiens. Este novo clima já alterou a epidemiologia de algumas doenças infecciosas. A acumulação contínua de gases de efeito estufa na atmosfera alterará ainda mais o clima do planeta. Em alguns casos, a mudança climática pode estabelecer condições que favoreçam o surgimento de doenças infecciosas, enquanto em outros pode tornar as áreas que atualmente são adequadas para certas doenças inadequadas. Temperaturas mais altas promovem maiores taxas de picada de mosquito, ciclos reprodutivos de parasitas mais curtos, e o potencial para a sobrevivência de vetores de mosquito da infecção por Plasmodium em locais anteriormente muito frios para sustentá-los. A mudança climática pode criar condições favoráveis para a malária nas regiões subtropicais e temperadas das Américas, Europa e Ásia. Nas últimas décadas, Ixodes escapularis, o principal vetor de carrapatos para a doença de Lyme, bem como para anaplasmose e babesiose na Nova Inglaterra, se estabeleceu no Canadá por causa do aquecimento das temperaturas (Figura III-17). Embora nenhum limite claro de segurança das emissões de gases de efeito estufa tenha sido acordado, os governos nacionais dos principais países industrializados têm concordou em estabelecer uma meta de aquecimento de <2°C acima dos níveis pré-industriais por 2050; a realização desta meta exigirá a redução das emissões de gases de efeito estufa por 40–70% abaixo dos níveis de 2010.
+
+![Figura III-17](figs/harrison/secaoIII_q017_exp_a.jpg)
+*Figura da página 223 do PDF original (figura do comentário)*
 
 ### Questão 18 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-18 – Cap. 121, https://www.atsjournals.org/doi/full/10.1164/rccm.201908- 1581ST)
 
@@ -3947,7 +4083,8 @@ Todas as seguintes afirmações sobre abscessos pulmonares são verdadeiras, EXC
 
 Um homem de 50 anos é internado no hospital com 3 semanas de mal-estar progressivo, perda de peso e tosse purulenta. Ele tem um histórico de alcoolismo e visitas frequentes ao pronto-socorro devido à intoxicação. Ele é um antigo corretor de hipotecas subprime que agora está desempregado e mora com seus pais idosos. Ao exame, ele parece desgrenhado e cronicamente doente. Sua temperatura é 38.5°C, frequência cardíaca é 110 batimentos/min, pressão arterial é 110/65, e frequência respiratória é 18 respirações/min., com ar ambiente SaO2 de 93%. Ele tem dentição extremamente pobre, está tossindo catarro fedorento, e tem ronchi sobre sua base pulmonar direita. Não há adenopatia difusa, e a única outra descoberta notável é um fígado aumentado. A radiografia de tórax é mostrada na Figura III-24. Qual das seguintes é a terapia mais apropriada?
 
-*(Figura no PDF original, p. 167 do arquivo)*
+![Figura III-24](figs/harrison/secaoIII_q024_a.jpg)
+*Figura da página 167 do PDF original*
 
 - a) Ampicilina-sulfactam
 - b) Aztreonam
@@ -4047,7 +4184,8 @@ Todas as seguintes síndromes clínicas infecciosas tipicamente causam lesões b
 
 Um homem de 49 anos com histórico de alcoolismo é internado no hospital com síndrome da sepse. Ele é sonolento, febril para 40°C, hipotensão e taquicárdico. A saturação de oxigênio no quarto dele é de 95% em oxigênio nasal. Ele está desgrenhado com várias escoriações de pele em seus braços, pernas e tronco. Há ternura e inchaço no peito esquerdo, mas não há outras descobertas focais. Estudos laboratoriais e hemoculturas estão pendentes. Depois de receber fluidos, vasopressores e antibióticos empíricos, uma tomografia computadorizada torácica é realizada e mostrada na Figura III-31. Qual dos seguintes é o organismo causador mais provável?
 
-*(Figura no PDF original, p. 168 do arquivo)*
+![Figura III-31](figs/harrison/secaoIII_q031_a.jpg)
+*Figura da página 168 do PDF original*
 
 - a) Actinomyces israelii
 - b) Klebsiella pneumoniae
@@ -4091,7 +4229,8 @@ Um homem de 56 anos com histórico médico de hipertensão apresenta 3 dias de d
 
 Uma mulher de 67 anos com história de substituição do joelho direito 4 anos antes apresenta 1 mês de piora da dor no joelho direito e diminuição da amplitude de movimento naquele joelho. No exame, ela é febril. Seu joelho direito está quente e aparece como mostrado na Figura III-34. Ela tem uma proteína C-reativa de 13 mg/L e uma taxa de sedimentação de eritrócitos de 50 mm/h. Qual dos seguintes você deve pedir?
 
-*(Figura no PDF original, p. 168 do arquivo)*
+![Figura III-34](figs/harrison/secaoIII_q034_a.jpg)
+*Figura da página 168 do PDF original*
 
 - a) Iniciando a vancomicina IV
 - b) Aspiração conjunta
@@ -4135,7 +4274,8 @@ Uma mulher de 48 anos com história de doença renal terminal devido à doença 
 
 Um homem de 59 anos se apresenta ao hospital com 5 dias de febre, calafrios, náuseas e dor no quadrante superior direito. A temperatura dele é 39°C, e ele parece tóxico. Sua pressão arterial é 110/70, frequência cardíaca é 110 batimentos/min, e frequência respiratória é 18 respirações/min com ar ambiente SaO2 de 96%. Ele diminuiu os sons da respiração na base direita e a sensibilidade difusa no quadrante superior direito. Ele tem um histórico de coledocolitíase que não foi tratada. Sua tomografia computadorizada do abdômen é mostrada na Figura III-37A. Qual das seguintes afirmações sobre sua condição é verdadeira?
 
-*(Figura no PDF original, p. 169 do arquivo)*
+![Figura III-37A](figs/harrison/secaoIII_q037_a.jpg)
+*Figura da página 169 do PDF original*
 
 - a) Bacteremia concomitante é rara (<10%).
 - b) Ele deve receber antibióticos empíricos visando espécies de Candida.
@@ -4145,7 +4285,10 @@ Um homem de 59 anos se apresenta ao hospital com 5 dias de febre, calafrios, ná
 
 **Gabarito:** D
 
-**Comentário:** A tomografia mostra um abscesso hepático grande, complexo e multiloculado no lobo direito. Abscessos múltiplos ou multiloculares são mais comuns que abscessos solitários. Abscessos hepáticos podem surgir de doença biliar (atualmente mais comum), pilephebite, apendicite com ruptura ou infecção contígua na cavidade peritoneal. A febre pode ser o único achado físico, então o abscesso hepático é uma causa importante de febre de origem desconhecida (FUO). Até 50% dos pacientes podem não ter sintomas ou sinais de localização. Estudos de diagnóstico do abdômen, especialmente o quadrante superior direito, devem fazer parte de qualquer trabalho para a FUO. A descoberta laboratorial mais confiável é a concentração sérica elevada de fosfatase alcalina, documentada em 70% dos pacientes com abscessos hepáticos. Outros testes de função hepática podem produzir resultados normais, mas 50% dos pacientes têm níveis séricos elevados de bilirrubina, e 48% têm concentrações elevadas de aspartato aminotransferase. Outros achados laboratoriais incluem leucocitose em 77% dos pacientes, anemia (geralmente normocrômica, normocítica) em 50% e hipoalbuminemia em 33%. Bacteremia concomitante é encontrada em um terço a metade dos pacientes. Os organismos causadores mais comuns na suposta doença biliar são bacilos gram-negativos. Anaeróbios não são comuns a menos que se suspeite de fontes pélvicas ou entéricas. Abscessos hepáticos fúngicas podem ocorrer após a fungemia em pacientes imunocomprometidos recebendo quimioterapia, muitas vezes apresentando sintomaticamente reconstituição de neutrófilos. A drenagem, geralmente percutânea, é a base da terapia e é útil na alfaiataria (Figura III-37B). O uso de antibióticos sozinho sem drenagem raramente cura a infecção. *[Figura III-37B no PDF original, p. 231 do arquivo]*
+**Comentário:** A tomografia mostra um abscesso hepático grande, complexo e multiloculado no lobo direito. Abscessos múltiplos ou multiloculares são mais comuns que abscessos solitários. Abscessos hepáticos podem surgir de doença biliar (atualmente mais comum), pilephebite, apendicite com ruptura ou infecção contígua na cavidade peritoneal. A febre pode ser o único achado físico, então o abscesso hepático é uma causa importante de febre de origem desconhecida (FUO). Até 50% dos pacientes podem não ter sintomas ou sinais de localização. Estudos de diagnóstico do abdômen, especialmente o quadrante superior direito, devem fazer parte de qualquer trabalho para a FUO. A descoberta laboratorial mais confiável é a concentração sérica elevada de fosfatase alcalina, documentada em 70% dos pacientes com abscessos hepáticos. Outros testes de função hepática podem produzir resultados normais, mas 50% dos pacientes têm níveis séricos elevados de bilirrubina, e 48% têm concentrações elevadas de aspartato aminotransferase. Outros achados laboratoriais incluem leucocitose em 77% dos pacientes, anemia (geralmente normocrômica, normocítica) em 50% e hipoalbuminemia em 33%. Bacteremia concomitante é encontrada em um terço a metade dos pacientes. Os organismos causadores mais comuns na suposta doença biliar são bacilos gram-negativos. Anaeróbios não são comuns a menos que se suspeite de fontes pélvicas ou entéricas. Abscessos hepáticos fúngicas podem ocorrer após a fungemia em pacientes imunocomprometidos recebendo quimioterapia, muitas vezes apresentando sintomaticamente reconstituição de neutrófilos. A drenagem, geralmente percutânea, é a base da terapia e é útil na alfaiataria (Figura III-37B). O uso de antibióticos sozinho sem drenagem raramente cura a infecção.
+
+![Figura III-37B](figs/harrison/secaoIII_q037_exp_a.jpg)
+*Figura da página 231 do PDF original (figura do comentário)*
 
 ### Questão 38 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-38 – Cap. 128)
 
@@ -4675,7 +4818,8 @@ Todas as seguintes declarações sobre pneumococo (Streptococcus pneumoniae) sã
 
 Você está examinando uma hemocultura de um homem de 75 anos com febre. Você nota que as bactérias que crescem na placa de ágar de sangue produziram uma cor esverdeada e parecem ser inibidas por um disco optochin (Figura III-75). Parecem brilhantes. Ao exame microscópico, você nota cadeias de organismos esféricos gram-positivos. Em testes diretos, você nota uma reação positiva. Que bactérias estão causando a febre do paciente?
 
-*(Figura no PDF original, p. 174 do arquivo)*
+![Figura III-75](figs/harrison/secaoIII_q075_a.jpg)
+*Figura da página 175 do PDF original*
 
 - a) Pseudomonas aeruginosa
 - b) Staphylococcus aureus
@@ -4719,7 +4863,8 @@ Qual das seguintes afirmações sobre infecções por pneumococo (Streptococcus 
 
 Está cuidando de um homem de 56 anos com histórico de hipertensão. Cinco dias antes, ele desenvolveu febre aguda, calafrios e mialgias. Ele teve um teste molecular rápido para a gripe através de um cotonete nasofaríngeo 2 dias antes, e foi diagnosticado com gripe e iniciado com oseltamivir. Suas febres melhoraram e ele começou a se sentir melhor, mas esta manhã ele desenvolveu febre e rigores novamente, com falta de ar e produção de escarro purulenta. Você coleta uma amostra expectorada de escarro e executa uma mancha Gram, visualizando as bactérias mostradas na Figura III-78 ao microscópio. Os organismos são relatados como catalase positiva e produzem coagulase. Qual dos seguintes organismos é provavelmente responsável pela infecção deste paciente?
 
-*(Figura no PDF original, p. 175 do arquivo)*
+![Figura III-78](figs/harrison/secaoIII_q078_a.jpg)
+*Figura da página 175 do PDF original*
 
 - a) Haemophilus influenzae
 - b) Pseudomonas aeruginosa
@@ -4762,7 +4907,8 @@ A Sra. Jung é uma mulher saudável de 18 anos que apresenta febre e hipotensão
 
 Um homem de 28 anos de idade, com histórico médico de uso de drogas injetáveis, apresenta 3 dias de febre, calafrios, falta de ar e tosse produtiva de escarro amarelo e dor lombar. No exame inicial, sua temperatura é 39.6°C, pulso é 130 batimentos / min, pressão arterial é 95/60, frequência respiratória é 40 respirações / min, e saturação de oxigênio é 94%. Ao exame, ele está desgrenhado, com braços cobertos de marcas. Ele tem um sopro sistólico II/VI na borda esternal inferior esquerda. Ele tem ternura para palpação em seu L2-L3. Ele tem rachaduras no lobo inferior direito do pulmão. As culturas de sangue são positivas para os cocci gram-positivos em clusters. Uma tomografia computadorizada é realizada e mostrada na Figura III-81. Ele também se queixa de dor lombar severa. Todos os seguintes são passos de manejo apropriados neste momento EXCETO:
 
-*(Figura no PDF original, p. 176 do arquivo)*
+![Figura III-81](figs/harrison/secaoIII_q081_a.jpg)
+*Figura da página 176 do PDF original*
 
 - a) Início da vancomicina
 - b) Drenagem cirúrgica da lesão pulmonar
@@ -4805,7 +4951,8 @@ Qual das seguintes populações está em risco de colonização com Staphylococc
 
 Uma mulher de 60 anos com histórico médico de diabetes bem controlada apresenta febre, calafrios e uma lesão dolorosa, quente e vermelha brilhante na área malar de seu rosto nas últimas 6 horas. Ao exame, ela tem uma temperatura de 38,3°C, pressão arterial de 125/83 e frequência cardíaca de 102 batimentos/min. Seu exame é significativo para uma erupção cutânea em seu rosto (Figura III-84). Ela não tem alergias a antibióticos. Qual é o tratamento de primeira linha para a condição dela?
 
-*(Figura no PDF original, p. 176 do arquivo)*
+![Figura III-84](figs/harrison/secaoIII_q084_a.jpg)
+*Figura da página 176 do PDF original*
 
 - a) Doxiciclina
 - b) Penicilina G
@@ -4918,7 +5065,8 @@ Qual das seguintes afirmações sobre infecções por Corynebacterium diphtheria
 
 Você está avaliando uma mulher de 47 anos no pronto-socorro com febre e dor de garganta. Ela é uma imigrante recente da América Central e ainda não estabeleceu a atenção primária. Ela tem trabalhado na casa de uma amiga cuidando de crianças pequenas. Ao exame, ela tem extenso inchaço submandibular e cervical, mau hálito, e uma substância exsudativa branca / cinza bem demarcada aderente à sua orofaringe (Figura III-92). Tentativas de remover essa substância pseudomembranosa resultam em sangramento. Um teste de estreptococo rápido é negativo. O paciente está em risco para qual das seguintes complicações desta doença?
 
-*(Figura no PDF original, p. 178 do arquivo)*
+![Figura III-92](figs/harrison/secaoIII_q092_a.jpg)
+*Figura da página 178 do PDF original*
 
 - a) Abscesso epidural
 - b) Hepatite
@@ -5087,7 +5235,8 @@ Todos os seguintes indivíduos devem receber a vacinação conjugada meningocóc
 
 Você está vendo uma mulher de 23 anos grávida de 3 meses e sexualmente ativa. Ela tem experimentado disúria e corrimento vaginal. A mancha grama da secreção vaginal dela é mostrada na Figura III-104. Ela não tem alergia a medicamentos. Qual dos seguintes é o regime médico mais razoável para o tratamento de sua infecção?
 
-*(Figura no PDF original, p. 180 do arquivo)*
+![Figura III-104](figs/harrison/secaoIII_q104_a.jpg)
+*Figura da página 180 do PDF original*
 
 - a) Ceftriaxona 250 mg IM uma vez
 - b) Ceftriaxona 250 mg IM e azitromicina 1 g por via oral uma vez
@@ -5106,7 +5255,8 @@ Um homem de 27 anos se apresenta ao hospital com febre, calafrios e poliartralgi
 Descarga. Boehringer-Ingelheim, 2002. Reproduzido com  
 permissão do Ministro da Saúde, 2015.  
 
-*(Figura no PDF original, p. 180 do arquivo)*
+![Figura III-105](figs/harrison/secaoIII_q105_a.jpg)
+*Figura da página 180 do PDF original*
 
 - a) Síndrome de Chédiak-Higashi
 - b) Imunodeficiência variável comum
@@ -5395,7 +5545,10 @@ Um mês depois de receber um curso de 14 dias de omeprazol, claritromicina e amo
 
 **Gabarito:** E
 
-**Comentário:** É impossível saber se a contínua dispepsia do paciente é devido à persistência de Helicobacter pylori como resultado de falha no tratamento ou por alguma outra causa. Um teste rápido não invasivo para procurar a presença de H. pylori é um teste de respiração de ureia. Este teste pode ser feito como um ambulatório e dá uma resposta rápida e precisa. Os pacientes não deveriam ter recebido inibidores da bomba de prótons ou antimicrobianos nesse meio tempo. O teste de antígeno de fezes é outra boa opção se o teste de respiração de ureia não estiver disponível. Se o teste de respiração de ureia for positivo > 1 mês após a conclusão da terapia de primeira linha, a terapia de segunda linha com um inibidor da bomba de prótons, subsalicilato de bismuto, tetraciclina e metronidazol pode ser indicada. Se o teste de respiração da ureia for negativo, os sintomas restantes são improváveis devido à infecção persistente por H. pylori. A sorologia é útil apenas para diagnosticar a infecção inicialmente, mas pode permanecer positiva e, portanto, ser enganosa naqueles que limparam H. pylori. A endoscopia é uma consideração para descartar úlcera ou malignidade gastrointestinal superior, mas geralmente é preferida após duas tentativas fracassadas de erradicar H. pylori. A Figura III-125 descreve o algoritmo para o manejo da infecção por H. pylori. *[Figura III-125 no PDF original, p. 262 do arquivo]*
+**Comentário:** É impossível saber se a contínua dispepsia do paciente é devido à persistência de Helicobacter pylori como resultado de falha no tratamento ou por alguma outra causa. Um teste rápido não invasivo para procurar a presença de H. pylori é um teste de respiração de ureia. Este teste pode ser feito como um ambulatório e dá uma resposta rápida e precisa. Os pacientes não deveriam ter recebido inibidores da bomba de prótons ou antimicrobianos nesse meio tempo. O teste de antígeno de fezes é outra boa opção se o teste de respiração de ureia não estiver disponível. Se o teste de respiração de ureia for positivo > 1 mês após a conclusão da terapia de primeira linha, a terapia de segunda linha com um inibidor da bomba de prótons, subsalicilato de bismuto, tetraciclina e metronidazol pode ser indicada. Se o teste de respiração da ureia for negativo, os sintomas restantes são improváveis devido à infecção persistente por H. pylori. A sorologia é útil apenas para diagnosticar a infecção inicialmente, mas pode permanecer positiva e, portanto, ser enganosa naqueles que limparam H. pylori. A endoscopia é uma consideração para descartar úlcera ou malignidade gastrointestinal superior, mas geralmente é preferida após duas tentativas fracassadas de erradicar H. pylori. A Figura III-125 descreve o algoritmo para o manejo da infecção por H. pylori.
+
+![Figura III-125](figs/harrison/secaoIII_q125_exp_a.jpg)
+*Figura da página 263 do PDF original (figura do comentário)*
 
 ### Questão 126 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-126 – Cap. 159)
 
@@ -5457,7 +5610,8 @@ Está cuidando de um funcionário do zoológico de 65 anos que se apresenta com 
 
 Está cuidando do Sr. Munoz, um homem de 65 anos que foi internado no hospital ontem depois de ter febre por uma semana em casa. Ele afirma que acabou de sair de férias onde viajou pelo sul da Ásia, visitando a ndia, Malásia e Tailândia. Ele negou qualquer comportamento sexual ou gastronômico arriscado durante suas viagens. Na admissão, a temperatura era de 39,7°C, a frequência cardíaca era de 68 batimentos/min, e a pressão arterial era de 110/60. O exame de sua pele revela uma erupção maculopapular fraca, cor de salmão, manchada, localizada principalmente no tronco e no peito, na figura III-130. Ele se queixa de dor abdominal moderada e náuseas. Enquanto a cultura do sangue não revela organismos, uma cultura de medula óssea cresce barras gram-negativas. As bactérias produzem ácido na fermentação da glicose, reduzem nitratos e não produzem citocromo oxidase ou fermentam lactose. Uma inspeção mais próxima mostra que eles são móveis por meio de flagelos. Qual dos seguintes organismos o Sr. Munoz provavelmente está infectado?
 
-*(Figura no PDF original, p. 184 do arquivo)*
+![Figura III-130](figs/harrison/secaoIII_q130_a.jpg)
+*Figura da página 184 do PDF original*
 
 - a) Clostridium difficile
 - b) Entamoeba histolytica
@@ -5523,7 +5677,10 @@ Você está liderando uma equipe de assistência médica em um país na África 
 
 **Gabarito:** A
 
-**Comentário:** A toxina da cólera consiste em uma fração enzimática monomérica (a subunidade A) e uma fração de ligação pentamérica (a subunidade B). O pentámero B liga-se ao gangliosídeo GM1, um glicolipídeo na superfície das células epiteliais que serve como receptor de toxinas e torna possível a entrega da subunidade A ao seu alvo citosólico. A subunidade A ativada (A1) transfere irreversivelmente a adenosina difosfato (ADP)-ribose de dinucleotídeo de nicotinamida adenina para sua proteína alvo específica, o componente regulador de ligação ao trifosfato de guanosina da adenilato ciclase. A proteína G ribosilada com ADP regula a atividade da ciclase de adenilato; o resultado é o acúmulo intracelular de altos níveis de monofosfato cíclico de adenosina (AMP). Em células epiteliais intestinais, a AMP inibe o sistema de transporte de sódio absortivo em células vilus e ativa o sistema de transporte de cloreto secretor em células de cripta, e esses eventos levam ao acúmulo de cloreto de sódio no lúmen intestinal. Como a água se move passivamente para manter a osmolalidade, o fluido isotônico se acumula no lúmen. Quando o volume desse fluido excede a capacidade do resto do intestino de reabsorvê-lo, resulta diarreia aquosa. A menos que os fluidos e eletrólitos desperdiçados sejam adequadamente substituídos, o choque (devido à desidratação profunda) e a acidose (devido à perda de bicarbonato) seguem. A febre geralmente está ausente em casos de cólera. O banquinho tem uma aparência característica: um fluido não-bilio, cinza, levemente nublado com manchas de muco, sem sangue, e um odor um tanto suspeito e inofensivo. Tem sido chamado de fezes de "água de arroz" por causa de sua semelhança com a água em que o arroz foi lavado (Figura III-134). *[Figura III-134 no PDF original, p. 267 do arquivo]*
+**Comentário:** A toxina da cólera consiste em uma fração enzimática monomérica (a subunidade A) e uma fração de ligação pentamérica (a subunidade B). O pentámero B liga-se ao gangliosídeo GM1, um glicolipídeo na superfície das células epiteliais que serve como receptor de toxinas e torna possível a entrega da subunidade A ao seu alvo citosólico. A subunidade A ativada (A1) transfere irreversivelmente a adenosina difosfato (ADP)-ribose de dinucleotídeo de nicotinamida adenina para sua proteína alvo específica, o componente regulador de ligação ao trifosfato de guanosina da adenilato ciclase. A proteína G ribosilada com ADP regula a atividade da ciclase de adenilato; o resultado é o acúmulo intracelular de altos níveis de monofosfato cíclico de adenosina (AMP). Em células epiteliais intestinais, a AMP inibe o sistema de transporte de sódio absortivo em células vilus e ativa o sistema de transporte de cloreto secretor em células de cripta, e esses eventos levam ao acúmulo de cloreto de sódio no lúmen intestinal. Como a água se move passivamente para manter a osmolalidade, o fluido isotônico se acumula no lúmen. Quando o volume desse fluido excede a capacidade do resto do intestino de reabsorvê-lo, resulta diarreia aquosa. A menos que os fluidos e eletrólitos desperdiçados sejam adequadamente substituídos, o choque (devido à desidratação profunda) e a acidose (devido à perda de bicarbonato) seguem. A febre geralmente está ausente em casos de cólera. O banquinho tem uma aparência característica: um fluido não-bilio, cinza, levemente nublado com manchas de muco, sem sangue, e um odor um tanto suspeito e inofensivo. Tem sido chamado de fezes de "água de arroz" por causa de sua semelhança com a água em que o arroz foi lavado (Figura III-134).
+
+![Figura III-134](figs/harrison/secaoIII_q134_exp_a.jpg)
+*Figura da página 267 do PDF original (figura do comentário)*
 
 ### Questão 135 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-135 – Cap. 163)
 
@@ -5599,7 +5756,8 @@ Você é um médico no norte do Arizona quando há um surto de Yersinia pestis. 
 
 Você está vendo um estudante de graduação de 19 anos em seu consultório no norte do Novo México para dor axilar esquerda. Durante as férias de verão, ele está ajudando um de seus professores universitários em pesquisas que envolvem aprisionamento, marcação e liberação de cães de pradaria. Hoje, ele se apresenta com febre (38.7°C), mal-estar, mialgias, e requintada dor axilar esquerda. No exame, ele está desconfortável, e sua axila esquerda tem um inchaço tenro com uma consistência peludo e um núcleo duro. Há um eschar no quadrante abdominal superior esquerdo do paciente (Figura III-140A). A mancha grama de um aspirado desse inchaço é mostrada na Figura III-140B. Qual dos seguintes organismos é responsável pela infecção desse paciente?
 
-*(Figura no PDF original, p. 186 do arquivo)*
+![Figura III-140](figs/harrison/secaoIII_q140_a.jpg)
+*Figura da página 186 do PDF original*
 
 - a) Clostridium gangrenosum
 - b) Pseudomonas aeruginosa
@@ -5643,7 +5801,8 @@ Todas as seguintes declarações sobre endocardite de Bartonella são verdadeira
 
 O Sr. Sissen é um mecânico de automóveis de 40 anos. Duas semanas atrás, ele foi a uma clínica local depois de uma mordida de gato no dedo anelar direito. A ferida foi irrigada, e ele foi mandado para casa com instruções para atendimento local. Hoje, ele se apresenta à sua clínica com 2 dias de inchaço axilar direito (Figura III-143). Sua temperatura é 38.4°C, e ele se queixou de mal-estar geral nos últimos dias. Você não palpa nenhuma outra linfadenopatia no exame, e seu dedo curou bem sem sinais de infecção excessiva. Ele não tem queixas visuais ou neurológicas ou anormalidades no exame. Qual dos seguintes é o curso de ação mais apropriado?
 
-*(Figura no PDF original, p. 187 do arquivo)*
+![Figura III-143](figs/harrison/secaoIII_q143_a.jpg)
+*Figura da página 187 do PDF original*
 
 - a) Admita por hemoculturas e empiricamente inicie a vancomicina IV.
 - b) Verifique as sorologias de Bartonella, eletrólitos e testes de função hepática e renal; não inicie antibióticos.
@@ -5659,7 +5818,8 @@ O Sr. Sissen é um mecânico de automóveis de 40 anos. Duas semanas atrás, ele
 
 O Sr. Pelosa é um homem de 42 anos com HIV que não está em terapia antirretroviral e tem uma contagem recente de células CD4 de 43/μL. Ele apresenta várias placas ulceradas vermelhas não tenras (Figura III-144). Ele endossa algumas semanas de febre e mal-estar. O exame patológico de uma biópsia de uma das lesões revela proliferação lobular de pequenos vasos sanguíneos alinhados por células endoteliais aumentadas intercaladas com infiltrados mistos de neutrófilos e linfócitos. As hemoculturas são positivas para Bartonella Henselae. Que condição está causando as lesões de pele do paciente?
 
-*(Figura no PDF original, p. 187 do arquivo)*
+![Figura III-144](figs/harrison/secaoIII_q144_a.jpg)
+*Figura da página 187 do PDF original*
 
 - a) Angiomatose bacteriana
 - b) Peste bubônica
@@ -5675,7 +5835,8 @@ O Sr. Pelosa é um homem de 42 anos com HIV que não está em terapia antirretro
 
 Você vê um imigrante de 45 anos da República Dominicana por uma lesão peniana (Figura III-145A). Ele não teve febres ou calafrios. Ele teve vários parceiros sexuais no ano passado. Uma mancha Giemsa do material é realizada (Figura III-145B). Qual dos seguintes organismos está causando sua infecção?
 
-*(Figura no PDF original, p. 188 do arquivo)*
+![Figura III-145](figs/harrison/secaoIII_q145_a.jpg)
+*Figura da página 188 do PDF original*
 
 - a) Chlamydia trachomatis
 - b) Haemophilus ducreyi
@@ -5691,7 +5852,8 @@ Você vê um imigrante de 45 anos da República Dominicana por uma lesão penian
 
 Um homem de 35 anos é visto 6 meses depois de um aloenxerto renal cadavérico. O paciente está tomando tacrolimus e prednisona desde o procedimento. Ele se sentiu mal nas últimas semanas 2 com febre a 38.6°C (101.5°F), anorexia, e uma tosse produtiva de escarro grosso. O raio-x do tórax revela uma massa do lobo inferior esquerdo (5 cm) com cavitação central. O exame do escarro revela filamentos gram-positivos longos, tortos, ramificados e frisados. O escarro também é fracamente ácido-rápido em um esfregaço (Figura III-146). A terapia inicial mais apropriada incluiria a administração de qual dos seguintes antibióticos?
 
-*(Figura no PDF original, p. 188 do arquivo)*
+![Figura III-146](figs/harrison/secaoIII_q146_a.jpg)
+*Figura da página 188 do PDF original*
 
 - a) Ceftazidime
 - b) Eritromicina
@@ -5749,7 +5911,8 @@ Um homem de 52 anos apresenta um ano de diarreia aquosa e perda de peso. O traba
 
 Um sem-teto de 68 anos, com uma longa história de abuso de álcool, apresenta ao seu médico de cuidados primários com várias semanas de febre, suores noturnos e produção de escarro. Ele nega náuseas, vômitos ou outros sintomas gastrointestinais. O exame é notável pela baixa temperatura, perda de peso de 15 libras desde a última visita, e falta de ar; caso contrário, é normal. O exame de sangue, incluindo hemograma completo e produtos químicos séricos, não é notável. Um teste de liberação de interferon-gama é negativo. A radiografia de tórax é mostrada na Figura III-150. Qual dos seguintes é mais apropriado como a intervenção inicial?
 
-*(Figura no PDF original, p. 189 do arquivo)*
+![Figura III-150](figs/harrison/secaoIII_q150_a.jpg)
+*Figura da página 189 do PDF original*
 
 - a) Broncoscopia com biópsia da cavidade para diagnosticar câncer de pulmão de células escamosas
 - b) Esofagogastroduodenoscopia para diagnosticar hérnia de hiato com aspiração
@@ -5793,8 +5956,6 @@ Todos os seguintes fatores influenciam a probabilidade de transmissão de tuberc
 
 Todos os seguintes indivíduos devem ser rastreados para infecção por tuberculose latente, com exceção de qual?
 
-*(Figura no PDF original, p. 189 do arquivo)*
-
 - a) Uma mulher de 66 anos com artrite psoriática que vai começar o etanercept.
 - b) A esposa de 34 anos de um paciente diagnosticado com tuberculose pulmonar
 - c) Um professor de 48 anos sem histórico médico.
@@ -5809,7 +5970,8 @@ Todos os seguintes indivíduos devem ser rastreados para infecção por tubercul
 
 Um nigeriano de 42 anos vem ao pronto-socorro por causa de febre, fadiga, perda de peso e tosse por 3 semanas. Ele se queixa de febres e uma perda de peso de 4,5 kg. Ele descreve seu escarro como de cor amarela. Raramente tem sangue ralado. Ele emigrou para os Estados Unidos há 1 ano e é um alienígena indocumentado. Ele nunca foi tratado por tuberculose, nunca teve um teste de pele de derivado de proteína purificada (PPD), e não se lembra de receber a vacina contra bacilo Calmette-Guérin. Ele nega os fatores de risco para o HIV. Ele é casado e não relata contatos ruins. Ele fuma um maço de cigarros diariamente e bebe um litro de vodka diariamente. No exame físico, ele aparece cronicamente doente com perda temporal. O índice de massa corporal dele é de 21 kg/m2. Os sinais vitais são os seguintes: pressão arterial 122/68, frequência cardíaca 89 batimentos/min, frequência respiratória 22 respirações/minuto, SaO2 95% no ar ambiente e temperatura 37.9°C. Há sons de respiração amfórica posteriormente no campo pulmonar superior direito com alguns crepitações dispersas nesta área. Não há baqueteamento digital. De outra forma, o exame não é notável. A radiografia de tórax é mostrada na Figura III-154. Uma mancha para bacilos ácidos-rápidos é negativa. Qual é a abordagem mais apropriada para o cuidado contínuo deste paciente?
 
-*(Figura no PDF original, p. 190 do arquivo)*
+![Figura III-154](figs/harrison/secaoIII_q154_a.jpg)
+*Figura da página 190 do PDF original*
 
 - a) Admita o paciente no isolamento aéreo até que três espécimes expectorados de escarro não mostrem evidências de bacilos ácidos-rápidos.
 - b) Admita o paciente sem isolamento, pois é improvável que ele seja infeccioso com um esfregaço ácido-rápido negativo.
@@ -5825,7 +5987,8 @@ Um nigeriano de 42 anos vem ao pronto-socorro por causa de febre, fadiga, perda 
 
 Um imigrante de 54 anos da ndia apresenta 1 mês de mal-estar progressivo, perda de peso, suores noturnos e febres baixas, mas sem tosse ou produção de escarro. Ele tem um histórico de HIV não tratado. Uma radiografia de tórax é feita e é mostrada na Figura III-155. Qual das seguintes formas de tuberculose é mais provável que ele tenha?
 
-*(Figura no PDF original, p. 190 do arquivo)*
+![Figura III-155](figs/harrison/secaoIII_q155_a.jpg)
+*Figura da página 190 do PDF original*
 
 - a) Disseminado
 - b) Extrapulmonar.
@@ -5897,7 +6060,8 @@ Todas as seguintes declarações sobre a vacinação contra Bacillus Calmette-Gu
 
 Um homem de 50 anos que se mudou da ndia há 2 anos apresenta 6 meses de duas placas hipopigmentadas em seus braços que são acentuadamente demarcadas e hipestésicas (Figura III-160). Ele os tratou com esteroides tópicos, mas as placas não melhoraram. Uma biópsia é obtida da borda da lesão, e mostra que as células T invadiram os nervos periféricos na derme. Qual das seguintes afirmações sobre sua condição é verdadeira?
 
-*(Figura no PDF original, p. 191 do arquivo)*
+![Figura III-160](figs/harrison/secaoIII_q160_a.jpg)
+*Figura da página 191 do PDF original*
 
 - a) Sua doença é mais consistente com a hanseníase tuberculoide do que a lepra lepromatosa.
 - b) O período de incubação desta doença é de 1 ano.
@@ -5913,7 +6077,8 @@ Um homem de 50 anos que se mudou da ndia há 2 anos apresenta 6 meses de duas pl
 
 Uma mulher magra de 76 anos apresenta 4 meses de tosse crônica não produtiva, às vezes levando a emese pós-tussiva. Ela teve perda de peso progressiva de 10 libras neste período de tempo. Ela tem um histórico médico de pneumonia que foi tratada quando tinha 50 anos. Uma TC de tórax é realizada (Figura III-161). Três amostras separadas de escarro são obtidas e enviadas para bacilos ácidos-rápidos. Seis semanas depois, cada um cultiva o complexo Mycobacterium avium. Qual dos seguintes regimes é mais provável de curar a infecção dela?
 
-*(Figura no PDF original, p. 191 do arquivo)*
+![Figura III-161](figs/harrison/secaoIII_q161_a.jpg)
+*Figura da página 191 do PDF original*
 
 - a) Banheiro pulmonar agressivo.
 - b) Azitromicina, etambutol e rifampicina por 12 meses
@@ -5957,7 +6122,8 @@ Todas as seguintes afirmações sobre agentes terapêuticos antituberculose são
 
 Um estudante universitário de 22 anos se apresenta para a avaliação de uma erupção não pruriginosa indolor de 1 semana de duração. Três meses atrás, ele se envolveu em relações sexuais desprotegidas. Dois meses atrás, ele notou uma pápula peniana que evoluiu para uma úlcera indolor, limpa e indutiva. Ele não procurou atendimento médico porque a úlcera curou espontaneamente. Posteriormente, ele desenvolveu a erupção maculopapular na Figura III-164 envolvendo seu tronco, bem como pápulas indolores em suas palmas e solas dos pés. Ele não se queixa de outros sintomas e não tem estigmas de envolvimento ocular ou neurológico. Ele não relata novos medicamentos e não tem alergias a drogas conhecidas. Ele não tem HIV. Qual dos seguintes é o regime de antibióticos mais apropriado?
 
-*(Figura no PDF original, p. 192 do arquivo)*
+![Figura III-164](figs/harrison/secaoIII_q164_a.jpg)
+*Figura da página 192 do PDF original*
 
 - a) Azitromicina 1000 mg por via oral para uma dose
 - b) Benzathine penicilina G 2.4 mU IM para uma dose
@@ -6043,7 +6209,8 @@ Todos os seguintes são indicações para o exame do líquido cefalorraquidiano 
 
 Uma mulher de 21 anos, originária de Papua Nova Guiné, apresenta 6 meses de úlcera na perna direita (Figura III-170). A úlcera quase se curou, mas agora ela tem linfadenopatia generalizada mais pronunciada em seus gânglios linfáticos inguinais e, em seguida, várias pápulas perto do local da úlcera (Figura III-170). Qual dos seguintes você deve usar para tratar a infecção dela?
 
-*(Figura no PDF original, p. 193 do arquivo)*
+![Figura III-170](figs/harrison/secaoIII_q170_a.jpg)
+*Figura da página 193 do PDF original*
 
 - a) Azitromicina
 - b) Rifampicina, isoniazida, pirazinamida e etambutol
@@ -6072,7 +6239,8 @@ O Sr. Viper é um homem de 52 anos que se apresenta para avaliação de febre e 
 
 Um homem de 23 anos sem histórico médico estava em uma viagem de acampamento no Parque Nacional Glacier há 3 semanas. Ele teve o cuidado de esterilizar a água e não comer ou beber produtos lácteos não pasteurizados. Ele não notou nenhum excremento de roedores. Ele teve várias picadas de insetos e tirou um carrapato de si mesmo. Ele teve febres por 40°C com mialgias, dor de cabeça, náuseas, vômitos e diarréia começando 5 dias depois que ele voltou para casa. As febres desapareceram depois de 3 dias. Sete dias depois, as febres voltaram, incluindo temperaturas tão altas quanto 40°C, associadas à confusão intermitente. As febres diminuíram novamente depois de 3 dias. Uma mancha de sangue fina é examinada e mostrada na Figura III-172. Qual das seguintes é a causa mais provável de febres recorrentes do paciente?
 
-*(Figura no PDF original, p. 194 do arquivo)*
+![Figura III-172](figs/harrison/secaoIII_q172_a.jpg)
+*Figura da página 194 do PDF original*
 
 - a) Brucelose.
 - b) Febre do carrapato do Colorado
@@ -6088,7 +6256,8 @@ Um homem de 23 anos sem histórico médico estava em uma viagem de acampamento n
 
 Infecção por qual dos seguintes organismos causa a erupção na Figura III-173?
 
-*(Figura no PDF original, p. 194 do arquivo)*
+![Figura III-173](figs/harrison/secaoIII_q173_a.jpg)
+*Figura da página 194 do PDF original*
 
 - a) Anaplasma fagocitophilum
 - b) Bartonella Henselae
@@ -6160,7 +6329,8 @@ No paciente descrito na pergunta III-176, qual dos seguintes é a terapia mais a
 
 Um homem de 32 anos é admitido na unidade de terapia intensiva em julho com hipotensão e febre. Ele mora em uma área suburbana de Nova Jersey. Ele ficou doente ontem com uma febre tão alta quanto 40°C (104°F). Hoje, sua esposa notou crescente confusão e letargia. Durante esse tempo, ele se queixou de dores de cabeça, mialgias e náuseas. Antes do início agudo da doença, ele não tinha queixas médicas. Ele não tem outro histórico médico e não toma medicamentos. Ele trabalha em paisagismo. Na apresentação, os sinais vitais são os seguintes: pressão arterial 90/60, frequência cardíaca 130 batimentos/min, frequência respiratória 22 respirações/min, temperatura 39°C e saturação de oxigênio 94% no ar ambiente. Seu exame físico revela um homem mal-aparecendo, gemendo silenciosamente. Ele é orientado apenas para a pessoa. Seu exame cardíaco revela uma taquicardia regular. Seu peito e exames abdominais são normais. Ele não tem nenhuma erupção. Sua contagem de leucócitos é 3.0 cells/μL, sua contagem de plaquetas é 50, e sua aspartato aminotransferase e alanina aminotransferase são cinco vezes o limite superior do normal. Um esfregaço de sangue periférico é realizado e mostrado na Figura III-178. Além dos cuidados de suporte, qual dos seguintes medicamentos esse paciente deve receber?
 
-*(Figura no PDF original, p. 195 do arquivo)*
+![Figura III-178](figs/harrison/secaoIII_q178_a.jpg)
+*Figura da página 195 do PDF original*
 
 - a) Ceftriaxona 2 g IV diariamente
 - b) Doxiciclina 100 mg PO oferta
@@ -6176,7 +6346,8 @@ Um homem de 32 anos é admitido na unidade de terapia intensiva em julho com hip
 
 Um homem de 27 anos que mora na Carolina do Norte apresenta-se ao seu médico de cuidados primários queixando-se de febre, dor de cabeça, mialgias, náuseas e anorexia 7 dias depois de voltar de caminhadas na Trilha dos Apalaches. O exame físico é notável por uma temperatura de 38.6°C (101.5°F). Ele parece fatigado, mas não tóxico e não tem erupção cutânea. Ele é tranquilizado por seu médico de cuidados primários que isso provavelmente representa uma doença viral, mas ele retorna à clínica 3 dias depois com uma nova erupção progressiva e febres em curso. Ele afirma que pequenas manchas vermelhas começaram a aparecer nos pulsos e tornozelos dentro de 24 horas da visita anterior e agora progrediram até suas extremidades e no porta-malas (Figura III-179). Ele também observa uma dor de cabeça crescente, e sua esposa acha que ele teve alguma confusão. Ao exame físico, nota-se que o paciente é letárgico e responde a perguntas lentamente. Qual dos seguintes seria o curso de ação mais razoável?
 
-*(Figura no PDF original, p. 195 do arquivo)*
+![Figura III-179](figs/harrison/secaoIII_q179_a.jpg)
+*Figura da página 195 do PDF original*
 
 - a) Admitir o paciente ao hospital para tratamento com ceftriaxona IV 1 g bid e vancomicina 1 g bid
 - b) Admita o paciente ao hospital para tratamento com doxiciclina 100 mg.
@@ -6345,7 +6516,8 @@ Todos os seguintes pacientes são atualmente recomendados para receber a vacina 
 
 O Sr. Brian é um homem de 29 anos que vem ao pronto-socorro reclamando de uma erupção vermelha dolorosa na perna, nas costas e nas nádegas que piorou nos últimos 3 dias. Ele relata que começou como alguns pequenos solavancos vermelhos, mas cresceu e se tornou mais doloroso. Sua história é notável por infecção pelo HIV e descumprimento médico. Ele não toma nenhum medicamento. Ele é febril, e seu exame físico não é notável além da erupção mostrada na Figura III-191. É importante notar que o resto do exame de pele dele não é notável, e a erupção dolorosa não cruza a linha média. Qual dos seguintes é o tratamento mais eficaz?
 
-*(Figura no PDF original, p. 197 do arquivo)*
+![Figura III-191](figs/harrison/secaoIII_q191_a.jpg)
+*Figura da página 197 do PDF original*
 
 - a) Doxiciclina
 - b) Ganciclovir
@@ -6361,7 +6533,8 @@ O Sr. Brian é um homem de 29 anos que vem ao pronto-socorro reclamando de uma e
 
 Uma estudante universitária de 19 anos vem à clínica de saúde informando que ela está doente há 2 semanas. Naquela época, ela desenvolveu fadiga notável e mal-estar que a impediu de seu regime habitual de exercícios e fez com que ela perdesse algumas aulas. Na semana passada, ela desenvolveu febres baixas, dor de garganta e gânglios linfáticos inchados no pescoço. Sua colega de quarto deu-lhe um pouco de amoxicilina que ela tinha em sua posse. Nos últimos 2 dias, ela desenvolveu uma erupção cutânea com coceira, como mostrado na Figura III-192. Seu exame físico é notável por uma temperatura de 38.1°C, eritema faríngeo, aumento amigdalar bilateral sem exsudatos, adenopatia cervical bilateral e um baço palpável. Todas as seguintes declarações sobre a doença dela são verdadeiras, EXCETO:
 
-*(Figura no PDF original, p. 198 do arquivo)*
+![Figura III-192](figs/harrison/secaoIII_q192_a.jpg)
+*Figura da página 198 do PDF original*
 
 - a) Mais de 10% de linfocitose atípica é provável.
 - b) O teste de anticorpos heterófilos provavelmente será diagnóstico.
@@ -6399,7 +6572,10 @@ Qual das seguintes manifestações de infecção por citomegalovírus (CMV) é a
 
 **Gabarito:** D
 
-**Comentário:** O citomegalovírus (CMV) é um patógeno importante em pacientes com infecção avançada pelo HIV, em quem pode causar retinite ou doença disseminada, particularmente quando a contagem de células T CD4+ de sangue periférico cai abaixo de 50/μL. A retinite CMV é uma importante causa de cegueira em pacientes imunocomprometidos, particularmente pacientes com AIDS avançada. As lesões precoces consistem em pequenas áreas opacas e brancas de necrose granular da retina que se espalham de maneira centrífuga e são posteriormente acompanhadas por hemorragias, bainha de vasos e edema da retina (Figura III-194). As outras condições são mais comuns em receptores de transplante de órgãos sólidos. O CMV é o patógeno viral mais comum que complica o transplante de órgãos. Em receptores de transplantes de rim, coração, pulmão, fígado, pâncreas e compostos vascularizados (mão, rosto, outros), a infecção por CMV pode resultar em uma variedade de manifestações clínicas, incluindo febre e leucopenia, hepatite, colite, pneumonite, esofagite, gastrite e retinite. A doença do CMV é um fator de risco independente para perda de enxerto e morte. Sem profilaxia, o período de risco máximo *[Figura III-194 no PDF original, p. 295 do arquivo]* Está entre 1 e 4 meses após o transplante. O órgão transplantado é particularmente vulnerável como alvo de infecção por CMV; assim, há uma tendência para a hepatite CMV seguir o transplante de fígado e para a pneumonite CMV seguir o transplante de pulmão. Síndromes produzidas por CMV em hospedeiros imunocomprometidos (síndrome CMV) geralmente começam com fadiga, febre, mal-estar, anorexia, suores noturnos e artralgias ou mialgias. Alterações na função hepática, leucopenia, trombocitopenia e linfocitose atípica podem ser observadas durante esses episódios. Sem tratamento, a infecção por CMV pode progredir para uma doença mais grave do órgão final. O envolvimento do CMV gastrointestinal pode ser localizado ou extenso e afeta quase exclusivamente os hospedeiros imunocomprometidos. A colite é a manifestação clínica mais comum em receptores de transplante de órgãos.
+**Comentário:** O citomegalovírus (CMV) é um patógeno importante em pacientes com infecção avançada pelo HIV, em quem pode causar retinite ou doença disseminada, particularmente quando a contagem de células T CD4+ de sangue periférico cai abaixo de 50/μL. A retinite CMV é uma importante causa de cegueira em pacientes imunocomprometidos, particularmente pacientes com AIDS avançada. As lesões precoces consistem em pequenas áreas opacas e brancas de necrose granular da retina que se espalham de maneira centrífuga e são posteriormente acompanhadas por hemorragias, bainha de vasos e edema da retina (Figura III-194). As outras condições são mais comuns em receptores de transplante de órgãos sólidos. O CMV é o patógeno viral mais comum que complica o transplante de órgãos. Em receptores de transplantes de rim, coração, pulmão, fígado, pâncreas e compostos vascularizados (mão, rosto, outros), a infecção por CMV pode resultar em uma variedade de manifestações clínicas, incluindo febre e leucopenia, hepatite, colite, pneumonite, esofagite, gastrite e retinite. A doença do CMV é um fator de risco independente para perda de enxerto e morte. Sem profilaxia, o período de risco máximo Está entre 1 e 4 meses após o transplante. O órgão transplantado é particularmente vulnerável como alvo de infecção por CMV; assim, há uma tendência para a hepatite CMV seguir o transplante de fígado e para a pneumonite CMV seguir o transplante de pulmão. Síndromes produzidas por CMV em hospedeiros imunocomprometidos (síndrome CMV) geralmente começam com fadiga, febre, mal-estar, anorexia, suores noturnos e artralgias ou mialgias. Alterações na função hepática, leucopenia, trombocitopenia e linfocitose atípica podem ser observadas durante esses episódios. Sem tratamento, a infecção por CMV pode progredir para uma doença mais grave do órgão final. O envolvimento do CMV gastrointestinal pode ser localizado ou extenso e afeta quase exclusivamente os hospedeiros imunocomprometidos. A colite é a manifestação clínica mais comum em receptores de transplante de órgãos.
+
+![Figura III-194](figs/harrison/secaoIII_q194_exp_a.jpg)
+*Figura da página 295 do PDF original (figura do comentário)*
 
 ### Questão 195 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-195)
 
@@ -6433,7 +6609,8 @@ Todos os seguintes têm sido associados com herpesvírus humano-8 EXCETO:
 
 Um homem de 35 anos com histórico médico de HIV, que não está tomando medicamentos atualmente e tem uma contagem de linfócitos T CD4+ de 126 células/ml apresenta 3 semanas de erupção cutânea na coxa superior direita. Ele descreve a erupção como "pequenos solavancos" que não são ternos e não coçam. Ao exame, você vê várias pequenas (2–5 mm) lesões de pele perolada, cor de carne, umbilicadas em sua coxa superior direita (Figura III-197). Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 198 do arquivo)*
+![Figura III-197](figs/harrison/secaoIII_q197_a.jpg)
+*Figura da página 198 do PDF original*
 
 - a) Herpes simplex
 - b) Vírus do papiloma humano
@@ -6519,7 +6696,8 @@ Todos os seguintes vírus são corretamente combinados com sua manifestação cl
 
 Uma mulher de 22 anos que nunca recebeu uma vacina voltou de uma viagem a Israel há 14 dias. Há quatro dias ela começou a desenvolver tosse, coriza, conjuntivite e febre a 40°C (104°F). Ontem, ela começou a notar manchas dentro de sua boca. Hoje, ela se apresenta para uma consulta de telemedicina por causa de uma erupção difusa que afeta seu rosto e tronco (Figura III-203). Todas as seguintes declarações sobre a infecção desta mulher são verdadeiras, EXCETO:
 
-*(Figura no PDF original, p. 199 do arquivo)*
+![Figura III-203](figs/harrison/secaoIII_q203_a.jpg)
+*Figura da página 199 do PDF original*
 
 - a) Transmissão aérea é comum.
 - b) Sua erupção é considerada um diagnóstico da infecção.
@@ -6688,7 +6866,8 @@ Um homem de 27 anos se apresenta à sua clínica com 2 semanas de dor de gargant
 
 Uma mulher de 47 anos com HIV/AIDS conhecido (linfócitos CD4+ = 106/μL e carga viral = 35.000/mL) apresenta crescimentos dolorosos no lado da língua, como mostrado na Figura III-215A. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 201 do arquivo)*
+![Figura III-215A](figs/harrison/secaoIII_q215_a.jpg)
+*Figura da página 201 do PDF original*
 
 - a) úlceras aftosas
 - b) Leucoplaquia peluda.
@@ -6698,7 +6877,10 @@ Uma mulher de 47 anos com HIV/AIDS conhecido (linfócitos CD4+ = 106/μL e carga
 
 **Gabarito:** D
 
-**Comentário:** Lesões orais, incluindo candidíase, leucoplasia pilosa e úlceras aftosas, são particularmente comuns em pacientes com infecção pelo HIV não tratada (Figura III-215B). Thrush, devido à infecção por Candida, e leucoplasia pilosa oral, presumida devido ao vírus Epstein-Barr (EBV), são geralmente indicativos de imunologia bastante avançada. *[Figura III-215B no PDF original, p. 303 do arquivo]* declínio; eles geralmente ocorrem em pacientes com contagem de células T CD4+ de <300/μL. Em um estudo, 59% de pacientes com candidíase oral passou a desenvolver AIDS no ano seguinte. Thrush aparece como um exsudato branco, cheesy, muitas vezes em uma mucosa eritematosa na orofaringe posterior. Enquanto mais comumente visto no palato mole, lesões precoces são frequentemente encontradas ao longo da fronteira gengival. O diagnóstico é feito por exame direto de raspagem de elementos pseudo-hifálicos. Cultivar não tem valor diagnóstico, pois pacientes com infecção pelo HIV podem ter uma cultura de garganta positiva para Candida na ausência de candidíase. A leucoplasia peluda oral apresenta-se como lesões brancas, frondelike, geralmente ao longo das bordas laterais da língua e às vezes na mucosa bucal adjacente. Apesar do nome, a leucoplasia pilosa oral não é considerada uma condição pré-maligna. As lesões estão associadas à replicação florida do EBV. Embora geralmente mais desconcertante como um sinal de imunodeficiência associada ao HIV do que um problema clínico que precisa de tratamento, casos graves foram relatados para responder à podofilina tópica ou terapia sistêmica com agentes anti-herpesvírus. úlceras aftosas da orofaringe posterior também são vistas com regularidade em pacientes com infecção pelo HIV não tratada. Essas lesões são de etiologia desconhecida e podem ser bastante dolorosas e interferir na deglutição. Os anestésicos tópicos proporcionam alívio sintomático imediato de curta duração. O fato de a talidomida ser um tratamento eficaz para essa condição sugere que a patogênese pode envolver a ação de citocinas destrutivas do tecido. úlceras palatais, glossais ou gengivais também podem resultar de doença criptocócica ou histoplasmose.
+**Comentário:** Lesões orais, incluindo candidíase, leucoplasia pilosa e úlceras aftosas, são particularmente comuns em pacientes com infecção pelo HIV não tratada (Figura III-215B). Thrush, devido à infecção por Candida, e leucoplasia pilosa oral, presumida devido ao vírus Epstein-Barr (EBV), são geralmente indicativos de imunologia bastante avançada. declínio; eles geralmente ocorrem em pacientes com contagem de células T CD4+ de <300/μL. Em um estudo, 59% de pacientes com candidíase oral passou a desenvolver AIDS no ano seguinte. Thrush aparece como um exsudato branco, cheesy, muitas vezes em uma mucosa eritematosa na orofaringe posterior. Enquanto mais comumente visto no palato mole, lesões precoces são frequentemente encontradas ao longo da fronteira gengival. O diagnóstico é feito por exame direto de raspagem de elementos pseudo-hifálicos. Cultivar não tem valor diagnóstico, pois pacientes com infecção pelo HIV podem ter uma cultura de garganta positiva para Candida na ausência de candidíase. A leucoplasia peluda oral apresenta-se como lesões brancas, frondelike, geralmente ao longo das bordas laterais da língua e às vezes na mucosa bucal adjacente. Apesar do nome, a leucoplasia pilosa oral não é considerada uma condição pré-maligna. As lesões estão associadas à replicação florida do EBV. Embora geralmente mais desconcertante como um sinal de imunodeficiência associada ao HIV do que um problema clínico que precisa de tratamento, casos graves foram relatados para responder à podofilina tópica ou terapia sistêmica com agentes anti-herpesvírus. úlceras aftosas da orofaringe posterior também são vistas com regularidade em pacientes com infecção pelo HIV não tratada. Essas lesões são de etiologia desconhecida e podem ser bastante dolorosas e interferir na deglutição. Os anestésicos tópicos proporcionam alívio sintomático imediato de curta duração. O fato de a talidomida ser um tratamento eficaz para essa condição sugere que a patogênese pode envolver a ação de citocinas destrutivas do tecido. úlceras palatais, glossais ou gengivais também podem resultar de doença criptocócica ou histoplasmose.
+
+![Figura III-215B](figs/harrison/secaoIII_q215_exp_a.jpg)
+*Figura da página 303 do PDF original (figura do comentário)*
 
 ### Questão 216 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-216 – Cap. 197, https://www.cdc.gov/hiv/pdf/risk/prep/cdc-hiv-prepguidelines-2017.pdf)
 
@@ -6745,7 +6927,8 @@ Está trabalhando como médico em um navio de cruzeiro que viajou para a costa l
 
 Você está trabalhando como profissional de saúde pública em um condado de 100,000 indivíduos. Você é convidado a investigar um surto de uma doença febril acompanhada de erupção cutânea em uma pré-escola pequena e privada. O primeiro caso de doença ocorreu em uma professora de 28 anos que havia retornado recentemente de visitar sua família na Ucrânia. Ela recebeu suas imunizações infantis naquela época. Sua doença começou com febre e fadiga há 14 dias. Ela ficou em casa do trabalho até a febre diminuir há 6 dias. Posteriormente, ela teve início de uma erupção cutânea que é eritematosa e macular. Começou no rosto, pescoço e perto da linha do cabelo, mas tornou-se generalizada e confluente no porta-malas. Ao examinar sua mucosa oral, a lesão mostrada na Figura III-219 é vista. Há agora quatro crianças na pré-escola exibindo febre alta, e duas desenvolveram uma erupção semelhante. A revisão dos registros médicos nesta escola mostra taxas de não vacinação de 25%. Qual das seguintes doenças evitáveis por vacina é mais provável?
 
-*(Figura no PDF original, p. 202 do arquivo)*
+![Figura III-219](figs/harrison/secaoIII_q219_a.jpg)
+*Figura da página 202 do PDF original*
 
 - a) Sarampo
 - b) Caxumba.
@@ -6775,7 +6958,8 @@ Está tratando uma criança de 5 anos que não foi vacinada para o sarampo. A cr
 
 Uma jovem de 17 anos que nunca recebeu uma vacina está grávida de 10 semanas de seu primeiro filho. Ela ainda não recebeu nenhum pré-natal. Apresenta 5 dias de febre baixa, mal-estar, rinite e tosse e 2 dias de erupção maculopapular generalizada (Figura III-221). Além disso, ela tem artrite generalizada e artralgias. Como resultado desta doença, seu filho está em risco de todas as seguintes condições, EXCETO:
 
-*(Figura no PDF original, p. 202 do arquivo)*
+![Figura III-221](figs/harrison/secaoIII_q221_a.jpg)
+*Figura da página 202 do PDF original*
 
 - a) Dentes entalhados anormais ou em forma de cavilha ("dentes de hutchinson")
 - b) Autismo
@@ -6791,7 +6975,8 @@ Uma jovem de 17 anos que nunca recebeu uma vacina está grávida de 10 semanas d
 
 Um estudante universitário masculino de 19 anos se apresenta à saúde dos estudantes com 4 dias de inchaço bilateral, autolimitado da glândula parótida (Figura III-222). Antes disso, ele tinha febres baixas, mal-estar, mialgias, dores de cabeça e anorexia. Além disso, ele notou orquite tenra. Quando criança, sua família se mudava com frequência para que ele não se lembrasse de seu histórico de vacinação. Vários outros em sua faculdade apresentaram sintomas semelhantes. O que lhe deve ser dito sobre o curso de sua doença?
 
-*(Figura no PDF original, p. 203 do arquivo)*
+![Figura III-222](figs/harrison/secaoIII_q222_a.jpg)
+*Figura da página 203 do PDF original*
 
 - a) Meningite é improvável.
 - b) A parotite provavelmente subsistirá por meses.
@@ -6820,8 +7005,6 @@ Uma portadora de cartas de 23 anos trabalha em um subúrbio onde a presença de 
 ### Questão 224 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-224 – Cap. 204)
 
 Enquanto trabalhava em Kuala Lumpur, na Malásia, um homem saudável de 40 anos de Baltimore desenvolve mal-estar súbito, febre, dor de cabeça, dor retro-orbital, dor nas costas e mialgias. Ao exame, sua temperatura é 39.6°C com pressão arterial normal e leve taquicardia. Ele tem algumas lesões vesiculares no palato e injeção escleral. Estudos de laboratório são notáveis por uma contagem de plaquetas 80,000/μL. Todos os seguintes são verdadeiros em relação à doença dele EXCETO:
-
-*(Figura no PDF original, p. 203 do arquivo)*
 
 - a) Uma segunda infecção pode resultar em febre hemorrágica.
 - b) Após a resolução, ele tem imunidade vitalícia.
@@ -6879,7 +7062,8 @@ Todas as seguintes declarações sobre a doença do vírus Ebola (EVD) são verd
 
 Uma mulher de 43 anos com história de artrite reumatoide é internada no hospital com insuficiência respiratória. Ela começou a usar infliximab há 2 meses devido a doença refratária. Antes do início da medicação, seu médico não encontrou nenhuma evidência de infecção latente por tuberculose. Ela relata 2 dias de febre e piora da falta de ar. Na admissão, ela é hipotensiva e hipoxêmica com uma radiografia de tórax mostrando infiltrados intersticiais e reticulonodulares bilaterais. Após a administração de fluidos e antibióticos de amplo espectro, intubação e início da ventilação mecânica, uma lavagem broncoalveolar (BAL) é realizada. Uma mancha de prata do fluido BAL mostra os organismos mostrados na Figura III-228. Qual dos seguintes é o organismo causador mais provável?
 
-*(Figura no PDF original, p. 204 do arquivo)*
+![Figura III-228](figs/harrison/secaoIII_q228_a.jpg)
+*Figura da página 204 do PDF original*
 
 - a) Aspergillus fumigatus
 - b) Citomegalovírus
@@ -6965,7 +7149,8 @@ Todos os seguintes fatores são comumente associados a um diagnóstico de blasto
 
 Um homem de 43 anos vem ao médico reclamando de 1 mês de febre baixa, mal-estar, falta de ar e uma lesão de pele em crescimento. Ele reside na península superior de Michigan e trabalha como paisagista. Ele evita cuidados médicos o máximo possível. Ele não toma remédios e fuma 2 maços por dia de cigarros. Ao longo do último mês, ele percebe que sua tosse produtiva diária piorou, e o catarro é amarelo escuro. Ele também relata que ele desenvolveu uma série de lesões de pele que começam como nódulos dolorosos, então, ao longo de uma semana, ulcerar e descarregar pus (Figura III-234). Seu exame físico é notável pela egofonia e pelos sons da respiração brônquica no lobo inferior direito, e aproximadamente 5–10 lesões ulcerantes de 4 a 8 cm nas extremidades inferiores consistentes com a mostrada na Figura III-234. Sua radiografia de tórax mostra a consolidação do lobo inferior direito sem derrame pleural e sem evidência de adenopatia hilar ou mediastinal. Após a obtenção de escarro para citologia e cultura e biópsia da lesão cutânea, qual é a próxima intervenção diagnóstica ou terapêutica mais provável?
 
-*(Figura no PDF original, p. 205 do arquivo)*
+![Figura III-234](figs/harrison/secaoIII_q234_a.jpg)
+*Figura da página 205 do PDF original*
 
 - a) Colonoscopia para avaliar a doença inflamatória intestinal
 - b) Isoniazida/rifampicina/pirazinamida/ethambutol
@@ -7023,7 +7208,8 @@ Qual dos seguintes é um fator de risco para a candidíase disseminada por hemat
 
 Um homem de 19 anos está sendo submetido a quimioterapia intensiva para leucemia mielogênica aguda. Ele tem sido neutropénico por > 5 dias e está em meropenem profilático e vancomicina por 3 dias, além de alimentação parenteral. Sua contagem absoluta de neutrófilos ontem foi de 50, e hoje, são 200. Ele teve febre alta para 38.3°C (101°F) ontem. Uma tomografia computadorizada de tórax/abdómen naquela época não era notável. Você é convidado a vê-lo porque nas últimas horas 3 ele desenvolveu febre >38.8°C (102°F), mialgias severas e dores nas articulações, e novas lesões de pele (Figura III-238). Novas lesões de pele estão aparecendo em todas as áreas do corpo. Inicialmente, são áreas vermelhas que se tornam macronodulares e são levemente dolorosas. Sinais vitais são notáveis por uma pressão arterial de 100/60 e frequência cardíaca de 105 batimentos/min. Uma biópsia urgente da lesão da pele é mais provável de mostrar qual dos seguintes?
 
-*(Figura no PDF original, p. 206 do arquivo)*
+![Figura III-238](figs/harrison/secaoIII_q238_a.jpg)
+*Figura da página 206 do PDF original*
 
 - a) Ramificação (45°) hifas septadas em mancha de prata metenamina
 - b) Levedura em metenamina mancha de prata
@@ -7075,7 +7261,10 @@ Um homem de 72 anos é internado no hospital com bacteremia e pielonefrite. Ele 
 
 **Gabarito:** C
 
-**Comentário:** Candidemia pode levar à semeadura de outros órgãos. Entre os pacientes não neutropénicos, até 10% desenvolvem lesões da retina; portanto, é importante realizar a fundoscopia completa em todos os pacientes com candidemia. A semeadura focal pode ocorrer dentro de 2 semanas após o início da candidemia e pode ocorrer mesmo que o paciente seja febril ou a infecção desapareça. As lesões podem ser unilaterais ou bilaterais e são tipicamente pequenos exsudatos da retina branca (Figura III-241). No entanto, a infecção da retina pode progredir para o descolamento da retina, abscesso vítreo ou extensão para a câmara anterior do olho. Os pacientes podem ser assintomáticos inicialmente, mas também podem relatar desfocagem, dor ocular ou escotoma. Abscessos abdominais são possíveis, mas geralmente ocorrem em pacientes se recuperando de neutropenia profunda. Endocardite fúngica também é possível. Pneumonia fúngica e abscessos pulmonares são muito raros e não são prováveis neste paciente nem são meningite fúngica ou osteomielite vertebral. *[Figura III-241 no PDF original, p. 315 do arquivo]*
+**Comentário:** Candidemia pode levar à semeadura de outros órgãos. Entre os pacientes não neutropénicos, até 10% desenvolvem lesões da retina; portanto, é importante realizar a fundoscopia completa em todos os pacientes com candidemia. A semeadura focal pode ocorrer dentro de 2 semanas após o início da candidemia e pode ocorrer mesmo que o paciente seja febril ou a infecção desapareça. As lesões podem ser unilaterais ou bilaterais e são tipicamente pequenos exsudatos da retina branca (Figura III-241). No entanto, a infecção da retina pode progredir para o descolamento da retina, abscesso vítreo ou extensão para a câmara anterior do olho. Os pacientes podem ser assintomáticos inicialmente, mas também podem relatar desfocagem, dor ocular ou escotoma. Abscessos abdominais são possíveis, mas geralmente ocorrem em pacientes se recuperando de neutropenia profunda. Endocardite fúngica também é possível. Pneumonia fúngica e abscessos pulmonares são muito raros e não são prováveis neste paciente nem são meningite fúngica ou osteomielite vertebral.
+
+![Figura III-241](figs/harrison/secaoIII_q241_exp_a.jpg)
+*Figura da página 315 do PDF original (figura do comentário)*
 
 ### Questão 242 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-242 – Cap. 212)
 
@@ -7137,7 +7326,8 @@ Uma mulher de 36 anos com histórico médico de asma mal controlada apresenta to
 
 Um homem de 56 anos com história de sarcoidose pulmonar não tratada com múltiplas bolhas apresenta 3 meses de tosse produtiva de escarro purulento, fadiga, perda de peso e febres de baixo grau. Ele fez exames negativos para tuberculose. Culturas de escarro para bacilo ácido-rápido são cobertas com um molde hialina, septada e ramificação. Sua tomografia computadorizada é mostrada na Figura III-246. Que tratamentos médicos devem ser iniciados?
 
-*(Figura no PDF original, p. 207 do arquivo)*
+![Figura III-246](figs/harrison/secaoIII_q246_a.jpg)
+*Figura da página 207 do PDF original*
 
 - a) Azitromicina/rifampicina
 - b) Fluconazol
@@ -7167,7 +7357,8 @@ Pacientes com todas as seguintes condições têm maior risco de desenvolver muc
 
 Uma mulher de 38 anos com histórico de diabetes mellitus, hipertensão e insuficiência renal crônica chega ao pronto-socorro reclamando de visão dupla por 1 dia. Ela precisou de hemodiálise crônica por 8 anos e muitas vezes perde compromissos, incluindo quatro de suas últimas oito sessões. Ela também nota 12 horas de inchaço facial e dificuldade em falar. Ela parece estar em sofrimento moderado. Seus sinais vitais são notáveis por uma temperatura de 39.0°C, pressão arterial de 155/95, frequência cardíaca de 110 batimentos / min, e frequência respiratória de 25 respirações / min. Seu exame de cabeça demonstra proptose do lado direito, edema facial e uma paralisia facial (Figura III-248). O exame laboratorial revela uma contagem de leucócitos de 15,000/μL, glicose sérica de 225 mg/dL, creatinina sérica de 6.3 mg/dL e hemoglobina A1c de 9.7%. O gás arterial no ar ambiente é o seguinte: pH 7,24, PCO2 20 mmHg e PO2 100 mmHg. Ela é imediatamente levada para a unidade de terapia intensiva, e uma agulha aspirada de uma massa retro-orbital é realizada. A citopatologia no local revela organismos hifas largos, de paredes grossas, em forma de fita, não septadas, que se ramificam a 90 graus. Todos os seguintes são componentes da terapia inicial para sua provável infecção EXCETO:
 
-*(Figura no PDF original, p. 208 do arquivo)*
+![Figura III-248](figs/harrison/secaoIII_q248_a.jpg)
+*Figura da página 208 do PDF original*
 
 - a) Hemodiálise
 - b) Insulina
@@ -7211,7 +7402,8 @@ Um homem de 34 anos procura o conselho de seu médico de cuidados primários por
 
 Uma mulher de 45 anos sem histórico médico passado apresenta em julho com 3 semanas de erupção cutânea na mão (Figura III-251). Não é doloroso. Ela notou a propagação da erupção em seu braço. Ela é uma jardineiro ávida e gosta de cultivar rosas, mas também vive perto de um rio e gosta de nadar no rio. Uma biópsia é realizada e mostra uma reação granulomatosa e piogênica mista. Pequenas leveduras ovais podem ser vistas. Qual dos seguintes é o tratamento mais apropriado para a condição dela?
 
-*(Figura no PDF original, p. 208 do arquivo)*
+![Figura III-251](figs/harrison/secaoIII_q251_a.jpg)
+*Figura da página 209 do PDF original*
 
 - a) Claritromicina e etambutol
 - b) Fluconazol
@@ -7227,7 +7419,8 @@ Uma mulher de 45 anos sem histórico médico passado apresenta em julho com 3 se
 
 Uma mulher de 35 anos com artrite reumatoide de longa data foi tratada com infliximab nos últimos 6 meses com melhora de sua doença articular. Ela tem um histórico de derivado de proteína purificada positiva e toma profilaxia isoniazida. Na semana passada, ela relatou um agravamento da dispneia no esforço com febres de baixo grau e tosse não produtiva. Ao exame, seus sinais vitais são notáveis pela pressão arterial normal, temperatura de 38.0°C, frequência cardíaca de 105 batimentos / min, frequência respiratória de 22 respirações / min, e SaO2 de 91% no ar ambiente. Seus pulmões estão limpos. Em um lance de passos, ela se torna dispneia e seu SaO2 cai para 80%. Uma imagem representativa de sua tomografia computadorizada no peito é mostrada na Figura III-252. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 209 do arquivo)*
+![Figura III-252](figs/harrison/secaoIII_q252_a.jpg)
+*Figura da página 209 do PDF original*
 
 - a) pneumonia por Aspergillus fumigatus
 - b) Pneumonia de asteroides Nocardia
@@ -7270,7 +7463,8 @@ Uma mulher de 45 anos com infecção pelo HIV conhecida e não adesão médica �
 
 Um seletor de frutas migrante de 35 anos, originário de El Salvador, é avaliado por dor no quadrante superior direito, febre e sensibilidade hepática. Ele não relata diarreia ou fezes sangrentas. Uma imagem representativa de sua tomografia abdominal é mostrada na Figura III-255. Ele está nos Estados Unidos há aproximadamente 10 anos e estava bem até aproximadamente 10 dias atrás. Qual dos seguintes testes pode ser usado para confirmar o diagnóstico?
 
-*(Figura no PDF original, p. 210 do arquivo)*
+![Figura III-255](figs/harrison/secaoIII_q255_a.jpg)
+*Figura da página 210 do PDF original*
 
 - a) Exame de fezes para trofozoítos
 - b) Biópsia do fígado
@@ -7286,7 +7480,8 @@ Um seletor de frutas migrante de 35 anos, originário de El Salvador, é avaliad
 
 Uma mulher de 22 anos que deixou sua casa na Nigéria há 2 noites começou a desenvolver febres enquanto estava no avião. Na aterrissagem, sua família estava preocupada devido à deterioração do estado mental. Ela agora está confusa e letárgica. Seu exame físico é notável por uma temperatura de 40 ° C, freq°ência cardíaca de 145 batimentos / min, e pressão arterial sistêmica de 105 / 62. Um esfregaço fino para malária é realizado (Figura III-256). Como deve tratá-la?
 
-*(Figura no PDF original, p. 210 do arquivo)*
+![Figura III-256](figs/harrison/secaoIII_q256_a.jpg)
+*Figura da página 210 do PDF original*
 
 - a) IM artemether
 - b) IV artesunate
@@ -7338,7 +7533,10 @@ Um homem de 54 anos voltou recentemente de umas férias de um mês em Nantucket 
 
 **Gabarito:** C
 
-**Comentário:** O paciente tem sinais e sintomas consistentes com uma infecção com Babesia microti. Os sintomas geralmente se desenvolvem 1 a 4 semanas após a picada do carrapato. Os pacientes experimentam um início gradual de fadiga, mal-estar e fraqueza. A febre pode chegar a 40.9°C (105.6°F) e muitas vezes é acompanhada de calafrios, suores, dor de cabeça, mialgia e anorexia. Sintomas menos frequentes incluem artralgia, náuseas, vômitos e tosse seca. Dor de garganta, fotofobia, dor abdominal, perda de peso, falta de ar, rigidez no pescoço e labilidade emocional foram relatadas. Ao exame físico, a febre é a característica saliente. Esplenomegalia e hepatomegalia ocasionalmente são notadas, mas a linfadenopatia está ausente. Equimoses, petéquias, icterícia, eritema faríngeo leve, e retinopatia com hemorragias de estilhaços e infartos da retina raramente são observados. Exames laboratoriais podem ajudar a apoiar o diagnóstico de babesiose. Um hemograma completo geralmente mostra anemia e trombocitopenia. A contagem de leucócitos pode ser elevada, reduzida ou inalterada, mas a neutropenia ocorre em aproximadamente três quartos dos bebês e um terço dos adultos. Um baixo nível de haptoglobina ou um nível elevado de lactato desidrogenase é consistente com anemia hemolítica. Testes de função hepática muitas vezes revelam níveis elevados de fosfatase alcalina, aspartato e alanina aminotransferases e bilirrubina. A urinálise pode mostrar hemoglobinaúria, excesso de urobilinogênio e proteinúria. Um diagnóstico específico geralmente é estabelecido pelo exame microscópico de manchas de sangue finas manchadas de Giemsa (Figura III-259). Trofozoítos de Babesia aparecem redondos ou amebóides. A forma do anel é mais comum e carece do depósito acastanhado central (hemozoína) típico dos trofozoítos Plasmodium falciparum. Outras características distintivas são a ausência de esquizontes e gametócitos e a presença ocasional de tétrades ("cruz maltesa"). Tetrades são características de B. microti, B. duncani, B. venatorum, e B. divergens - como organismos em eritrócitos humanos, mas raramente são observados. Como a parasitemia pode ser tão baixa quanto 0,01%, particularmente no início dos sintomas, a identificação do parasita pode exigir vários esfregaços de sangue ao longo de vários dias. A parasitemia geralmente varia de 0,1 a 5%, mas atingiu até 85% em um paciente imunocomprometido. Se os parasitas não puderem ser identificados por microscopia e a doença ainda for suspeitada, recomenda-se a amplificação do gene rRNA Babesia 18S por reação em cadeia da polimerase (PCR) ou PCR em tempo real. Ensaios de PCR em tempo real detectam apenas 0,1 a 10 parasitas por microlitro de sangue, aumentando a sensibilidade analítica em 10 a 1000 vezes a do exame de sangue. *[Figura III-259 no PDF original, p. 325 do arquivo]*
+**Comentário:** O paciente tem sinais e sintomas consistentes com uma infecção com Babesia microti. Os sintomas geralmente se desenvolvem 1 a 4 semanas após a picada do carrapato. Os pacientes experimentam um início gradual de fadiga, mal-estar e fraqueza. A febre pode chegar a 40.9°C (105.6°F) e muitas vezes é acompanhada de calafrios, suores, dor de cabeça, mialgia e anorexia. Sintomas menos frequentes incluem artralgia, náuseas, vômitos e tosse seca. Dor de garganta, fotofobia, dor abdominal, perda de peso, falta de ar, rigidez no pescoço e labilidade emocional foram relatadas. Ao exame físico, a febre é a característica saliente. Esplenomegalia e hepatomegalia ocasionalmente são notadas, mas a linfadenopatia está ausente. Equimoses, petéquias, icterícia, eritema faríngeo leve, e retinopatia com hemorragias de estilhaços e infartos da retina raramente são observados. Exames laboratoriais podem ajudar a apoiar o diagnóstico de babesiose. Um hemograma completo geralmente mostra anemia e trombocitopenia. A contagem de leucócitos pode ser elevada, reduzida ou inalterada, mas a neutropenia ocorre em aproximadamente três quartos dos bebês e um terço dos adultos. Um baixo nível de haptoglobina ou um nível elevado de lactato desidrogenase é consistente com anemia hemolítica. Testes de função hepática muitas vezes revelam níveis elevados de fosfatase alcalina, aspartato e alanina aminotransferases e bilirrubina. A urinálise pode mostrar hemoglobinaúria, excesso de urobilinogênio e proteinúria. Um diagnóstico específico geralmente é estabelecido pelo exame microscópico de manchas de sangue finas manchadas de Giemsa (Figura III-259). Trofozoítos de Babesia aparecem redondos ou amebóides. A forma do anel é mais comum e carece do depósito acastanhado central (hemozoína) típico dos trofozoítos Plasmodium falciparum. Outras características distintivas são a ausência de esquizontes e gametócitos e a presença ocasional de tétrades ("cruz maltesa"). Tetrades são características de B. microti, B. duncani, B. venatorum, e B. divergens - como organismos em eritrócitos humanos, mas raramente são observados. Como a parasitemia pode ser tão baixa quanto 0,01%, particularmente no início dos sintomas, a identificação do parasita pode exigir vários esfregaços de sangue ao longo de vários dias. A parasitemia geralmente varia de 0,1 a 5%, mas atingiu até 85% em um paciente imunocomprometido. Se os parasitas não puderem ser identificados por microscopia e a doença ainda for suspeitada, recomenda-se a amplificação do gene rRNA Babesia 18S por reação em cadeia da polimerase (PCR) ou PCR em tempo real. Ensaios de PCR em tempo real detectam apenas 0,1 a 10 parasitas por microlitro de sangue, aumentando a sensibilidade analítica em 10 a 1000 vezes a do exame de sangue.
+
+![Figura III-259](figs/harrison/secaoIII_q259_exp_a.jpg)
+*Figura da página 326 do PDF original (figura do comentário)*
 
 ### Questão 260 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-260 – Cap. 221)
 
@@ -7414,7 +7612,8 @@ Um homem de 44 anos que voltou recentemente de uma viagem de safári a Uganda pr
 
 Um homem de 36 anos com HIV/AIDS é levado ao hospital depois de uma grande convulsão em casa. Ele tem um histórico de uso contínuo de drogas intravenosas e não está tomando terapia antirretroviral altamente ativa. Sua última contagem de células T CD4 foi <50/μL há mais de um mês. Mais histórico médico não está disponível. Sinais vitais são normais. Ao exame, ele está mal excitado e desorientado. Ele é cachê. Não há rigidez nucal ou déficit motor focal. A creatinina sérica é normal. Uma ressonância magnética urgente com gadolínio é realizada, e os resultados das imagens portadas em T1 são mostrados na Figura III-265. Qual das seguintes será a terapia mais eficaz?
 
-*(Figura no PDF original, p. 212 do arquivo)*
+![Figura III-265](figs/harrison/secaoIII_q265_a.jpg)
+*Figura da página 212 do PDF original*
 
 - a) Caspofungina
 - b) Isoniazida/rifampicina/pirazinamida/ethambutol
@@ -7542,7 +7741,8 @@ O paciente descrito na questão III-272 continua a diminuir nos próximos 2 a 3 
 
 Um homem de 35 anos se apresenta na clínica com uma erupção pruriginosa intensa. Ele mora no sudeste dos Estados Unidos e recentemente estava limpando a área sob a varanda de uma casa de uma mulher que alimentava vários gatos vadios lá. Ele não estava usando sapatos. Ao exame, seus sinais vitais são normais. Ele tem lesões vesiculares e bolhosas em seus pés (Figura III-274). Qual dos seguintes está causando sua infecção?
 
-*(Figura no PDF original, p. 213 do arquivo)*
+![Figura III-274](figs/harrison/secaoIII_q274_a.jpg)
+*Figura da página 213 do PDF original*
 
 - a) Ancylostoma braziliense
 - b) Toxocara
@@ -7614,7 +7814,8 @@ Durante uma viagem de negócios a Santiago, Chile, uma mulher de 42 anos se apre
 
 Um homem de 32 anos, funcionário de serviços estrangeiros estacionado em Jacarta, Indonésia, apresenta febre, dor na virilha e um escroto inchado na semana passada. Ele não usa rede de mosquitos e viaja frequentemente para selvas onde teve muitas picadas de mosquito. Ao exame, sua temperatura é 39.5°C. Ele tem linfadenopatia inguinal direita macia com estrias linfáticas periféricas e inchaço escrotal significativo com uma hidrocele (Figura III-279). Qual dos seguintes testes você pode usar para diagnosticar o paciente?
 
-*(Figura no PDF original, p. 214 do arquivo)*
+![Figura III-279](figs/harrison/secaoIII_q279_a.jpg)
+*Figura da página 214 do PDF original*
 
 - a) Culturas de sangue
 - b) Teste de cartão imunocromatográfico rápido para Wuchereria bancrofti
@@ -7644,7 +7845,8 @@ No paciente descrito na pergunta III-279, qual dos seguintes medicamentos deve s
 
 Uma mulher de 45 anos é levada ao pronto-socorro pela filha porque viu algo se movendo no olho da mãe. A paciente está visitando do Congo, onde vive na floresta tropical. O paciente relata algum inchaço ocular ocasional e vermelhidão. Ao exame, você encontra um verme na subconjuntiva (Figura III-281). Qual dos seguintes medicamentos é indicado para terapia?
 
-*(Figura no PDF original, p. 215 do arquivo)*
+![Figura III-281](figs/harrison/secaoIII_q281_a.jpg)
+*Figura da página 215 do PDF original*
 
 - a) Albendazole
 - b) Dietilcarbamazina
@@ -7668,7 +7870,10 @@ Todas as seguintes afirmações sobre infecções esquistossômicas humanas são
 
 **Gabarito:** A
 
-**Comentário:** A esquistossomose humana é causada por cinco espécies do gênero parasitário Schistosoma: S. mansoni, S. japonicum, S. mekongi e S. intercalatum causam doença intestinal, e S. haematobium causa doença urogenital. A infecção por Schistosoma é contraída através do contato com corpos de água doce que abrigam caracóis hospedeiros intermediários infectados. Cercariae, o estágio larval infeccioso liberado do caracol, penetra a pele humana intacta em poucos minutos depois de se prender à pele. O ovo esquistossomo, não o verme, é o único estágio do ciclo de vida dos parasitas que pode ser detectado em humanos, seja em excreções ou em biópsias de tecidos. Os ovos são grandes e podem ser facilmente distinguidos morfologicamente de outros ovos de helminto (Figura III-282). Os ovos de S. haematobium têm ~140 µm de comprimento, com uma coluna terminal; os ovos de S. mansoni têm ~150 µm de comprimento, com uma coluna lateral; e os ovos de S. japonicum são menores, mais redondos e ~90 µm de comprimento, com uma pequena coluna lateral ou botão. Invasão cerebral pode estar associada a dermatite decorrente de reações inflamatórias dérmicas e subdérmicas em resposta a cerariae morrendo que desencadeiam respostas imunes inatas. No entanto, a maioria das manifestações de esquistossomose - nas fases aguda, estabelecida e crônica da infecção - são devido a reações imunológicas a ovos retidos nos tecidos hospedeiros. *[Figura III-282 no PDF original, p. 333 do arquivo]* Todas as evidências sugerem que os ovos de esquistossomose, e não os vermes adultos, induzem a morbidade específica do órgão causada por infecções por esquistossomos.
+**Comentário:** A esquistossomose humana é causada por cinco espécies do gênero parasitário Schistosoma: S. mansoni, S. japonicum, S. mekongi e S. intercalatum causam doença intestinal, e S. haematobium causa doença urogenital. A infecção por Schistosoma é contraída através do contato com corpos de água doce que abrigam caracóis hospedeiros intermediários infectados. Cercariae, o estágio larval infeccioso liberado do caracol, penetra a pele humana intacta em poucos minutos depois de se prender à pele. O ovo esquistossomo, não o verme, é o único estágio do ciclo de vida dos parasitas que pode ser detectado em humanos, seja em excreções ou em biópsias de tecidos. Os ovos são grandes e podem ser facilmente distinguidos morfologicamente de outros ovos de helminto (Figura III-282). Os ovos de S. haematobium têm ~140 µm de comprimento, com uma coluna terminal; os ovos de S. mansoni têm ~150 µm de comprimento, com uma coluna lateral; e os ovos de S. japonicum são menores, mais redondos e ~90 µm de comprimento, com uma pequena coluna lateral ou botão. Invasão cerebral pode estar associada a dermatite decorrente de reações inflamatórias dérmicas e subdérmicas em resposta a cerariae morrendo que desencadeiam respostas imunes inatas. No entanto, a maioria das manifestações de esquistossomose - nas fases aguda, estabelecida e crônica da infecção - são devido a reações imunológicas a ovos retidos nos tecidos hospedeiros. Todas as evidências sugerem que os ovos de esquistossomose, e não os vermes adultos, induzem a morbidade específica do órgão causada por infecções por esquistossomos.
+
+![Figura III-282](figs/harrison/secaoIII_q282_exp_a.jpg)
+*Figura da página 334 do PDF original (figura do comentário)*
 
 ### Questão 283 (Harrison Autoavaliação 20ª ed. – Seção III, questão III-283)
 
@@ -7702,7 +7907,8 @@ Uma pessoa com doença hepática causada por Schistosoma mansoni teria maior pro
 
 Uma mulher de 38 anos, originária de Honduras, apresenta uma convulsão generalizada. Ela não tem histórico médico e histórico de uso de drogas ilícitas ou álcool. Durante sua última gravidez, há 1 ano, ela foi documentada como sendo anticorpo HIV negativo, e 6 meses antes de ser contratada em seu trabalho atual, ela foi notada como sendo proteína purificada derivada negativa. A TC de cabeça mostra múltiplas lesões parenquimatosas em ambos os hemisférios (Figura III-285). Ela começou com terapia anticonvulsivante. Que medicação adicional deve ser iniciada para controlar a condição dela?
 
-*(Figura no PDF original, p. 215 do arquivo)*
+![Figura III-285](figs/harrison/secaoIII_q285_a.jpg)
+*Figura da página 215 do PDF original*
 
 - a) Albendazol e praziquantel
 - b) Ampicilina e ceftriaxona
@@ -7718,7 +7924,8 @@ Uma mulher de 38 anos, originária de Honduras, apresenta uma convulsão general
 
 Uma mulher de 44 anos se apresenta ao pronto-socorro com episódios recorrentes de dor no quadrante superior direito, tipicamente logo após as refeições. Esses episódios estão presentes há pelo menos um mês e parecem estar piorando. O paciente emigrou do Líbano há mais de 20 anos e trabalha como advogado. Ela não toma medicamentos e é fisicamente ativa. No exame, ela está com icterícia e em desconforto óbvio devido à dor no quadrante superior direito. Ela é febril e taquicárdica. Seu exame físico é notável por um fígado aumentado. O exame ultrassonográfico confirma o fígado grande e demonstra um cisto complexo de 14 cm com cistos de filha que se estendem até a borda do fígado com dilatação do trato biliar associada (Figura III-286). Qual das seguintes é a abordagem de manejo mais apropriada para este paciente?
 
-*(Figura no PDF original, p. 216 do arquivo)*
+![Figura III-286](figs/harrison/secaoIII_q286_a.jpg)
+*Figura da página 216 do PDF original*
 
 - a) Terapia médica com albendazol
 - b) Albendazol seguido de ressecção cirúrgica
@@ -7775,7 +7982,10 @@ Você está vendo o paciente RJT, um homem de 45 anos, previamente saudável, pa
 
 **Gabarito:** D
 
-**Comentário:** A maioria dos sopros cardíacos são midsistólicos e suaves (graus III/VI). Quando tal sopro ocorre em uma criança assintomática ou adulto jovem sem outra evidência de doença cardíaca no exame clínico, geralmente é benigno e a ecocardiografia geralmente não é necessária (Figura IV-3). Em contraste, a ecocardiografia bidimensional e Doppler são indicadas em pacientes com sopros sistólicos altos (graus ≥III/VI), especialmente aqueles que são holossistólicos ou sistólicos tardios, e em pacientes com sopros diastólicos ou contínuos. *[Figura IV-3 no PDF original, p. 367 do arquivo]*
+**Comentário:** A maioria dos sopros cardíacos são midsistólicos e suaves (graus III/VI). Quando tal sopro ocorre em uma criança assintomática ou adulto jovem sem outra evidência de doença cardíaca no exame clínico, geralmente é benigno e a ecocardiografia geralmente não é necessária (Figura IV-3). Em contraste, a ecocardiografia bidimensional e Doppler são indicadas em pacientes com sopros sistólicos altos (graus ≥III/VI), especialmente aqueles que são holossistólicos ou sistólicos tardios, e em pacientes com sopros diastólicos ou contínuos.
+
+![Figura IV-3](figs/harrison/secaoIV_q003_exp_a.jpg)
+*Figura da página 367 do PDF original (figura do comentário)*
 
 ### Questão 4 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-4 – Cap. 232)
 
@@ -7789,7 +7999,10 @@ Durante a contração miocárdica, qual dos seguintes eventos bioquímicos ocorr
 
 **Gabarito:** A
 
-**Comentário:** O modelo de filamento deslizante para contração muscular repousa na observação central de que tanto os filamentos grossos quanto os finos são constantes em comprimento durante a contração e o relaxamento. Com a ativação, os filamentos de actina são empurrados mais para dentro da banda A. No processo, a banda A permanece constante em comprimento, enquanto a banda I encurta e as linhas Z se movem em direção umas às outras. O sarcômero, a unidade estrutural e funcional de contração, fica entre as linhas Z adjacentes, que são bandas de repetição escuras aparentes na microscopia eletrônica de transmissão. A distância entre as linhas Z varia com o grau de contração ou alongamento do músculo e varia entre 1.6 e 2.2 μm. No centro do sarcômero está uma faixa escura de comprimento constante (1.5 μm), a banda A, que é ladeada por duas bandas mais leves, as bandas I, que são de comprimento variável. O sarcômero do músculo cardíaco, como o do músculo esquelético, consiste em interdigitar miofilamentos grossos e finos. Filamentos mais espessos, compostos principalmente da proteína miosina, atravessam a banda A; eles têm cerca de 10 nm (100 Å) de diâmetro, com extremidades cônicas. Filamentos mais finos, compostos principalmente de actina, percorrem as linhas Z através da banda I até a banda A; eles têm ~5 nm (50 Å) de diâmetro e 1.0 μm de comprimento. Assim, filamentos grossos e finos se sobrepõem apenas dentro da banda A (escuro), enquanto a banda I (luz) contém apenas filamentos finos. No exame microscópico eletrônico, as pontes se estendem entre os filamentos grossos e finos dentro da banda A; estas são cabeças de miosina (Figura IV-4) ligadas aos filamentos de actina. *[Figura IV-4 no PDF original, p. 368 do arquivo]*
+**Comentário:** O modelo de filamento deslizante para contração muscular repousa na observação central de que tanto os filamentos grossos quanto os finos são constantes em comprimento durante a contração e o relaxamento. Com a ativação, os filamentos de actina são empurrados mais para dentro da banda A. No processo, a banda A permanece constante em comprimento, enquanto a banda I encurta e as linhas Z se movem em direção umas às outras. O sarcômero, a unidade estrutural e funcional de contração, fica entre as linhas Z adjacentes, que são bandas de repetição escuras aparentes na microscopia eletrônica de transmissão. A distância entre as linhas Z varia com o grau de contração ou alongamento do músculo e varia entre 1.6 e 2.2 μm. No centro do sarcômero está uma faixa escura de comprimento constante (1.5 μm), a banda A, que é ladeada por duas bandas mais leves, as bandas I, que são de comprimento variável. O sarcômero do músculo cardíaco, como o do músculo esquelético, consiste em interdigitar miofilamentos grossos e finos. Filamentos mais espessos, compostos principalmente da proteína miosina, atravessam a banda A; eles têm cerca de 10 nm (100 Å) de diâmetro, com extremidades cônicas. Filamentos mais finos, compostos principalmente de actina, percorrem as linhas Z através da banda I até a banda A; eles têm ~5 nm (50 Å) de diâmetro e 1.0 μm de comprimento. Assim, filamentos grossos e finos se sobrepõem apenas dentro da banda A (escuro), enquanto a banda I (luz) contém apenas filamentos finos. No exame microscópico eletrônico, as pontes se estendem entre os filamentos grossos e finos dentro da banda A; estas são cabeças de miosina (Figura IV-4) ligadas aos filamentos de actina.
+
+![Figura IV-4](figs/harrison/secaoIV_q004_exp_a.jpg)
+*Figura da página 368 do PDF original (figura do comentário)*
 
 ### Questão 5 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-5 – Cap. 232)
 
@@ -7803,7 +8016,10 @@ Você está vendo um homem de 65 anos com história de insuficiência cardíaca 
 
 **Gabarito:** A
 
-**Comentário:** Durante a ativação do miócito cardíaco, o Ca2+ liga o heterotrímero troponina C, resultando em alterações conformacionais na proteína reguladora tropomiosina e expondo os locais de interação entre pontes de actina (Figura IV-5). Interação repetitiva entre cabeças de miosina e filamentos de actina é chamado de cross-bridge ciclismo, e resulta em deslizamento da actina ao longo dos filamentos de miosina, com encurtamento muscular e / ou o desenvolvimento de tensão. A divisão do trifosfato de adenosina (ATP) então dissocia a ponte transversal da miosina da actina. Na presença de ATP, filamentos de actina e miosina se ligam e se dissociam ciclicamente se houver Ca2+ suficiente; essas ligações cessam quando [Ca2+] cai abaixo de um nível crítico, e o complexo troponina-tropomiosina mais uma vez inibe as interações actina-miosina. Intracitoplasmático [Ca2+] é o principal determinante do estado inotrópico do coração. A maioria dos agentes que estimulam a contratilidade miocárdica (estímulos inotrópicos positivos), incluindo glicosídeos digitálicos e agonistas beta-adrenérgicos, aumentam a citoplasia [Ca2+], desencadeando o ciclismo em ponte cruzada. O aumento da atividade neuronal adrenérgica estimula a contratilidade miocárdica através da liberação de norepinefrina, ativação de receptores beta adrenérgicos e, através de proteínas de ligação de nucleotídeos de guanina estimuladas pelo Gs, ativação da ciclase adenilílica, o que leva à formação do segundo mensageiro intracelular monofosfato cíclico de adenosina (AMP) do ATP. A AMP cíclica, por sua vez, ativa a proteína quinase A, que fosforila canais sarcolemíferos Ca2+, aumentando o influxo de Ca2+ para o miócito. *[Figura IV-5 no PDF original, p. 369 do arquivo]*
+**Comentário:** Durante a ativação do miócito cardíaco, o Ca2+ liga o heterotrímero troponina C, resultando em alterações conformacionais na proteína reguladora tropomiosina e expondo os locais de interação entre pontes de actina (Figura IV-5). Interação repetitiva entre cabeças de miosina e filamentos de actina é chamado de cross-bridge ciclismo, e resulta em deslizamento da actina ao longo dos filamentos de miosina, com encurtamento muscular e / ou o desenvolvimento de tensão. A divisão do trifosfato de adenosina (ATP) então dissocia a ponte transversal da miosina da actina. Na presença de ATP, filamentos de actina e miosina se ligam e se dissociam ciclicamente se houver Ca2+ suficiente; essas ligações cessam quando [Ca2+] cai abaixo de um nível crítico, e o complexo troponina-tropomiosina mais uma vez inibe as interações actina-miosina. Intracitoplasmático [Ca2+] é o principal determinante do estado inotrópico do coração. A maioria dos agentes que estimulam a contratilidade miocárdica (estímulos inotrópicos positivos), incluindo glicosídeos digitálicos e agonistas beta-adrenérgicos, aumentam a citoplasia [Ca2+], desencadeando o ciclismo em ponte cruzada. O aumento da atividade neuronal adrenérgica estimula a contratilidade miocárdica através da liberação de norepinefrina, ativação de receptores beta adrenérgicos e, através de proteínas de ligação de nucleotídeos de guanina estimuladas pelo Gs, ativação da ciclase adenilílica, o que leva à formação do segundo mensageiro intracelular monofosfato cíclico de adenosina (AMP) do ATP. A AMP cíclica, por sua vez, ativa a proteína quinase A, que fosforila canais sarcolemíferos Ca2+, aumentando o influxo de Ca2+ para o miócito.
+
+![Figura IV-5](figs/harrison/secaoIV_q005_exp_a.jpg)
+*Figura da página 369 do PDF original (figura do comentário)*
 
 ### Questão 6 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-6 – Cap. 233)
 
@@ -7915,13 +8131,14 @@ Todas as seguintes formas de onda do eletrocardiógrafo são correspondidas corr
 
 **Gabarito:** A
 
-**Comentário:** As formas de onda do eletrocardiograma são rotuladas alfabeticamente, começando com a onda P, que representa a despolarização atrial (Figura IV-13). O complexo QRS representa a despolarização ventricular, e o complexo ST-T-U (segmento ST, onda T e onda U) representa a repolarização ventricular. O ponto J é a junção entre o fim do complexo QRS e o início do segmento ST. A repolarização atrial (STa e Ta) geralmente é muito baixa em amplitude para ser detectada, mas pode se tornar aparente em condições como pericardite aguda e infarto atrial. *[Figura IV-13 no PDF original, p. 372 do arquivo]*
+**Comentário:** As formas de onda do eletrocardiograma são rotuladas alfabeticamente, começando com a onda P, que representa a despolarização atrial (Figura IV-13). O complexo QRS representa a despolarização ventricular, e o complexo ST-T-U (segmento ST, onda T e onda U) representa a repolarização ventricular. O ponto J é a junção entre o fim do complexo QRS e o início do segmento ST. A repolarização atrial (STa e Ta) geralmente é muito baixa em amplitude para ser detectada, mas pode se tornar aparente em condições como pericardite aguda e infarto atrial.
+
+![Figura IV-13](figs/harrison/secaoIV_q013_exp_a.jpg)
+*Figura da página 372 do PDF original (figura do comentário)*
 
 ### Questão 14 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-14 – Cap. 235)
 
 Qual dos seguintes vetores QRS médios no plano eletrocardiográfico frontal é compatível adequadamente com sua designação?
-
-*(Figura no PDF original, p. 339 do arquivo)*
 
 - a) Eixo –20°—normal.
 - b) Desvio do eixo –35°—right.
@@ -7931,7 +8148,10 @@ Qual dos seguintes vetores QRS médios no plano eletrocardiográfico frontal é 
 
 **Gabarito:** A
 
-**Comentário:** . A Figura IV-14 mostra as ligações dos membros e as respectivas categorias do eixo do plano frontal no eletrocardiograma. Observe que o eixo normal se estende de –30 a 90 ou 100°. *[Figura IV-14 no PDF original, p. 373 do arquivo]*
+**Comentário:** . A Figura IV-14 mostra as ligações dos membros e as respectivas categorias do eixo do plano frontal no eletrocardiograma. Observe que o eixo normal se estende de –30 a 90 ou 100°.
+
+![Figura IV-14](figs/harrison/secaoIV_q014_exp_a.jpg)
+*Figura da página 373 do PDF original (figura do comentário)*
 
 ### Questão 15 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-15 – Cap. 235)
 
@@ -7951,7 +8171,8 @@ Um homem de 58 anos se apresenta ao pronto-socorro com dor no peito. Você suspe
 
 O paciente MC é uma mulher de 77 anos com doença renal terminal em hemodiálise segunda, quarta e sexta-feira. Ela se apresenta na sala de emergência com dispneia e fadiga na manhã de quarta-feira depois de perder as sessões de diálise de sexta e segunda-feira devido a problemas no carro. Uma anormalidade eletrolítica está presente. As anormalidades do eletrocardiograma inicial (ECG) são mostradas na Figura IV-16A sob "Moderado-Médio.  medida que a anormalidade do eletrólito piora, seu ECG progride como observado em "Moderado-Severo" e, finalmente, para as mudanças observadas em "Muito Grave. Qual anormalidade eletrolítica é responsável por essas anormalidades cada vez mais terríveis do ECG?
 
-*(Figura no PDF original, p. 339 do arquivo)*
+![Figura IV-16A](figs/harrison/secaoIV_q016_a.jpg)
+*Figura da página 339 do PDF original*
 
 - a) Hipercalcemia
 - b) Hipercalemia.
@@ -7961,13 +8182,17 @@ O paciente MC é uma mulher de 77 anos com doença renal terminal em hemodiális
 
 **Gabarito:** B
 
-**Comentário:** Esta é uma apresentação clássica de piora da hipercalemia e seu reconhecimento é crucial para facilitar o tratamento precoce e que salva vidas. Neste caso, a hipercalemia foi devido a falta de sessões de hemodiálise. A primeira mudança eletrocardiográfica (ECG) com hipercalemia é geralmente o pico ("tenting") das ondas T. Com mais aumentos na concentração sérica de potássio, os complexos QRS se alargam, as ondas P diminuem em amplitude e podem desaparecer, e finalmente um padrão de onda senoidal leva à assistolia, a menos que a terapia de emergência seja dada. Como mostrado na Figura IV-16B, a hipocalemia pode causar ondas "U". A hipocalcemia causa prolongamento do intervalo QT, e a hipercalcemia pode causar encurtamento do intervalo QT. Os transtornos na concentração de sódio geralmente não causam anormalidades aparentes no ECG. *[Figura IV-16B no PDF original, p. 373 do arquivo]*
+**Comentário:** Esta é uma apresentação clássica de piora da hipercalemia e seu reconhecimento é crucial para facilitar o tratamento precoce e que salva vidas. Neste caso, a hipercalemia foi devido a falta de sessões de hemodiálise. A primeira mudança eletrocardiográfica (ECG) com hipercalemia é geralmente o pico ("tenting") das ondas T. Com mais aumentos na concentração sérica de potássio, os complexos QRS se alargam, as ondas P diminuem em amplitude e podem desaparecer, e finalmente um padrão de onda senoidal leva à assistolia, a menos que a terapia de emergência seja dada. Como mostrado na Figura IV-16B, a hipocalemia pode causar ondas "U". A hipocalcemia causa prolongamento do intervalo QT, e a hipercalcemia pode causar encurtamento do intervalo QT. Os transtornos na concentração de sódio geralmente não causam anormalidades aparentes no ECG.
+
+![Figura IV-16B](figs/harrison/secaoIV_q016_exp_a.jpg)
+*Figura da página 374 do PDF original (figura do comentário)*
 
 ### Questão 17 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-17 – Cap. 235)
 
 Você está trabalhando no pronto-socorro quando o paciente MM se apresenta em extremis. Ela é uma mulher de 65 anos com história de linfoma diagnosticado recentemente que ainda não iniciou o tratamento ou passou por um estadiamento. Na apresentação, ela é marcadamente diaforética e dispneia. A pressão arterial é de 70/palpa, a frequência cardíaca é de 110 batimentos/min, e seu pulso radial torna-se difícil de palpar na inspiração. O eletrocardiograma é obtido de forma emergente e mostrado na Figura IV-17. Você nota estranha mudança de morfologia QRS nas derivações V3 e V4 especialmente (setas). Que patologia está presente e responsável por seu estado de choque?
 
-*(Figura no PDF original, p. 340 do arquivo)*
+![Figura IV-17](figs/harrison/secaoIV_q017_a.jpg)
+*Figura da página 340 do PDF original*
 
 - a) Infarto agudo do miocárdio anterior
 - b) Exacerbação da doença pulmonar obstrutiva crônica
@@ -7983,8 +8208,6 @@ Você está trabalhando no pronto-socorro quando o paciente MM se apresenta em e
 
 Você está vendo o Sr. Bilious na clínica de atendimento urgente. Ele é um homem de 53 anos reclamando de desconforto no peito ocasional, sob pressão. O desconforto parece piorar quando ele se esforça, e ele tem que parar quando subir escadas para permitir que ele se dissipe. Você suspeita de doença arterial coronariana, e ele não é passível de qualquer teste invasivo, como angiografia coronária. Qual teste não invasivo dado aqui tem a maior sensibilidade atualmente para detectar >50-70% de estenose nas principais artérias coronárias?
 
-*(Figura no PDF original, p. 340 do arquivo)*
-
 - a) Exame de perfusão de ressonância magnética cardíaca
 - b) Angiografia computadorizada coronária
 - c) Ecocardiografia de dobutamina
@@ -7999,7 +8222,8 @@ Você está vendo o Sr. Bilious na clínica de atendimento urgente. Ele é um ho
 
 O Sr. Tedkia se apresenta ao pronto-socorro com vários dias de pressão no peito. Suspeitando de isquemia miocárdica devido a doença arterial coronariana, você o encaminha para estresse e repouso rubídio-82 tomografia de emissão de pósitrons de perfusão miocárdica. Os resultados são mostrados na Figura IV-19A com anormalidades observadas pelas setas. Isso é mais indicativo de estenose em qual das seguintes artérias coronárias?
 
-*(Figura no PDF original, p. 340 do arquivo)*
+![Figura IV-19A](figs/harrison/secaoIV_q019_a.jpg)
+*Figura da página 340 do PDF original*
 
 - a) Artéria descendente anterior esquerda
 - b) Artéria coronária esquerda.
@@ -8009,13 +8233,17 @@ O Sr. Tedkia se apresenta ao pronto-socorro com vários dias de pressão no peit
 
 **Gabarito:** A
 
-**Comentário:** A imagem de perfusão miocárdica por TC de emissão de fóton único é a forma mais comum de exames de imagem por estresse para avaliação da doença arterial coronariana. A presença de um defeito reversível de perfusão miocárdica, como visto aqui, é indicativo de isquemia. Aqui, há um defeito reversível nas paredes anterior e anteroseptal (setas), refletindo doença obstrutiva significativa na artéria coronária descendente anterior esquerda, que foi posteriormente confirmada na angiografia (Figura IV-19B). Uma lesão na artéria coronária principal esquerda provavelmente demonstraria defeitos ventriculares esquerdos mais extensos, pois fornece ambas as artérias coronárias circunflexas anterior e esquerda esquerda. Uma lesão no circunflexo esquerdo normalmente demonstraria defeitos nas paredes do ventrículo esquerdo lateral e posterior. Um defeito na artéria coronária direita normalmente demonstraria defeitos no ventrículo direito e na base do ventrículo esquerdo. *[Figura IV-19B no PDF original, p. 374 do arquivo]*
+**Comentário:** A imagem de perfusão miocárdica por TC de emissão de fóton único é a forma mais comum de exames de imagem por estresse para avaliação da doença arterial coronariana. A presença de um defeito reversível de perfusão miocárdica, como visto aqui, é indicativo de isquemia. Aqui, há um defeito reversível nas paredes anterior e anteroseptal (setas), refletindo doença obstrutiva significativa na artéria coronária descendente anterior esquerda, que foi posteriormente confirmada na angiografia (Figura IV-19B). Uma lesão na artéria coronária principal esquerda provavelmente demonstraria defeitos ventriculares esquerdos mais extensos, pois fornece ambas as artérias coronárias circunflexas anterior e esquerda esquerda. Uma lesão no circunflexo esquerdo normalmente demonstraria defeitos nas paredes do ventrículo esquerdo lateral e posterior. Um defeito na artéria coronária direita normalmente demonstraria defeitos no ventrículo direito e na base do ventrículo esquerdo.
+
+![Figura IV-19B](figs/harrison/secaoIV_q019_exp_a.jpg)
+*Figura da página 375 do PDF original (figura do comentário)*
 
 ### Questão 20 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-20 – Cap. 237)
 
 Você é um cardiologista trabalhando hoje no laboratório de cateterismo cardíaco. Você está realizando um cateterismo cardíaco direito para avaliar um paciente para dispneia. Depois de inserir o cateter na veia jugular interna direita, você avança e obtém os traços de pressão subsequentes, rotulados na Figura IV-20A.
 
-*(Figura no PDF original, p. 341 do arquivo)*
+![Figura IV-20A](figs/harrison/secaoIV_q020_a.jpg)
+*Figura da página 341 do PDF original*
 
 - a) Um átrio direito =.
 - b) B = ventrículo direito.
@@ -8025,7 +8253,10 @@ Você é um cardiologista trabalhando hoje no laboratório de cateterismo cardí
 
 **Gabarito:** E
 
-**Comentário:** Os traçados de pressão atrial têm uma onda característica "a" que reflete a contração atrial e uma onda "v" que reflete mudanças de pressão no átrio durante a sístole ventricular. Os traçados de pressão ventricular têm um período de enchimento diastólico de baixa pressão e um aumento acentuado da pressão que ocorre durante a sístole ventricular. Quando o cateter atravessa a válvula pulmônica do ventrículo direito para a artéria pulmonar, a pressão diastólica aumenta e a pressão sistólica permanece relativamente inalterada. A pressão da cunha capilar pulmonar deve refletir a pressão atrial esquerda e deve ser menor que a pressão diastólica da artéria pulmonar (Figura IV-20B). *[Figura IV-20B no PDF original, p. 375 do arquivo]*
+**Comentário:** Os traçados de pressão atrial têm uma onda característica "a" que reflete a contração atrial e uma onda "v" que reflete mudanças de pressão no átrio durante a sístole ventricular. Os traçados de pressão ventricular têm um período de enchimento diastólico de baixa pressão e um aumento acentuado da pressão que ocorre durante a sístole ventricular. Quando o cateter atravessa a válvula pulmônica do ventrículo direito para a artéria pulmonar, a pressão diastólica aumenta e a pressão sistólica permanece relativamente inalterada. A pressão da cunha capilar pulmonar deve refletir a pressão atrial esquerda e deve ser menor que a pressão diastólica da artéria pulmonar (Figura IV-20B).
+
+![Figura IV-20B](figs/harrison/secaoIV_q020_exp_a.jpg)
+*Figura da página 375 do PDF original (figura do comentário)*
 
 ### Questão 21 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-21 – Cap. 237)
 
@@ -8081,7 +8312,10 @@ O nó sinoatrial (SA) serve como o marcapasso dominante do coração no ritmo si
 
 **Gabarito:** E
 
-**Comentário:** Muitas células do coração possuem a capacidade de despolarizar espontaneamente devido à lenta despolarização diastólica espontânea (fase 4). O nó sinoatrial (SA), o nó atrioventricular e as células Purkinje possuem essa habilidade. No entanto, em estados fisiológicos normais, o nó SA possui o declive de fase 4 "mais forte" e, portanto, despolariza mais rapidamente do que qualquer outra célula marca-passo potencial (Figura IV-24). Assim, na ausência de um nó SA funcional ou condução alterada, outros locais dentro do sistema de condução cardíaca podem iniciar a atividade de marca-passo, embora tipicamente a uma taxa mais lenta do que o nó SA. A localização anatômica do nó SA não determina a capacidade do marca-passo, e as células nodais SA não têm discos intercalados. A fase 0 é mais lenta em células nodais do que em células não-nodais ventriculares ou atriais. *[Figura IV-24 no PDF original, p. 376 do arquivo]*
+**Comentário:** Muitas células do coração possuem a capacidade de despolarizar espontaneamente devido à lenta despolarização diastólica espontânea (fase 4). O nó sinoatrial (SA), o nó atrioventricular e as células Purkinje possuem essa habilidade. No entanto, em estados fisiológicos normais, o nó SA possui o declive de fase 4 "mais forte" e, portanto, despolariza mais rapidamente do que qualquer outra célula marca-passo potencial (Figura IV-24). Assim, na ausência de um nó SA funcional ou condução alterada, outros locais dentro do sistema de condução cardíaca podem iniciar a atividade de marca-passo, embora tipicamente a uma taxa mais lenta do que o nó SA. A localização anatômica do nó SA não determina a capacidade do marca-passo, e as células nodais SA não têm discos intercalados. A fase 0 é mais lenta em células nodais do que em células não-nodais ventriculares ou atriais.
+
+![Figura IV-24](figs/harrison/secaoIV_q024_exp_a.jpg)
+*Figura da página 376 do PDF original (figura do comentário)*
 
 ### Questão 25 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-25 – Cap. 239)
 
@@ -8171,8 +8405,6 @@ O Sr. Shah é um homem de 87 anos com histórico de hipertensão bem tratada e e
 
 A Sra. Hellwig é uma mulher de 25 anos com lúpus eritematoso sistêmico (LES) complicado por nefropatia, anemia hemolítica e pleurite. A doença dela está bem controlada na terapia. Ela descobriu recentemente que está grávida e se apresenta hoje para aconselhamento pré-natal. Ela especificamente está preocupada com o efeito que sua doença pode ter sobre o bebê. Diga a ela que a complicação cardíaca mais comum em crianças nascidas de mães com LES é:
 
-*(Figura no PDF original, p. 343 do arquivo)*
-
 - a) Endocardite estéril, Libman-Sacks
 - b) Cardiomiopatia dilatada
 - c) Bloqueio atrioventricular
@@ -8201,7 +8433,8 @@ Você está avaliando o Sr. Aggarwal, um homem de 85 anos, por fadiga. Ao exame,
 
 Você está vendo o Sr. Johnson, que é um corredor de maratona de 24 anos. Ele está em seu exame físico exigido pelo empregador. Qual dos seguintes ritmos é demonstrado na Figura IV-33?
 
-*(Figura no PDF original, p. 343 do arquivo)*
+![Figura IV-33](figs/harrison/secaoIV_q033_a.jpg)
+*Figura da página 343 do PDF original*
 
 - a) Bloqueio cardíaco de primeiro grau
 - b) Mobitz tipo I, bloqueio cardíaco de segundo grau
@@ -8259,7 +8492,8 @@ A Sra. Milsap é uma estrela de voleibol de 18 anos do ensino médio com uma bol
 
 Um homem de 79 anos com história de doença arterial coronariana, cardiomiopatia isquêmica com fração de ejeção ventricular esquerda de 30%, e hipertensão se apresenta ao seu consultório sem novas queixas. A pressão arterial é de 108/56, a frequência cardíaca é irregular a 88 batimentos/min e a saturação arterial de oxigênio é de 98%. Sua faixa de ritmo é mostrada na Figura IV-37. Em sua última visita à clínica há 6 meses, sua frequência cardíaca era regular e o eletrocardiograma (ECG) não mostrava anormalidades. Com base neste ECG, o paciente agora tem uma indicação definitiva (classe I) para qual das seguintes terapias:
 
-*(Figura no PDF original, p. 344 do arquivo)*
+![Figura IV-37](figs/harrison/secaoIV_q037_a.jpg)
+*Figura da página 344 do PDF original*
 
 - a) Amiodarona 400 mg por dia
 - b) Aspirina 325 mg por dia
@@ -8289,7 +8523,8 @@ Uma mulher de 76 anos com história de hipertensão, doença pulmonar obstrutiva
 
 Você está trabalhando no pronto-socorro quando a Sra. Ramu, uma mulher saudável de 29 anos, se apresenta com palpitações e se sentindo estranha. No exame, ela não está em perigo. A pressão arterial é 112/87 e a frequência cardíaca é 160 batimentos / min. Além da taquicardia, seu exame físico é normal. O eletrocardiograma é demonstrado na Figura IV-39. Você nota deflexões incomuns no segmento ST marcado pelas flechas. Você pede a ela para executar uma manobra de Valsalva e sua frequência cardíaca de repente cai para 80 batimentos / min e ela rapidamente se sente melhor. Qual ritmo (Figura IV-39A) foi o seu ritmo mais provável?
 
-*(Figura no PDF original, p. 344 do arquivo)*
+![Figura IV-39A](figs/harrison/secaoIV_q039_a.jpg)
+*Figura da página 345 do PDF original*
 
 - a) Fibrilação atrial
 - b) Flutter atrial
@@ -8299,7 +8534,10 @@ Você está trabalhando no pronto-socorro quando a Sra. Ramu, uma mulher saudáv
 
 **Gabarito:** D
 
-**Comentário:** A terminação com agentes bloqueadores de nós atrioventriculares (AV) ou manobras, como a manobra de Valsalva, são consistentes com mecanismos dependentes da condução nodal AV, como taquicardia de reentrada AV ortodrômica (ORT) ou taquicardia de reentrada de nós AV (AVNRT). Flutter atrial e taquicardia atrial improvável normalmente não vai responder a essas manobras. O eletrocardiograma de 12 derivações mostra uma taquicardia estreita e complexa com uma taxa atrial regular e uma resposta AV 1:1. Usando os algoritmos mostrados na Figura IV-39B, os mecanismos mais prováveis são AVNRT ou ORT. A onda P pode ser vista no segmento ST (setas) e parece ser positiva em chumbo III e negativa em chumbos I e aVL, o que sugere uma origem de parede livre esquerda. A ablação do caminho livre da parede esquerda eliminou mais episódios de SVT. *[Figura IV-39B no PDF original, p. 379 do arquivo]*
+**Comentário:** A terminação com agentes bloqueadores de nós atrioventriculares (AV) ou manobras, como a manobra de Valsalva, são consistentes com mecanismos dependentes da condução nodal AV, como taquicardia de reentrada AV ortodrômica (ORT) ou taquicardia de reentrada de nós AV (AVNRT). Flutter atrial e taquicardia atrial improvável normalmente não vai responder a essas manobras. O eletrocardiograma de 12 derivações mostra uma taquicardia estreita e complexa com uma taxa atrial regular e uma resposta AV 1:1. Usando os algoritmos mostrados na Figura IV-39B, os mecanismos mais prováveis são AVNRT ou ORT. A onda P pode ser vista no segmento ST (setas) e parece ser positiva em chumbo III e negativa em chumbos I e aVL, o que sugere uma origem de parede livre esquerda. A ablação do caminho livre da parede esquerda eliminou mais episódios de SVT.
+
+![Figura IV-39B](figs/harrison/secaoIV_q039_exp_a.jpg)
+*Figura da página 380 do PDF original (figura do comentário)*
 
 ### Questão 40 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-40 – Cap. 242 and 273)
 
@@ -8333,7 +8571,8 @@ Você está avaliando a Srta. Perry em sua clínica de cardiologia. Ela é uma m
 
 Você está cercando um homem de 46 anos que é internado no hospital por pneumonia bacteriana. Enquanto você está arredondando, sua frequência cardíaca sobe para 230 batimentos por minuto e ele se sente um pouco tonto. A pressão arterial é 110/88 e a tira rítmica do chumbo V1 é mostrada na Figura IV-42. Qual dos seguintes é mais provável que leve a uma melhora sustentada na frequência cardíaca?
 
-*(Figura no PDF original, p. 346 do arquivo)*
+![Figura IV-42](figs/harrison/secaoIV_q042_a.jpg)
+*Figura da página 346 do PDF original*
 
 - a) Adenosina 6 mg IV
 - b) Massagem corporal carotídea
@@ -8371,7 +8610,10 @@ Você está magicamente reduzido ao tamanho de um cardiomiócito e autorizado a 
 
 **Gabarito:** A
 
-**Comentário:** Esta é uma taquicardia atrial focal (AT). O AT focal pode ser devido a uma anormalidade automática, acionamento automático, ou um pequeno circuito de reentrada confinado ao átrio ou tecido atrial que se estende para uma veia pulmonar, o seio coronário, ou veia cava. Por não depender da condução atrioventricular (AV), a AT não terminará com o bloqueio AV, e a taxa atrial não será afetada, o que distingue a AT da maioria das taquicardias supraventriculares dependentes de AV (SVTs), como a reentrada AV nodal e a reentrada AV usando uma via acessória (Figura IV-44). Um PR acelerado < PR RP < PR RP > PR RP > PR *[Figura IV-44 no PDF original, p. 381 do arquivo]* A fase de aquecimento após a iniciação ou a fase de resfriamento antes da terminação também favorece a AT em vez da SVT dependente de AV nodal, pois esta é uma observação comum com automaticidade acionada. As ondas P são muitas vezes discretas, com um segmento isoelétrico intermediário, em contraste com o flutter atrial e o reentrante macro AT (Figura IV-44), porque a ativação atrial de uma fonte focal ocorre através de uma pequena porção do ciclo taquicardia. Como a condução ocorre normalmente através do sistema AV-His-Purkinje, os QRS em AT geralmente são estreitos.
+**Comentário:** Esta é uma taquicardia atrial focal (AT). O AT focal pode ser devido a uma anormalidade automática, acionamento automático, ou um pequeno circuito de reentrada confinado ao átrio ou tecido atrial que se estende para uma veia pulmonar, o seio coronário, ou veia cava. Por não depender da condução atrioventricular (AV), a AT não terminará com o bloqueio AV, e a taxa atrial não será afetada, o que distingue a AT da maioria das taquicardias supraventriculares dependentes de AV (SVTs), como a reentrada AV nodal e a reentrada AV usando uma via acessória (Figura IV-44). Um PR acelerado < PR RP < PR RP > PR RP > PR A fase de aquecimento após a iniciação ou a fase de resfriamento antes da terminação também favorece a AT em vez da SVT dependente de AV nodal, pois esta é uma observação comum com automaticidade acionada. As ondas P são muitas vezes discretas, com um segmento isoelétrico intermediário, em contraste com o flutter atrial e o reentrante macro AT (Figura IV-44), porque a ativação atrial de uma fonte focal ocorre através de uma pequena porção do ciclo taquicardia. Como a condução ocorre normalmente através do sistema AV-His-Purkinje, os QRS em AT geralmente são estreitos.
+
+![Figura IV-44](figs/harrison/secaoIV_q044_exp_a.jpg)
+*Figura da página 381 do PDF original (figura do comentário)*
 
 ### Questão 45 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-45 – Cap. 244)
 
@@ -8419,7 +8661,8 @@ Você está vendo uma jovem por não prosperar. Na superfície do eletrocardiogr
 
 Você está de plantão no pronto-socorro quando de repente ouve o sinal do código. Você corre para o quarto para encontrar uma nova chegada, Sra. M. Ela é uma garota de 19 anos que estava fora para uma corrida com uma amiga quando ela de repente e inexplicavelmente desmaiou. Na sua chegada, ela está sem resposta e sem pulso. Um eletrocardiograma de 12 derivações é mostrado na Figura IV-48. Qual dos seguintes ritmos é a causa de sua parada cardíaca?
 
-*(Figura no PDF original, p. 347 do arquivo)*
+![Figura IV-48](figs/harrison/secaoIV_q048_a.jpg)
+*Figura da página 347 do PDF original*
 
 - a) Flutter atrial
 - b) Fibrilação atrial com pré-excitação
@@ -8505,8 +8748,6 @@ As consequências clínicas da fibrilação atrial são atribuíveis a qual dos 
 
 O Sr. Alexander Beaux é um homem de 86 anos com insuficiência cardíaca de longa data. Ele se apresenta com o início agudo de palpitações, fraqueza, tontura e dispneia. Na chegada, a pele dele está fria e úmida, e ele está com sono. Ele vai despertar a uma voz alta, mas ele não é orientado e rapidamente se torna obtuso. Sua frequência cardíaca é irregular a 160 batimentos/min e sua pressão arterial é de 50/30. O eletrocardiograma de 12 derivações confirma fibrilação atrial com resposta ventricular rápida. Qual dos seguintes é o próximo passo terapêutico mais razoável?
 
-*(Figura no PDF original, p. 348 do arquivo)*
-
 - a) Choque 200-J QRS-síncrono
 - b) Adenosina 6 mg IV
 - c) Digoxina 500 mcg IV
@@ -8535,7 +8776,8 @@ Você está cuidando da Sra. Sarma, uma mulher de 22 anos com estenose mitral re
 
 A Sra. Handrew apresenta queixas de palpitações ocasionais. Sua faixa de ritmo (Figura IV-56) é mais consistente com qual dos seguintes ritmos?
 
-*(Figura no PDF original, p. 348 do arquivo)*
+![Figura IV-56](figs/harrison/secaoIV_q056_a.jpg)
+*Figura da página 348 do PDF original*
 
 - a) Flutter atrial com condução variável
 - b) Contrações ventriculares prematuras multifocais
@@ -8579,7 +8821,8 @@ Sra. Kapuli é uma corredora de longa distância de 25 anos que se apresenta com
 
 Você está avaliando o Sr. Jenhiavi, um homem de 45 anos sem histórico médico. Ele já teve dois episódios em que de repente desmaiou sem sintomas prodrômicos. Ele se apresenta ao consultório sem queixas além disso. Na história familiar cuidadosa, você descobre um pai que morreu de repente em seus 30 anos e um tio paterno que foi encontrado morto em sua casa em seus 40 anos. Eletrocardiograma de superfície (ECG) para o Sr. Jenhiavi (leads V1-V3) são mostrados na Figura IV-59. Com qual doença o ECG é mais consistente?
 
-*(Figura no PDF original, p. 349 do arquivo)*
+![Figura IV-59](figs/harrison/secaoIV_q059_a.jpg)
+*Figura da página 349 do PDF original*
 
 - a) Cardiomiopatia ventricular direita arritmogênica.
 - b) Síndrome de Brugada.
@@ -8631,13 +8874,17 @@ O Sr. Winters é um homem de 67 anos com infarto do miocárdio e disfunção ven
 
 **Gabarito:** B
 
-**Comentário:** A diferenciação da taquicardia supraventricular (TVS) da taquicardia ventricular (TV) pode ser difícil. Na presença de doença cardíaca conhecida VT é o diagnóstico mais provável de uma taquicardia QRS ampla. A estabilidade hemodinâmica durante a arritmia não exclui a TV. Vários critérios de eletrocardiograma foram avaliados para distinguir SVT com aberrância de VT. A presença de dissociação atrioventricular é geralmente um marcador confiável para VT (Figura IV-62), mas as ondas P podem ser difíceis de definir. Uma onda P seguindo cada QRS não exclui VT porque a condução 1:1 do ventrículo ao átrio pode ocorrer. Uma onda R monofásica ou complexo RS em uma RV ou concordância de V1 a V6 de ondas R ou S monofásicas também são relativamente específicas para VT. *[Figura IV-62 no PDF original, p. 386 do arquivo]*
+**Comentário:** A diferenciação da taquicardia supraventricular (TVS) da taquicardia ventricular (TV) pode ser difícil. Na presença de doença cardíaca conhecida VT é o diagnóstico mais provável de uma taquicardia QRS ampla. A estabilidade hemodinâmica durante a arritmia não exclui a TV. Vários critérios de eletrocardiograma foram avaliados para distinguir SVT com aberrância de VT. A presença de dissociação atrioventricular é geralmente um marcador confiável para VT (Figura IV-62), mas as ondas P podem ser difíceis de definir. Uma onda P seguindo cada QRS não exclui VT porque a condução 1:1 do ventrículo ao átrio pode ocorrer. Uma onda R monofásica ou complexo RS em uma RV ou concordância de V1 a V6 de ondas R ou S monofásicas também são relativamente específicas para VT.
+
+![Figura IV-62](figs/harrison/secaoIV_q062_exp_a.jpg)
+*Figura da página 386 do PDF original (figura do comentário)*
 
 ### Questão 63 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-63 – Cap. 249)
 
 Você está vendo a Sra. Carvella que é uma mulher de 35 anos sem histórico médico antes de 1 mês atrás, quando ela foi internada no hospital local no mês passado com síncope. Enquanto estava no pronto-socorro, ela teve parada cardíaca devido à taquicardia ventricular monomórfica com uma morfologia de bloqueio de ramo esquerdo. Ela foi ressuscitada e submetida a angiografia coronária que mostrou artérias coronárias normais. O ecocardiograma mostrou função ventricular esquerda normal. Os chumbos V1-V3 feitos no consultório hoje são mostrados na Figura IV-63A. Uma mutação em qual das seguintes proteínas é mais provável que seja responsável por sua apresentação?
 
-*(Figura no PDF original, p. 350 do arquivo)*
+![Figura IV-63A](figs/harrison/secaoIV_q063_a.jpg)
+*Figura da página 350 do PDF original*
 
 - a) receptores beta-adrenérgicos
 - b) Proteínas desmossomais
@@ -8647,7 +8894,10 @@ Você está vendo a Sra. Carvella que é uma mulher de 35 anos sem histórico m�
 
 **Gabarito:** B
 
-**Comentário:** Este paciente tem cardiomiopatia arritmogênica do ventrículo direito (ARVC). A VRA é uma doença genética rara mais comumente devido a mutações em genes que codificam proteínas desmossômicas cardíacas. Aproximadamente 50% têm uma transmissão familiar com herança autossômica dominante. Uma forma recessiva autossômica menos comum está associada a síndromes cardiocutâneas que incluem a doença de Naxos e a síndrome de Carvajal. Os pacientes tipicamente apresentam-se entre a segunda e a quinta década com palpitações, síncope ou parada cardíaca devido à taquicardia ventricular monomórfica sustentada (TV), embora também possa ocorrer TV polimórfica. A fibrose e a substituição fibrogordurosa envolvem mais comumente o miocárdio ventricular direito, e fornece o substrato para o VT reentrante que geralmente tem uma configuração do ramo esquerdo, consistente com a origem ventricular direita e pode se assemelhar ao VT idiopático. O eletrocardiograma do ritmo sinusal sugere a doença em >85% dos pacientes, na maioria das vezes mostrando inversões de onda T em V1–V3 (Figura IV-63B). A ativação retardada do ventrículo direito pode causar um QRS ampliado (> 110 ms) nas derivações precordiais direitas e uma onda S prolongada nas derivações, e ocasionalmente uma deflexão no final do QRS conhecida como onda "epsilon" (setas). *[Figura IV-63B no PDF original, p. 386 do arquivo]*
+**Comentário:** Este paciente tem cardiomiopatia arritmogênica do ventrículo direito (ARVC). A VRA é uma doença genética rara mais comumente devido a mutações em genes que codificam proteínas desmossômicas cardíacas. Aproximadamente 50% têm uma transmissão familiar com herança autossômica dominante. Uma forma recessiva autossômica menos comum está associada a síndromes cardiocutâneas que incluem a doença de Naxos e a síndrome de Carvajal. Os pacientes tipicamente apresentam-se entre a segunda e a quinta década com palpitações, síncope ou parada cardíaca devido à taquicardia ventricular monomórfica sustentada (TV), embora também possa ocorrer TV polimórfica. A fibrose e a substituição fibrogordurosa envolvem mais comumente o miocárdio ventricular direito, e fornece o substrato para o VT reentrante que geralmente tem uma configuração do ramo esquerdo, consistente com a origem ventricular direita e pode se assemelhar ao VT idiopático. O eletrocardiograma do ritmo sinusal sugere a doença em >85% dos pacientes, na maioria das vezes mostrando inversões de onda T em V1–V3 (Figura IV-63B). A ativação retardada do ventrículo direito pode causar um QRS ampliado (> 110 ms) nas derivações precordiais direitas e uma onda S prolongada nas derivações, e ocasionalmente uma deflexão no final do QRS conhecida como onda "epsilon" (setas).
+
+![Figura IV-63B](figs/harrison/secaoIV_q063_exp_a.jpg)
+*Figura da página 387 do PDF original (figura do comentário)*
 
 ### Questão 64 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-64 – Cap. 249)
 
@@ -8681,7 +8931,8 @@ Você está de plantão na unidade de terapia intensiva cardíaca quando é cham
 
 Você é chamado para o quarto de uma criança de 78 anos sem resposta. A faixa de ritmo é mostrada na Figura IV-66. Ele está sem pulso. A primeira ação mais correta é qual das seguintes?
 
-*(Figura no PDF original, p. 350 do arquivo)*
+![Figura IV-66](figs/harrison/secaoIV_q066_a.jpg)
+*Figura da página 350 do PDF original*
 
 - a) Administrar 100% de oxigênio por máscara facial não-respiradora
 - b) Administrar 5 mg IV de metoprolol
@@ -8984,7 +9235,10 @@ Você está vendo o Sr. Whaley na clínica hoje. Ele é um caucasiano de 67 anos
 
 **Gabarito:** A
 
-**Comentário:** A sarcoidose é uma doença multissistêmica que mais comumente afeta os pulmões. Embora classicamente apresentando maior prevalência em jovens afro-americanos, a epidemiologia parece estar mudando, com crescente reconhecimento de sarcoidose em pacientes caucasianos em áreas não urbanas. Pacientes com sarcoide pulmonar têm alto risco de envolvimento cardíaco, mas a sarcoidose cardíaca também ocorre sem doença pulmonar clínica. O agrupamento regional da doença sustenta a suspeita de que a reação granulomatosa é desencadeada por um alérgeno infeccioso ou ambiental ainda não identificado. Os locais e a densidade do granulomata cardíaco, o curso do tempo e o grau de envolvimento extracardíaco são notavelmente variáveis. Os pacientes podem apresentar insuficiência cardíaca de início rápido e taquiarritmias ventriculares, bloqueio de condução, síndromes de dor torácica ou achados cardíacos menores no cenário de envolvimento ocular, uma erupção cutânea infiltrativa ou uma doença febril inespecífica. Eles também podem apresentar menos agudamente após meses a anos de sintomas cardíacos flutuantes. Quando taquicardia ventricular ou bloqueio de condução dominam a apresentação inicial de insuficiência cardíaca sem doença arterial coronariana, a suspeita deve ser alta para essas formas de miocardite granulomatosa. Dependendo do curso do tempo, os ventrículos podem parecer restritivos ou dilatados. Muitas vezes há predomínio ventricular direito tanto da dilatação quanto das arritmias ventriculares, às vezes inicialmente atribuídas à cardiomiopatia ventricular direita arritmogênica. Pequenos aneurismas ventriculares são comuns. A TC do tórax muitas vezes revela linfadenopatia pulmonar mesmo na ausência de doença pulmonar clínica. Imagens metabólicas (tomografia de emissão de pósitrons) de todo o tórax podem destacar lesões sarcoides ativas que são ávidas por glicose. A ressonância magnética do coração pode identificar áreas que podem ser inflamatórias. Para descartar infecções crônicas, como tuberculose ou *[Figura IV-87 no PDF original, p. 392 do arquivo]* histoplasmose como causa da adenopatia, o diagnóstico geralmente requer confirmação patológica. Biópsia de nódulos mediastinais aumentados pode fornecer o maior rendimento. Os granulomas dispersos da sarcoidose (Figura IV-87) podem ser facilmente perdidos na biópsia cardíaca.
+**Comentário:** A sarcoidose é uma doença multissistêmica que mais comumente afeta os pulmões. Embora classicamente apresentando maior prevalência em jovens afro-americanos, a epidemiologia parece estar mudando, com crescente reconhecimento de sarcoidose em pacientes caucasianos em áreas não urbanas. Pacientes com sarcoide pulmonar têm alto risco de envolvimento cardíaco, mas a sarcoidose cardíaca também ocorre sem doença pulmonar clínica. O agrupamento regional da doença sustenta a suspeita de que a reação granulomatosa é desencadeada por um alérgeno infeccioso ou ambiental ainda não identificado. Os locais e a densidade do granulomata cardíaco, o curso do tempo e o grau de envolvimento extracardíaco são notavelmente variáveis. Os pacientes podem apresentar insuficiência cardíaca de início rápido e taquiarritmias ventriculares, bloqueio de condução, síndromes de dor torácica ou achados cardíacos menores no cenário de envolvimento ocular, uma erupção cutânea infiltrativa ou uma doença febril inespecífica. Eles também podem apresentar menos agudamente após meses a anos de sintomas cardíacos flutuantes. Quando taquicardia ventricular ou bloqueio de condução dominam a apresentação inicial de insuficiência cardíaca sem doença arterial coronariana, a suspeita deve ser alta para essas formas de miocardite granulomatosa. Dependendo do curso do tempo, os ventrículos podem parecer restritivos ou dilatados. Muitas vezes há predomínio ventricular direito tanto da dilatação quanto das arritmias ventriculares, às vezes inicialmente atribuídas à cardiomiopatia ventricular direita arritmogênica. Pequenos aneurismas ventriculares são comuns. A TC do tórax muitas vezes revela linfadenopatia pulmonar mesmo na ausência de doença pulmonar clínica. Imagens metabólicas (tomografia de emissão de pósitrons) de todo o tórax podem destacar lesões sarcoides ativas que são ávidas por glicose. A ressonância magnética do coração pode identificar áreas que podem ser inflamatórias. Para descartar infecções crônicas, como tuberculose ou histoplasmose como causa da adenopatia, o diagnóstico geralmente requer confirmação patológica. Biópsia de nódulos mediastinais aumentados pode fornecer o maior rendimento. Os granulomas dispersos da sarcoidose (Figura IV-87) podem ser facilmente perdidos na biópsia cardíaca.
+
+![Figura IV-87](figs/harrison/secaoIV_q087_exp_a.jpg)
+*Figura da página 393 do PDF original (figura do comentário)*
 
 ### Questão 88 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-88 – Cap. 255)
 
@@ -9040,7 +9294,10 @@ Você está cuidando do Sr. Howse que é um homem de 33 anos com cardiomiopatia 
 
 **Gabarito:** B
 
-**Comentário:** O HeartMate 3 (HM3) é uma bomba centrífuga de fluxo contínuo que é colocada no tórax e é projetada para ser um dispositivo de assistência ventricular esquerda mais hemocompatível. Este dispositivo é construído com um motor totalmente levitado magneticamente, oferece caminhos de fluxo sanguíneo mais amplos, e até exibe um pulso intrínseco fixo (pelo motor aumentando sua velocidade para cima e para baixo em intervalos de 2 segundos). Não há válvula no enxerto de saída no HM3. A bomba de fluxo axial do rolamento mecânico HM2 é propensa à trombose, enquanto o fluxo centrífugo levitado magneticamente sem atrito HM3 não induz hemólise ou trombose da bomba (Figura IV-91). SISTEMAS DE ASSISTêNCIA VENTRICULAR DE FLUXO CONTíNUO *[Figura IV-91 no PDF original, p. 394 do arquivo]*
+**Comentário:** O HeartMate 3 (HM3) é uma bomba centrífuga de fluxo contínuo que é colocada no tórax e é projetada para ser um dispositivo de assistência ventricular esquerda mais hemocompatível. Este dispositivo é construído com um motor totalmente levitado magneticamente, oferece caminhos de fluxo sanguíneo mais amplos, e até exibe um pulso intrínseco fixo (pelo motor aumentando sua velocidade para cima e para baixo em intervalos de 2 segundos). Não há válvula no enxerto de saída no HM3. A bomba de fluxo axial do rolamento mecânico HM2 é propensa à trombose, enquanto o fluxo centrífugo levitado magneticamente sem atrito HM3 não induz hemólise ou trombose da bomba (Figura IV-91). SISTEMAS DE ASSISTêNCIA VENTRICULAR DE FLUXO CONTíNUO
+
+![Figura IV-91](figs/harrison/secaoIV_q091_exp_a.jpg)
+*Figura da página 394 do PDF original (figura do comentário)*
 
 ### Questão 92 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-92 – Cap. 256)
 
@@ -9382,8 +9639,6 @@ Um homem de 62 anos está sendo avaliado para cirurgia de substituição da vál
 
 Qual das seguintes anormalidades cardiovasculares congênitas proporcionaria maior risco materno no cenário da gravidez?
 
-*(Figura no PDF original, p. 358 do arquivo)*
-
 - a) Válvula aórtica bicúspide com diâmetro aórtico <45 mm
 - b) Retorno venoso pulmonar anômalo parcial sem hipertensão pulmonar
 - c) Coarctação aórtica nativa severa
@@ -9412,7 +9667,8 @@ Você está lendo um ecocardiograma em uma criança de 26 anos com dispneia e um
 
 O Sr. Ryan é um baixista de 32 anos sem histórico médico significativo. Ele se apresenta com dor no peito depois de sofrer de coriza, tosse, febre e dores musculares na semana passada. Ele descreve sua dor como constante, exacerbada por respirações planas e profundas, e irradiando para o ombro esquerdo. O exame revela um som extra-cardíaco presente em três componentes por batimento cardíaco. Seu eletrocardiograma é retratado na Figura IV-118. Os níveis de troponina I são indetectáveis na apresentação e 6 horas depois. Pressão arterial, frequência cardíaca e oxigenação são normais. Qual é o próximo passo mais apropriado?
 
-*(Figura no PDF original, p. 358 do arquivo)*
+![Figura IV-118](figs/harrison/secaoIV_q118_a.jpg)
+*Figura da página 358 do PDF original*
 
 - a) Aspirina 81 mg por dia, metoprolol 25 mg duas vezes por dia, e atorvastatina 80 mg por dia.
 - b) Aspirina 1 g a cada 8 horas com omeprazol 20 mg por dia.
@@ -9631,7 +9887,10 @@ O Sr. Gilroy é um trabalhador de plataforma de petróleo de 57 anos com histór
 
 **Gabarito:** A
 
-**Comentário:** Este paciente está apresentando dor no peito isquêmica clássica pela história. Quando presente de uma maneira tão clássica, deve ser inconfundível. Depois de obter essa história, o diagnóstico clínico de trabalho é síndrome coronariana aguda (SCA). O próximo passo mais importante na árvore de decisão é determinar se o paciente está tendo um infarto do miocárdio com elevação do ST (STEMI) ou infarto do miocárdio sem elevação do ST, ou angina instável. Essa determinação só pode ser alcançada por eletrocardiograma (ECG). Os biomarcadores séricos (troponina e CK-MB) levam de minutos a horas para retornar, e podem não ser elevados nas primeiras horas de um infarto. Em termos práticos, os ensaios de troponina de alta sensibilidade são de menor valor imediato em pacientes com IAMCST. Estratégias de reperfusão urgentes contemporâneas precisam tomar uma decisão (baseada em grande parte em uma combinação de achados clínicos e ECG) antes que os resultados dos exames de sangue retornem do laboratório. Embora o ecocardiograma possa demonstrar anormalidades no movimento da parede em áreas de isquemia, ele não pode diferenciar entre a elevação do ST e a SCA não-elevação do ST. A angiotomografia coronária não é justificada em um paciente com dor isquêmica ativa. A Figura IV-133 fornece um fluxograma da árvore de decisão de frente para o clínico tratando um paciente com desconforto isquêmico. *[Figura IV-133 no PDF original, p. 405 do arquivo]*
+**Comentário:** Este paciente está apresentando dor no peito isquêmica clássica pela história. Quando presente de uma maneira tão clássica, deve ser inconfundível. Depois de obter essa história, o diagnóstico clínico de trabalho é síndrome coronariana aguda (SCA). O próximo passo mais importante na árvore de decisão é determinar se o paciente está tendo um infarto do miocárdio com elevação do ST (STEMI) ou infarto do miocárdio sem elevação do ST, ou angina instável. Essa determinação só pode ser alcançada por eletrocardiograma (ECG). Os biomarcadores séricos (troponina e CK-MB) levam de minutos a horas para retornar, e podem não ser elevados nas primeiras horas de um infarto. Em termos práticos, os ensaios de troponina de alta sensibilidade são de menor valor imediato em pacientes com IAMCST. Estratégias de reperfusão urgentes contemporâneas precisam tomar uma decisão (baseada em grande parte em uma combinação de achados clínicos e ECG) antes que os resultados dos exames de sangue retornem do laboratório. Embora o ecocardiograma possa demonstrar anormalidades no movimento da parede em áreas de isquemia, ele não pode diferenciar entre a elevação do ST e a SCA não-elevação do ST. A angiotomografia coronária não é justificada em um paciente com dor isquêmica ativa. A Figura IV-133 fornece um fluxograma da árvore de decisão de frente para o clínico tratando um paciente com desconforto isquêmico.
+
+![Figura IV-133](figs/harrison/secaoIV_q133_exp_a.jpg)
+*Figura da página 405 do PDF original (figura do comentário)*
 
 ### Questão 134 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-134 – Cap. 269)
 
@@ -9645,7 +9904,10 @@ Você está fazendo uma angiografia coronária diagnóstica no Sr. Hayes. Nas im
 
 **Gabarito:** C
 
-**Comentário:** A creatina quinase sobe dentro de 4-8 horas e geralmente retorna ao normal por 48-72 horas. Os testes de troponina cardíaca têm um período de tempo semelhante para o aumento, mas geralmente duram muito mais tempo, cerca de 7-10 dias após o infarto do miocárdio com elevação do ST (Figura IV-134). A reperfusão precoce causará um pico anterior de medições de biomarcadores. *[Figura IV-134 no PDF original, p. 406 do arquivo]*
+**Comentário:** A creatina quinase sobe dentro de 4-8 horas e geralmente retorna ao normal por 48-72 horas. Os testes de troponina cardíaca têm um período de tempo semelhante para o aumento, mas geralmente duram muito mais tempo, cerca de 7-10 dias após o infarto do miocárdio com elevação do ST (Figura IV-134). A reperfusão precoce causará um pico anterior de medições de biomarcadores.
+
+![Figura IV-134](figs/harrison/secaoIV_q134_exp_a.jpg)
+*Figura da página 406 do PDF original (figura do comentário)*
 
 ### Questão 135 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-135 – Cap. 269)
 
@@ -9827,7 +10089,10 @@ Uma grande proporção da pressão arterial é determinada pela resistência vas
 
 **Gabarito:** D
 
-**Comentário:** Para fornecer uma estrutura para a compreensão da patogênese e opções de tratamento para distúrbios hipertensivos, é útil entender os fatores envolvidos na regulação da pressão arterial normal e elevada (Figura IV-147). Saída cardíaca e resistência periférica são os dois determinantes da pressão arterial. A saída cardíaca é determinada pelo volume do AVC e frequência cardíaca; o volume do AVC está relacionado à contratilidade miocárdica e ao tamanho do compartimento vascular. A resistência periférica é determinada por alterações funcionais e anatômicas em artérias pequenas (diâmetro de lúmen 100–400 μm) e arteríolas. *[Figura IV-147 no PDF original, p. 409 do arquivo]*
+**Comentário:** Para fornecer uma estrutura para a compreensão da patogênese e opções de tratamento para distúrbios hipertensivos, é útil entender os fatores envolvidos na regulação da pressão arterial normal e elevada (Figura IV-147). Saída cardíaca e resistência periférica são os dois determinantes da pressão arterial. A saída cardíaca é determinada pelo volume do AVC e frequência cardíaca; o volume do AVC está relacionado à contratilidade miocárdica e ao tamanho do compartimento vascular. A resistência periférica é determinada por alterações funcionais e anatômicas em artérias pequenas (diâmetro de lúmen 100–400 μm) e arteríolas.
+
+![Figura IV-147](figs/harrison/secaoIV_q147_exp_a.jpg)
+*Figura da página 409 do PDF original (figura do comentário)*
 
 ### Questão 148 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-148 – Cap. 271)
 
@@ -9875,7 +10140,8 @@ Um homem de 75 anos foi para uma angiografia coronária diagnóstica depois de u
 
 Você está no pronto-socorro quando uma mulher de 67 anos é admitida com náuseas agudas, vômitos e dor no flanco. Ela tem um histórico de fibrilação atrial, mas não está em conformidade com sua anticoagulação oral. Ela está hipertensa a 220/140. Os laboratórios revelam uma elevação extrema no ácido láctico desidrogenase e leucocitose moderada. Com uma suspeita clínica quanto ao diagnóstico, você pede um angiograma de TC, que é mostrado na Figura IV-151. Qual dos seguintes é o diagnóstico?
 
-*(Figura no PDF original, p. 363 do arquivo)*
+![Figura IV-151](figs/harrison/secaoIV_q151_a.jpg)
+*Figura da página 364 do PDF original*
 
 - a) Síndrome de Cushing
 - b) Feocromocitoma
@@ -9918,8 +10184,6 @@ Qual das seguintes afirmações sobre embolia pulmonar é verdade?
 ### Questão 154 (Harrison Autoavaliação 20ª ed. – Seção IV, questão IV-154 – Cap. 273)
 
 A Sra. Tupulo é uma mulher de 45 anos com histórico de obesidade mórbida (peso de 140 kg), hipertensão e diabetes. Ela está no hospital há 4 dias depois de ter aberto a cirurgia de bypass gástrico cirúrgico. No 4o dia de pós-operatório, ela experimenta falta de ar repentina, taquicardia, hipóxia e uma sensação esmagadora de condenação iminente. A angiotomografia torácica urgente revela uma embolia pulmonar de sela. Sua pressão arterial é de 70/45 e a saída de urina é fraca; 500cc de soro fisiológico normal é administrada IV e ela é iniciada em dobutamina 5 mcg/kg por minuto com uma pressão arterial subsequente de 82/55. Qual é o próximo passo mais apropriado?
-
-*(Figura no PDF original, p. 364 do arquivo)*
 
 - a) Enoxaparina
 - b) Filtro de veia cava inferior
@@ -10226,7 +10490,8 @@ Um homem de 65 anos é avaliado para dispneia progressiva no esforço que ocorre
 
 capacidade pulmonar.  
 
-*(Figura no PDF original, p. 418 do arquivo)*
+![Figura V-3A](figs/harrison/secaoV_q003_a.jpg)
+*Figura da página 418 do PDF original*
 
 - a) Corpo estranho aspirado
 - b) Doença pulmonar obstrutiva crônica
@@ -10236,7 +10501,10 @@ capacidade pulmonar.
 
 **Gabarito:** D
 
-**Comentário:** Este paciente apresenta dispneia subaguda, estridor e obstrução do fluxo aéreo, o que é consistente com o diagnóstico de estenose subglótica relacionada à ventilação mecânica prolongada prévia. Isso é confirmado pela descoberta de obstrução de fluxo de ar fixo no loop de volume de fluxo. Os loops de volume de fluxo são derivados da espirometria. Após um esforço inspiratório máximo de volume residual, um indivíduo força o volume máximo de ar de seus pulmões, e os fluxos resultantes são plotados contra o volume. Por convenção, a inspiração é mostrada na parte inferior da curva e a expiração está no topo. Existem padrões característicos de obstrução do fluxo de ar que podem ser avaliados examinando esta curva (Figura V-3B). Uma obstrução do fluxo de ar central fixa resulta no achatamento do loop de volume de fluxo tanto na inspiração quanto na expiração, produzindo o efeito característico de caixa, como mostrado no loop de volume de fluxo deste paciente. Exemplos de obstrução do fluxo aéreo fixo incluem estenose traqueal e um tumor obstrutivo da via aérea central. Outros padrões de obstrução de grandes vias aéreas são: obstrução intratorácica variável e obstrução extratorácica variável. Nessas situações, o achatamento da curva fluxo-volume ocorre em apenas um membro do loop fluxo-volume, e o padrão de achatamento pode ser explicado pelas mudanças dinâmicas na pressão que afetam a traqueia. Uma obstrução intratorácica variável causa achatamento da curva de fluxo-volume somente na expiração. Durante a inspiração, a pressão pleural é mais negativa do que a pressão traqueal, e a traqueia permanece livre para fluir. No entanto, quando a pressão pleural aumenta na expiração em relação à pressão traqueal, há colapso da traqueia e achatamento da curva de volume de fluxo. Um exemplo de obstrução intratorácica variável é a traqueomalácia. Em contraste, o defeito extratorácico variável leva ao achatamento do loop de volume de fluxo na inspiração, mas não na expiração. *[Figura V-3B no PDF original, p. 436 do arquivo]* A pressão relevante agindo sobre o fluxo de ar na traqueia em uma obstrução extratorácica é a pressão atmosférica. Durante a inspiração, a pressão traqueal cai abaixo da pressão atmosférica, levando ao fluxo de ar comprometido e ao achatamento característico do loop de volume de fluxo. No entanto, a pressão traqueal sobe acima da pressão atmosférica durante a expiração, levando a uma curva expiratória normal.
+**Comentário:** Este paciente apresenta dispneia subaguda, estridor e obstrução do fluxo aéreo, o que é consistente com o diagnóstico de estenose subglótica relacionada à ventilação mecânica prolongada prévia. Isso é confirmado pela descoberta de obstrução de fluxo de ar fixo no loop de volume de fluxo. Os loops de volume de fluxo são derivados da espirometria. Após um esforço inspiratório máximo de volume residual, um indivíduo força o volume máximo de ar de seus pulmões, e os fluxos resultantes são plotados contra o volume. Por convenção, a inspiração é mostrada na parte inferior da curva e a expiração está no topo. Existem padrões característicos de obstrução do fluxo de ar que podem ser avaliados examinando esta curva (Figura V-3B). Uma obstrução do fluxo de ar central fixa resulta no achatamento do loop de volume de fluxo tanto na inspiração quanto na expiração, produzindo o efeito característico de caixa, como mostrado no loop de volume de fluxo deste paciente. Exemplos de obstrução do fluxo aéreo fixo incluem estenose traqueal e um tumor obstrutivo da via aérea central. Outros padrões de obstrução de grandes vias aéreas são: obstrução intratorácica variável e obstrução extratorácica variável. Nessas situações, o achatamento da curva fluxo-volume ocorre em apenas um membro do loop fluxo-volume, e o padrão de achatamento pode ser explicado pelas mudanças dinâmicas na pressão que afetam a traqueia. Uma obstrução intratorácica variável causa achatamento da curva de fluxo-volume somente na expiração. Durante a inspiração, a pressão pleural é mais negativa do que a pressão traqueal, e a traqueia permanece livre para fluir. No entanto, quando a pressão pleural aumenta na expiração em relação à pressão traqueal, há colapso da traqueia e achatamento da curva de volume de fluxo. Um exemplo de obstrução intratorácica variável é a traqueomalácia. Em contraste, o defeito extratorácico variável leva ao achatamento do loop de volume de fluxo na inspiração, mas não na expiração. A pressão relevante agindo sobre o fluxo de ar na traqueia em uma obstrução extratorácica é a pressão atmosférica. Durante a inspiração, a pressão traqueal cai abaixo da pressão atmosférica, levando ao fluxo de ar comprometido e ao achatamento característico do loop de volume de fluxo. No entanto, a pressão traqueal sobe acima da pressão atmosférica durante a expiração, levando a uma curva expiratória normal.
+
+![Figura V-3B](figs/harrison/secaoV_q003_exp_a.jpg)
+*Figura da página 436 do PDF original (figura do comentário)*
 
 ### Questão 4 (Harrison Autoavaliação 20ª ed. – Seção V, questão V-4 – Cap. 279)
 
@@ -10631,7 +10899,10 @@ Qual dos seguintes melhores explica por que pacientes com fibrose cística desen
 
 **Gabarito:** A
 
-**Comentário:** A falta de fibrose cística funcional transmembrana condutância regulador (CFTR) na membrana plasmática apical de células epiteliais leva a uma camada de líquido pericelular esgotado, que por sua vez leva à disfunção ciliar e falha em limpar o muco. O CFTR está situado nas membranas plasmáticas apicais da acinar e outras células epiteliais, onde regula a quantidade e a composição da secreção pelas glândulas exócrinas. Em numerosos epitélios, a liberação de cloreto e bicarbonato é seguida passivamente pelo fluxo de água, permitindo a mobilização e liberação de produtos exócrinos. *[Figura V-31 no PDF original, p. 444 do arquivo]* Ao longo da mucosa respiratória, o CFTR é necessário para fornecer profundidade suficiente da camada de fluido periciliar (PCL), permitindo extensão ciliar normal e transporte mucociliar (Figura V-31). As células das vias aéreas deficientes em CFTR exibem PCL esgotado, causando colapso ciliar e falha em limpar o muco sobrejacente. Nas glândulas submucosas das vias aéreas, o CFTR é altamente expresso em acini e pode participar tanto na formação de muco quanto na extrusão de secreção glandular na superfície das vias aéreas. A falha em limpar secreções espessas e inspistadas leva a uma resposta inflamatória agressiva, implacável e neutrofílica com liberação de proteases e oxidantes levando à remodelação das vias aéreas e bronquiectasias. Isso predispõe ainda mais à infecção recorrente.
+**Comentário:** A falta de fibrose cística funcional transmembrana condutância regulador (CFTR) na membrana plasmática apical de células epiteliais leva a uma camada de líquido pericelular esgotado, que por sua vez leva à disfunção ciliar e falha em limpar o muco. O CFTR está situado nas membranas plasmáticas apicais da acinar e outras células epiteliais, onde regula a quantidade e a composição da secreção pelas glândulas exócrinas. Em numerosos epitélios, a liberação de cloreto e bicarbonato é seguida passivamente pelo fluxo de água, permitindo a mobilização e liberação de produtos exócrinos. Ao longo da mucosa respiratória, o CFTR é necessário para fornecer profundidade suficiente da camada de fluido periciliar (PCL), permitindo extensão ciliar normal e transporte mucociliar (Figura V-31). As células das vias aéreas deficientes em CFTR exibem PCL esgotado, causando colapso ciliar e falha em limpar o muco sobrejacente. Nas glândulas submucosas das vias aéreas, o CFTR é altamente expresso em acini e pode participar tanto na formação de muco quanto na extrusão de secreção glandular na superfície das vias aéreas. A falha em limpar secreções espessas e inspistadas leva a uma resposta inflamatória agressiva, implacável e neutrofílica com liberação de proteases e oxidantes levando à remodelação das vias aéreas e bronquiectasias. Isso predispõe ainda mais à infecção recorrente.
+
+![Figura V-31](figs/harrison/secaoV_q031_exp_a.jpg)
+*Figura da página 444 do PDF original (figura do comentário)*
 
 ### Questão 32 (Harrison Autoavaliação 20ª ed. – Seção V, questão V-32 – Cap. 286)
 
@@ -10707,7 +10978,8 @@ Uma criança de 40 anos se apresenta na clínica com 6 meses de tosse intermiten
 
 Um homem de 62 anos é avaliado para dispneia no esforço que piorou progressivamente ao longo de um período de 10 meses. Ele tem um histórico de 50 anos de tabaco, desistindo há 10 anos. No exame físico, tem uma saturação de oxigênio em repouso de 94%. Após a ambulância de 100 m, sua saturação de oxigênio cai para 84%. Ele precisa de oxigênio a 3 L/min para manter sua saturação em mais de 90% com ambulamentação. Seu exame pulmonar mostra fissuras inspiratórias finais difusas em ambos os pulmões. Sua capacidade pulmonar total é 72% prevista, o volume residual é 68% previsto, e a capacidade de difusão é 60% prevista. A TC do tórax é mostrada na Figura V-37. O trabalho sorológico para doenças autoimunes não é notável, e a história completa não produz exposições que levariam a essas descobertas. Você suspeita de fibrose pulmonar idiopática. Qual é o achado esperado em patologia cirúrgica?
 
-*(Figura no PDF original, p. 424 do arquivo)*
+![Figura V-37](figs/harrison/secaoV_q037_a.jpg)
+*Figura da página 424 do PDF original*
 
 - a) Pneumonia intersticial descamativa
 - b) Dano alveolar difuso
@@ -10905,8 +11177,6 @@ Uma mulher de 57 anos com doença pulmonar obstrutiva crônica conhecida se apre
 
 Um homem de 52 anos é avaliado por ronco alto e fadiga diurna. Sua esposa pediu que ele viesse para avaliação porque seu ronco se tornou cada vez mais perturbador nos últimos 2 anos depois que ele ganhou cerca de 30 libras. Ela frequentemente dorme em outro quarto e relata que ela o viu parar de respirar durante o sono. Durante o dia, ele luta para ficar acordado quando está em reuniões ou sentado em seu computador, particularmente depois do almoço. Ele tem um trajeto de 40 minutos e teve que sair da estrada devido a sentimentos de sonolência. Ele tem um histórico médico de hipertensão nos últimos 5 anos e toma 25 mg de losartan diariamente. Ele não fuma e bebe uma cerveja ou um copo de vinho por dia. Seu pai, que tem 75 anos, usa uma máquina de pressão positiva contínua nas vias aéreas (CPAP) para apneia obstrutiva do sono e também teve um infarto do miocárdio. No exame físico, o paciente parece bem. Ele tem um índice de massa corporal de 37,1 kg/m2. Quando o paciente abre a boca, você pode ver a maior parte de sua úvula, que parece um pouco edematosa. O tecido tonsilar é visível e se estende além dos pilares tonsilares. A circunferência do pescoço é de 43 cm. Qual é o próximo passo na avaliação e tratamento deste paciente?
 
-*(Figura no PDF original, p. 426 do arquivo)*
-
 - a) Polissonografia em laboratório.
 - b) Estudo do sono em casa
 - c) Oximetria durante a noite
@@ -10921,7 +11191,8 @@ Um homem de 52 anos é avaliado por ronco alto e fadiga diurna. Sua esposa pediu
 
 Qual paciente abaixo é mais provável que tenha o padrão respiratório visto na polissonografia, como mostrado na Figura V-52?
 
-*(Figura no PDF original, p. 427 do arquivo)*
+![Figura V-52](figs/harrison/secaoV_q052_a.jpg)
+*Figura da página 427 do PDF original*
 
 - a) Um garoto de 6 anos com desempenho escolar ruim, ronco, amígdalas e adenóides aumentados.
 - b) Uma mulher de 36 anos com histórico de dependência de heroína que está sendo tratada com terapia de manutenção de metadona na dose de 100 mg por dia.
@@ -11048,7 +11319,8 @@ Um homem de 75 anos foi intubado por insuficiência respiratória de hipoxemia n
 
 Um homem de 68 anos é admitido na unidade de terapia intensiva com febres, hipotensão e hipoxemia. Ele se sentiu mal nos últimos 2 a 3 dias com dispneia progressiva em casa. Ele tem um histórico de doença pulmonar obstrutiva crônica, doença arterial coronariana que requer cirurgia de bypass de artéria coronária de três vasos e diabetes mellitus tipo 2. Ele continua a fumar um maço de cigarros diariamente e também bebe um pacote de seis cervejas diariamente. Na apresentação, a saturação de oxigênio no quarto dele é de 79%. Com uma máscara de não-respirador, sua saturação de oxigênio permanece em 87%. Sua pressão arterial é de 74/40, e a frequência cardíaca é de 124 batimentos/min. Depois de líquido bolus, sua pressão arterial permanece baixa em 86/53. A radiografia de tórax é mostrada na Figura V-61. Dentro de 12 horas após a admissão, hemoculturas são positivas para Streptococcus pneumoniae. Ele recebeu sua primeira dose de antibióticos no pronto-socorro e permanece em tratamento com ceftriaxona e moxifloxacina. Ele está entubado, sedado, e atualmente sob suporte de vasopressor. Seu gás sanguíneo após a intubação é pH 7,28, PaCO2 52 mmHg e PaO2 64 mmHg em FiO2 0,8. Qual das seguintes identifica melhor o diagnóstico do paciente?
 
-*(Figura no PDF original, p. 429 do arquivo)*
+![Figura V-61](figs/harrison/secaoV_q061_a.jpg)
+*Figura da página 429 do PDF original*
 
 - a) Pneumonia intersticial aguda
 - b) Síndrome de desconforto respiratório agudo leve
@@ -11340,7 +11612,8 @@ Você é chamada para o leito agudamente para ver uma mulher de 84 anos que foi 
 
 Uma mulher de 74 anos foi admitida na unidade de terapia intensiva neurológica com diminuição do estado de alerta que progrediu para coma após uma queda em uma calçada gelada. Ao exame físico, o paciente é minimamente sensível a estímulos dolorosos. A pupila esquerda está ampliada. Babinski está em alta, e há aparente fraqueza do lado direito. Uma ressonância magnética é realizada (Figura V-81). Qual é a etiologia do coma neste paciente?
 
-*(Figura no PDF original, p. 432 do arquivo)*
+![Figura V-81](figs/harrison/secaoV_q081_a.jpg)
+*Figura da página 432 do PDF original*
 
 - a) Compressão das artérias cerebrais anterior e posterior
 - b) Compressão do mesencéfalo contra a borda oposta do tentorial
@@ -11448,7 +11721,10 @@ Qual das seguintes afirmações sobre perfusão cerebral e autorregulação é v
 
 **Gabarito:** C
 
-**Comentário:** Pressão de perfusão cerebral é definida como a pressão arterial sistêmica média menos o ICP, e fornece a força motriz para a circulação através dos leitos capilares do cérebro. A autorregulação refere-se à resposta fisiológica pela qual o fluxo sanguíneo cerebral (CBF) é regulado através de alterações na resistência cerebrovascular para manter a perfusão sobre amplas alterações fisiológicas, como ativação neuronal ou alterações na função hemodinâmica (Figura V-88). CBF é apenas proporcional à pressão de perfusão nos extremos, uma vez que a auto-regulação prevê um fluxo sanguíneo relativamente constante na maioria das situações. A autorregulação ocorre na microcirculação e é mediada por vasos abaixo da resolução daqueles vistos na angiografia. CBF também é fortemente influenciado pelo pH e PaCO2. CBF aumenta com hipercapnia e acidose e diminui com hipocapnia e alcalose por causa de alterações relacionadas ao pH na resistência vascular cerebral. *[Figura V-88 no PDF original, p. 463 do arquivo]*
+**Comentário:** Pressão de perfusão cerebral é definida como a pressão arterial sistêmica média menos o ICP, e fornece a força motriz para a circulação através dos leitos capilares do cérebro. A autorregulação refere-se à resposta fisiológica pela qual o fluxo sanguíneo cerebral (CBF) é regulado através de alterações na resistência cerebrovascular para manter a perfusão sobre amplas alterações fisiológicas, como ativação neuronal ou alterações na função hemodinâmica (Figura V-88). CBF é apenas proporcional à pressão de perfusão nos extremos, uma vez que a auto-regulação prevê um fluxo sanguíneo relativamente constante na maioria das situações. A autorregulação ocorre na microcirculação e é mediada por vasos abaixo da resolução daqueles vistos na angiografia. CBF também é fortemente influenciado pelo pH e PaCO2. CBF aumenta com hipercapnia e acidose e diminui com hipocapnia e alcalose por causa de alterações relacionadas ao pH na resistência vascular cerebral.
+
+![Figura V-88](figs/harrison/secaoV_q088_exp_a.jpg)
+*Figura da página 464 do PDF original (figura do comentário)*
 
 ### Questão 89 (Harrison Autoavaliação 20ª ed. – Seção V, questão V-89 – Cap. 301)
 
@@ -11468,7 +11744,8 @@ Um homem de 47 anos, com histórico de uso crônico de álcool, é levado ao pro
 
 Um homem de 58 anos com hipertensão e diabetes está a 3 anos de um transplante de rim relacionado à vida. Ele é levado ao pronto-socorro por seu sobrinho depois de uma apreensão testemunhada e perda de visão. Antes do episódio, ele estava se sentindo relativamente bem, sem febre ou calafrios, apesar de ter se queixado de uma dor de cabeça nas últimas 24 horas. Ele está em conformidade com seu regime imunossupressor, que inclui tacrolimus e prednisona em dose baixa. Ele tem hipertensão basal com sua última pressão arterial clínica registrada na sistólica dos anos 150-170. Sua função de aloenxerto tem sido estável. Ao exame físico, seu pulso é de 85 batimentos/min, a pressão arterial é de 160/90, a frequência respiratória é de 20 batimentos/min e a saturação de oxigênio é de 96% no ar ambiente. Ao exame neurológico, ele está cansado de aparecer e demora a responder a perguntas. Ele é incapaz de ver até mesmo luzes brilhantes com qualquer olho. Ele ainda está reclamando de uma dor de cabeça. Testes laboratoriais iniciais revelam um painel de química normal e contagem normal de leucócitos. O nível de tacrolimus dele é de 8 ng/mL. Ele passa por ressonância magnética emergente com recuperação de inversão atenuada por fluido axial, o que é mostrado na Figura V-90. Qual dos seguintes é a provável etiologia de seus sintomas?
 
-*(Figura no PDF original, p. 434 do arquivo)*
+![Figura V-90](figs/harrison/secaoV_q090_a.jpg)
+*Figura da página 434 do PDF original*
 
 - a) Sua síndrome atual é provavelmente o resultado de danos endoteliais relacionados ao uso de inibidores da calcineurina.
 - b) Sua pressão arterial elevada provavelmente causou uma ruptura na barreira hematoencefálica levando a edema cerebral, dores de cabeça e convulsões.
@@ -11624,6 +11901,9 @@ Qual dos seguintes é uma etiologia potencial para insuficiência renal aguda is
 
 **Comentário:** A insuficiência renal aguda isquêmica tem muitas etiologias potenciais (Figura VI-5). Os distúrbios microvasculares incluem aumento da vasoconstrição da endotelina e outros mediadores, diminuição do óxido nítrico, vasodilatação mediada por prostaglandina ou bradicinina, aumento do dano endotelial e vascular das células musculares lisas e aumento da adesão leucocitária. Os fatores tubulares incluem ruptura citoesquelética, perda de polaridade, apoptose e necrose, descamação de células viáveis e necróticas, obstrução tubular e vazamento nas costas. Mediadores inflamatórios e vasoativos podem afetar os mecanismos fisiopatológicos tubulares e microvasculares.
 
+![Figura VI-5](figs/harrison/secaoVI_q005_exp_a.jpg)
+*Figura da página 475 do PDF original (figura do comentário)*
+
 ### Questão 6 (Harrison Autoavaliação 20ª ed. – Seção VI, questão VI-6 – Cap. 304)
 
 Um homem de 57 anos com história de diabetes mellitus e doença renal crônica com creatinina basal de 1,8 mg/dL foi submetido a cateterismo cardíaco para infarto agudo do miocárdio. Ele é posteriormente diagnosticado com lesão renal aguda relacionada ao contraste iodado. Todas as declarações a seguir são verdadeiras sobre sua lesão renal aguda, EXCETO:
@@ -11720,7 +12000,10 @@ Qual dos seguintes pacientes tem o maior risco de progressão para doença renal
 
 **Gabarito:** A
 
-**Comentário:** Comentário conjunto das questões VI-12 e VI-13 (respostas: A e D, respectivamente). A doença renal crônica (DRC) engloba um espectro de diferentes processos fisiopatológicos associados à função renal anormal e um declínio progressivo na taxa de filtração glomerular (TFG). Estágios da DRC são estratificados tanto pela TFG estimada quanto pelo grau de albuminúria para prever o risco de progressão da DRC. Anteriormente, a DRC tinha sido encenada exclusivamente pela GFR. No entanto, o risco de agravamento da função renal está intimamente ligado à quantidade de albuminúria, por isso foi incorporado na classificação (Figura VI-13). Observe que, embora a idade afete a TFG, não é um critério independente para o risco de progressão para a DRC. A DRC ainda é encenada pela GFR. GFR é ≥90 mL/min/1.73 m2 no estágio I, 60–89 mL / min/1.73 m2 no estágio II, 30–59 mL/min/1.73 m2 no estágio III, 15–29 mL/min/1.73 m2 no estágio IV, e <15 mL/min/1.73 m2 no estágio V. *[Figura VI-13 no PDF original, p. 477 do arquivo]*
+**Comentário:** Comentário conjunto das questões VI-12 e VI-13 (respostas: A e D, respectivamente). A doença renal crônica (DRC) engloba um espectro de diferentes processos fisiopatológicos associados à função renal anormal e um declínio progressivo na taxa de filtração glomerular (TFG). Estágios da DRC são estratificados tanto pela TFG estimada quanto pelo grau de albuminúria para prever o risco de progressão da DRC. Anteriormente, a DRC tinha sido encenada exclusivamente pela GFR. No entanto, o risco de agravamento da função renal está intimamente ligado à quantidade de albuminúria, por isso foi incorporado na classificação (Figura VI-13). Observe que, embora a idade afete a TFG, não é um critério independente para o risco de progressão para a DRC. A DRC ainda é encenada pela GFR. GFR é ≥90 mL/min/1.73 m2 no estágio I, 60–89 mL / min/1.73 m2 no estágio II, 30–59 mL/min/1.73 m2 no estágio III, 15–29 mL/min/1.73 m2 no estágio IV, e <15 mL/min/1.73 m2 no estágio V.
+
+![Figura VI-13](figs/harrison/secaoVI_q013_exp_a.jpg)
+*Figura da página 477 do PDF original (figura do comentário)*
 
 ### Questão 13 (Harrison Autoavaliação 20ª ed. – Seção VI, questão VI-13 – Cap. 305)
 
@@ -11734,7 +12017,10 @@ Na doença renal crônica estágio V, a taxa de filtração glomerular está aba
 
 **Gabarito:** D
 
-**Comentário:** Comentário conjunto das questões VI-12 e VI-13 (respostas: A e D, respectivamente). A doença renal crônica (DRC) engloba um espectro de diferentes processos fisiopatológicos associados à função renal anormal e um declínio progressivo na taxa de filtração glomerular (TFG). Estágios da DRC são estratificados tanto pela TFG estimada quanto pelo grau de albuminúria para prever o risco de progressão da DRC. Anteriormente, a DRC tinha sido encenada exclusivamente pela GFR. No entanto, o risco de agravamento da função renal está intimamente ligado à quantidade de albuminúria, por isso foi incorporado na classificação (Figura VI-13). Observe que, embora a idade afete a TFG, não é um critério independente para o risco de progressão para a DRC. A DRC ainda é encenada pela GFR. GFR é ≥90 mL/min/1.73 m2 no estágio I, 60–89 mL / min/1.73 m2 no estágio II, 30–59 mL/min/1.73 m2 no estágio III, 15–29 mL/min/1.73 m2 no estágio IV, e <15 mL/min/1.73 m2 no estágio V. *[Figura VI-13 no PDF original, p. 477 do arquivo]*
+**Comentário:** Comentário conjunto das questões VI-12 e VI-13 (respostas: A e D, respectivamente). A doença renal crônica (DRC) engloba um espectro de diferentes processos fisiopatológicos associados à função renal anormal e um declínio progressivo na taxa de filtração glomerular (TFG). Estágios da DRC são estratificados tanto pela TFG estimada quanto pelo grau de albuminúria para prever o risco de progressão da DRC. Anteriormente, a DRC tinha sido encenada exclusivamente pela GFR. No entanto, o risco de agravamento da função renal está intimamente ligado à quantidade de albuminúria, por isso foi incorporado na classificação (Figura VI-13). Observe que, embora a idade afete a TFG, não é um critério independente para o risco de progressão para a DRC. A DRC ainda é encenada pela GFR. GFR é ≥90 mL/min/1.73 m2 no estágio I, 60–89 mL / min/1.73 m2 no estágio II, 30–59 mL/min/1.73 m2 no estágio III, 15–29 mL/min/1.73 m2 no estágio IV, e <15 mL/min/1.73 m2 no estágio V.
+
+![Figura VI-13](figs/harrison/secaoVI_q013_exp_a.jpg)
+*Figura da página 477 do PDF original (figura do comentário)*
 
 ### Questão 14 (Harrison Autoavaliação 20ª ed. – Seção VI, questão VI-14 – Cap. 305)
 
@@ -11754,7 +12040,8 @@ Todas as seguintes afirmações sobre o uso de eritropoietina exógena em pacien
 
 Uma mulher de 63 anos com doença renal crônica é mantida em diálise peritoneal diária. Seu histórico médico é notável por hipertensão e fibrilação atrial. Seus medicamentos incluem losartan e varfarina. Dois dias atrás, ela notou um pequeno nódulo doloroso em seu abdômen que evoluiu para envolver necrose da pele e ulceração da parede abdominal (Figura VI-15). Todas as seguintes declarações sobre sua condição são verdadeiras, EXCETO:
 
-*(Figura no PDF original, p. 468 do arquivo)*
+![Figura VI-15](figs/harrison/secaoVI_q015_a.jpg)
+*Figura da página 469 do PDF original*
 
 - a) Suplemento de cálcio oral pode ser um fator de risco.
 - b) Patologicamente, há oclusão vascular.
@@ -11938,7 +12225,8 @@ Um homem de 21 anos é diagnosticado com glomerulonefrite pós-estreptocócica. 
 
 Uma mulher obesa de 50 anos, com 5 anos de história de hipertensão leve controlada por um diurético tiazídico, está sendo avaliada porque a proteinúria foi notada em uma vareta de urina durante sua visita médica anual de rotina. O exame físico revela uma altura de 167,6 cm (66 polegadas), peso de 91 kg (202 lb), pressão arterial de 130/80, pressão venosa jugular elevada, som do quarto coração e edema do pedal de rastreamento. Os valores laboratoriais são os seguintes: creatinina sérica 106 μmol/L (1.2 mg/dL), ureia no sangue nitrogênio 6.4 mmol/L (18 mg/dL) e clearance de creatinina 87 mL/min. Urinalise mostra pH 5.0, gravidade específica 1.018, proteína 3+, sem glicose e ocasional granular grosseiro. A excreção de proteína da urina é de 5,9 g/dL. Uma biópsia renal demonstra que 60% dos glomérulos, principalmente na junção corticomedular, apresentam cicatrizes segmentares por microscopia de luz, com o restante dos glomérulos parecendo não ser notável (Figura VI-28). Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 470 do arquivo)*
+![Figura VI-28](figs/harrison/secaoVI_q028_a.jpg)
+*Figura da página 470 do PDF original*
 
 - a) Esclerose segmentar focal
 - b) Nefrosclerose hipertensiva
@@ -12150,7 +12438,8 @@ Um homem de 48 anos com diabetes mellitus, hiperlipidemia e fibrilação atrial 
 
 No paciente descrito acima, uma TC abdominal não contrastante é realizada (Figura VI-43). Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 472 do arquivo)*
+![Figura VI-43](figs/harrison/secaoVI_q043_a.jpg)
+*Figura da página 472 do PDF original*
 
 - a) Apendicite
 - b) Nefrolitíase
@@ -12366,7 +12655,8 @@ Uma mulher de 36 anos com AIDS e uma contagem de CD4 de 35/μL apresenta odinofa
 
 Um homem de 43 anos apresenta 6 meses de piora da disfagia e regurgitação pós-prandial. Ele relata dificuldade e dor ao engolir líquidos e sólidos; ele não tem dificuldade com os componentes iniciais da deglutição, mas relata dor na região do meio do peito. Ele frequentemente regurgita comida não digerida 20-60 minutos depois de comer ou beber. Nos últimos 2 meses, ele perdeu 15 libras. Ele também teve um episódio de pneumonia há 4 meses, notável por um infiltrado no lobo inferior direito. Ele não tem histórico médico significativo, não toma medicamentos e não fuma cigarros. Ele trabalha como representante de serviço em uma grande loja de eletrônicos e nunca deixou os Estados Unidos. Além de sinais de perda de peso recente, seu exame físico não é notável. Uma deglutição de bário é realizada e mostrada na Figura VII-12. Qual dos seguintes é a causa mais provável de sua doença?
 
-*(Figura no PDF original, p. 492 do arquivo)*
+![Figura VII-12](figs/harrison/secaoVII_q012_a.jpg)
+*Figura da página 492 do PDF original*
 
 - a) Reação autoimune ao vírus herpes latente
 - b) Espasmos difusos no músculo liso
@@ -12396,7 +12686,11 @@ Um homem de 64 anos com uma longa história de dor abdominal, azia e dispepsia t
 
 Um homem de 35 anos apresenta disfagia progressiva em um período de 2 meses. Ele notou que a comida tem ficado presa com mais frequência nas últimas 2 semanas. Ele tem um histórico de doença intermitente do refluxo gastroesofágico, pelo qual toma antiácidos a cada poucas semanas. Ele tem um histórico de eczema quando criança, mas atualmente não está precisando de tratamento. Ele passa por uma esofagogastroduodenoscopia, que é mostrada na Figura VII-14A. A biópsia é mostrada na Figura VII-14B. Qual dos seguintes é o primeiro passo mais apropriado na manejo?
 
-*(Figura no PDF original, p. 493 do arquivo)*
+![Figura VII-14A](figs/harrison/secaoVII_q014_a.jpg)
+*Figura da página 493 do PDF original*
+
+![Figura VII-14B](figs/harrison/secaoVII_q014_b.jpg)
+*Figura da página 493 do PDF original*
 
 - a) Dieta de eliminação
 - b) IV metilprednisolona
@@ -12412,7 +12706,8 @@ Um homem de 35 anos apresenta disfagia progressiva em um período de 2 meses. El
 
 A Sra. Pole é uma mulher de 54 anos que apresenta episódios recorrentes de desconforto no peito em repouso. Ela nega dispneia de esforço e relata que ocasionalmente sua dor é aliviada com antiácidos. Ela trabalha como consultora de saúde e tem frequentes batalhas estressantes com médicos e hospitais. Um teste de esforço cardíaco não revela nenhuma evidência de isquemia indutível. Ela tem uma deglutição de bário, que é mostrada na Figura VII-15. Você suspeita que ela tem espasmo esofágico difuso. Qual das seguintes descobertas sobre manometria esofágica apoiaria esse diagnóstico?
 
-*(Figura no PDF original, p. 494 do arquivo)*
+![Figura VII-15](figs/harrison/secaoVII_q015_a.jpg)
+*Figura da página 494 do PDF original*
 
 - a) Contrações no esôfago distal com latência curta em relação ao tempo da contração faríngea
 - b) Peristaltismo hipertensivo
@@ -12791,7 +13086,8 @@ Uma mulher de 79 anos com doença arterial coronariana conhecida que requer inte
 
 Uma mulher de 74 anos tem 2 dias de pós-cirurgia do quadril por uma fratura após uma queda. Sua única medicação antes da admissão foi um suplemento de cálcio, e ela não tem histórico cirúrgico prévio. Nas últimas 24 horas, ela teve um desconforto abdominal crescente e distensão. Ela recebeu uma dose de cefazolina antes da cirurgia, mas sem outros antibióticos. Ao exame físico, ela é febril com pressão arterial de 140/80, frequência cardíaca de 110 batimentos/min, frequência respiratória de 16 respirações/min e saturação de oxigênio de 100% em 2 L de oxigênio nasal. Ela tem um abdômen timpânico distendido com sons intestinais ausentes. Não há dor à descompressão brusca. Seu filme abdominal é mostrado na Figura VII-42. Qual dos seguintes é o diagnóstico mais provável?
 
-*(Figura no PDF original, p. 498 do arquivo)*
+![Figura VII-42](figs/harrison/secaoVII_q042_a.jpg)
+*Figura da página 498 do PDF original*
 
 - a) Colecistite calculosa
 - b) pseudo-obstrução colônica
@@ -12807,7 +13103,8 @@ Uma mulher de 74 anos tem 2 dias de pós-cirurgia do quadril por uma fratura ap�
 
 Um homem de 52 anos se apresenta ao pronto-socorro com dor abdominal aguda que o despertou do sono. Ele tem um histórico de fibrilação atrial paroxística, mas não teve nenhum episódio recente de fibrilação atrial em monitoramento remoto. Ele não tem histórico prévio de cirurgias abdominais. Sua dor é de 7/10 de gravidade, e vem em ondas intensas. Ele vomitou duas vezes e cada vez que sua dor foi melhorada por alguns minutos depois, mas depois voltou. Ele é febril, com uma frequência cardíaca nos anos 120 que é confirmada como taquicardia sinusal por eletrocardiograma. Ele é febril. Seu abdômen é macio e distendido. Ele tem sons "musicais" agudos. A TC do abdômen é mostrada na Figura III-43. Ele não tem evidência de cálculos biliares ou dilatação ductal na ultrassonografia do quadrante superior direito, e o pâncreas parece normal na TC (não mostrado). Os laboratórios estão pendentes. Qual dos seguintes é a causa mais provável de seus sintomas?
 
-*(Figura no PDF original, p. 498 do arquivo)*
+![Figura VII-43](figs/harrison/secaoVII_q043_a.jpg)
+*Figura da página 499 do PDF original*
 
 - a) Isquemia mesentérica aguda
 - b) Colecistite aguda
@@ -12831,7 +13128,10 @@ Uma mulher de 32 anos é avaliada no pronto-socorro por dor abdominal. Ela relat
 
 **Gabarito:** A
 
-**Comentário:** O paciente apresenta achados típicos de apendicite aguda com anorexia, progredindo para dor periumbilical vaga, seguida de localização para o quadrante inferior direito. Febre baixa e leucocitose estão frequentemente presentes. Embora a apendicite aguda seja principalmente um diagnóstico clínico, as modalidades de imagem são frequentemente empregadas porque os sintomas nem sempre são clássicos. Radiografias simples raramente são úteis, exceto quando um fecalito opaco é encontrado no quadrante inferior direito (<5% dos casos). O ultrassom pode demonstrar um apêndice ampliado com uma parede grossa, mas é mais útil para descartar patologia ovariana, abscesso tubo-ovariano ou gravidez ectópica. A eficácia da ultrassonografia como ferramenta para diagnosticar apendicite é altamente dependente do operador. Mesmo em mãos muito habilidosas, o apêndice pode não ser visualizado. Sua sensibilidade geral é de 0,86, com uma especificidade de 0,81. A TC sem realce e com contraste é superior à ultrassonografia ou radiografia simples no diagnóstico de apendicite aguda com sensibilidade de 0,94 e especificidade de 0,95. Os achados geralmente incluem um apêndice espessado com encalhe periapendiceal e muitas vezes a presença de um fecalito (Figura VII-44). Ar livre é incomum, mesmo no caso de um apêndice perfurado. Não-visualização do *[Figura VII-44 no PDF original, p. 524 do arquivo]* O apêndice da TC está associado a achados cirúrgicos de um apêndice normal 98% do tempo. A colonoscopia não tem papel no diagnóstico de apendicite aguda.
+**Comentário:** O paciente apresenta achados típicos de apendicite aguda com anorexia, progredindo para dor periumbilical vaga, seguida de localização para o quadrante inferior direito. Febre baixa e leucocitose estão frequentemente presentes. Embora a apendicite aguda seja principalmente um diagnóstico clínico, as modalidades de imagem são frequentemente empregadas porque os sintomas nem sempre são clássicos. Radiografias simples raramente são úteis, exceto quando um fecalito opaco é encontrado no quadrante inferior direito (<5% dos casos). O ultrassom pode demonstrar um apêndice ampliado com uma parede grossa, mas é mais útil para descartar patologia ovariana, abscesso tubo-ovariano ou gravidez ectópica. A eficácia da ultrassonografia como ferramenta para diagnosticar apendicite é altamente dependente do operador. Mesmo em mãos muito habilidosas, o apêndice pode não ser visualizado. Sua sensibilidade geral é de 0,86, com uma especificidade de 0,81. A TC sem realce e com contraste é superior à ultrassonografia ou radiografia simples no diagnóstico de apendicite aguda com sensibilidade de 0,94 e especificidade de 0,95. Os achados geralmente incluem um apêndice espessado com encalhe periapendiceal e muitas vezes a presença de um fecalito (Figura VII-44). Ar livre é incomum, mesmo no caso de um apêndice perfurado. Não-visualização do O apêndice da TC está associado a achados cirúrgicos de um apêndice normal 98% do tempo. A colonoscopia não tem papel no diagnóstico de apendicite aguda.
+
+![Figura VII-44](figs/harrison/secaoVII_q044_exp_a.jpg)
+*Figura da página 524 do PDF original (figura do comentário)*
 
 ### Questão 45 (Harrison Autoavaliação 20ª ed. – Seção VII, questão VII-45 – Cap. 324)
 
@@ -13956,7 +14256,8 @@ Todas as seguintes afirmações sobre distúrbios da imunodeficiência primária
 
 Um calouro universitário de 19 anos vem para a clínica da universidade reclamando de lesões dolorosas na pele em sua axila (Figura VIII-7). Ele relata que teve episódios semelhantes ao longo de sua vida pelos quais recebeu antibióticos. Ele tem uma impressão de laboratório de seu último episódio que relata uma cultura positiva para Serratia marcescens. Todas as seguintes afirmações sobre este paciente e seu provável diagnóstico são verdadeiras, EXCETO:
 
-*(Figura no PDF original, p. 554 do arquivo)*
+![Figura VIII-7](figs/harrison/secaoVIII_q007_a.jpg)
+*Figura da página 554 do PDF original*
 
 - a) Transplante de células-tronco humanas é curativo.
 - b) Infecções com organismos catalase-negativos são típicas.
@@ -14027,7 +14328,8 @@ Você está trabalhando no pronto-socorro quando um menino de 3 anos chega de am
 
 Um homem de 60 anos se apresenta à clínica com rubor intermitente, diarreia, dores de cabeça e uma nova erupção cutânea de vários meses. Ele notou que seus sintomas de diarréia e rubor tendem a piorar se ele tomar ibuprofeno para tratar suas dores de cabeça. Ao exame, ele tem um baço palpável e linfadenopatia cervical. A triptase sérica está elevada a 35 ng/mL. Sua erupção cutânea é mostrada na Figura VIII-12. Uma biópsia diagnóstica da pele é realizada. Quais achados histológicos são mais prováveis de serem observados na biópsia da pele?
 
-*(Figura no PDF original, p. 555 do arquivo)*
+![Figura VIII-12](figs/harrison/secaoVIII_q012_a.jpg)
+*Figura da página 555 do PDF original*
 
 - a) Dermatite de interface
 - b) Infiltros densos multifocais de mastócitos
@@ -14093,7 +14395,10 @@ Todos os seguintes são fatores predisponentes para lúpus eritematoso sistêmic
 
 **Gabarito:** A
 
-**Comentário:** O lúpus eritematoso sistêmico (LES) é uma doença multigênica caracterizada por uma resposta imune anormal (Figura VIII-16). Defeitos raros de um único gene conferem altas taxas de risco (HRs) para o LES (5-25), incluindo deficiências homozigóticas de componentes iniciais do complemento (C1q,r,s; C2; C4) e uma mutação no TREX1 (codificação de uma Dnase) no cromossomo X. A deficiência do inibidor da C1-esterase está associada ao angioedema hereditário ao invés do LES. As moléculas de antígeno leucocitário humano (HLA) predisponentes são mais comumente encontradas em vários grupos étnicos (HLA-DRB1 *0301 e *1501 e DR3), bem como vários genes na principal região do complexo de histocompatibilidade de 120 genes. O sexo feminino é permissivo para o LES com evidências de efeitos hormonais, genes no cromossomo X e diferenças epigenéticas entre os sexos. Fêmeas de muitas espécies de mamíferos fazem respostas de anticorpos maiores que os machos. Mulheres expostas a contraceptivos orais contendo estrogênio ou reposição hormonal têm um risco aumentado de desenvolver LES (HR 1,2–2). Vários estímulos ambientais podem influenciar o LES. A exposição à luz ultravioleta provoca surtos de LES em ~70% dos pacientes, possivelmente aumentando a apoptose nas células da pele ou alterando o DNA e as proteínas intracelulares para torná-las antigênicas. *[Figura VIII-16 no PDF original, p. 573 do arquivo]*
+**Comentário:** O lúpus eritematoso sistêmico (LES) é uma doença multigênica caracterizada por uma resposta imune anormal (Figura VIII-16). Defeitos raros de um único gene conferem altas taxas de risco (HRs) para o LES (5-25), incluindo deficiências homozigóticas de componentes iniciais do complemento (C1q,r,s; C2; C4) e uma mutação no TREX1 (codificação de uma Dnase) no cromossomo X. A deficiência do inibidor da C1-esterase está associada ao angioedema hereditário ao invés do LES. As moléculas de antígeno leucocitário humano (HLA) predisponentes são mais comumente encontradas em vários grupos étnicos (HLA-DRB1 *0301 e *1501 e DR3), bem como vários genes na principal região do complexo de histocompatibilidade de 120 genes. O sexo feminino é permissivo para o LES com evidências de efeitos hormonais, genes no cromossomo X e diferenças epigenéticas entre os sexos. Fêmeas de muitas espécies de mamíferos fazem respostas de anticorpos maiores que os machos. Mulheres expostas a contraceptivos orais contendo estrogênio ou reposição hormonal têm um risco aumentado de desenvolver LES (HR 1,2–2). Vários estímulos ambientais podem influenciar o LES. A exposição à luz ultravioleta provoca surtos de LES em ~70% dos pacientes, possivelmente aumentando a apoptose nas células da pele ou alterando o DNA e as proteínas intracelulares para torná-las antigênicas.
+
+![Figura VIII-16](figs/harrison/secaoVIII_q016_exp_a.jpg)
+*Figura da página 574 do PDF original (figura do comentário)*
 
 ### Questão 17 (Harrison Autoavaliação 20ª ed. – Seção VIII, questão VIII-17 – Cap. 349)
 
@@ -14710,6 +15015,9 @@ Um homem de 58 anos se apresenta na clínica para uma visita de rotina. Ele obse
 
 **Comentário:** Este paciente provavelmente tem miosite corporal de inclusão (IBM). A IBM geralmente se manifesta em pacientes com mais de 50 anos e é um pouco mais comum em homens do que em mulheres. Está associada a fraqueza lentamente progressiva e atrofia muscular que tem uma predileção para o envolvimento precoce dos flexores de pulso e dedo nos braços e quadríceps nas pernas (Figura VIII-60). Os níveis de quinase de creatinina podem ser normais ou apenas ligeiramente elevados (geralmente <10 vezes normal). As biópsias musculares demonstram infiltrados inflamatórios endomisiais predominantemente compostos por células T CD8+ e macrófagos que cercam e invadem fibras musculares não-necróticas, principal expressão do complexo de histocompatibilidade 1 no sarcolema, fibras com vacúolos aros, fibras negativas da citocromo oxidase e inclusões na microscopia de luz ou eletrônica. As inclusões contêm proteínas dobradas em folhas beta (amilóide), mas são difíceis de apreciar com manchas vermelhas rotineiras do Congo (elas são vistas em seções congeladas, mas não em parafinas). Na dermatomiosite, atrofia perifascicular e inflamação perivascular são apreciadas. Fibras musculares multifocais e regeneradoras com uma escassez de inflamação são vistas na miopatia necrosante imunomediada. Na miopatia crônica relacionada ao glicocorticoide, a atrofia da fibra muscular tipo 2 será vista na biópsia.
 
+![Figura VIII-60](figs/harrison/secaoVIII_q060_exp_a.jpg)
+*Figura da página 588 do PDF original (figura do comentário)*
+
 ### Questão 61 (Harrison Autoavaliação 20ª ed. – Seção VIII, questão VIII-61 – Cap. 358)
 
 Todos os seguintes agentes terapêuticos são usados no tratamento da polimiosite EXCETO:
@@ -14812,7 +15120,8 @@ Qual das seguintes condições cardiovasculares pode ocorrer na sarcoidose como 
 
 Uma mulher afro-americana de 40 anos se apresenta na clínica com uma erupção facial. A erupção durou vários meses e é levantada e eritematosa (Figura VIII-68). Ela também relata uma nova tosse seca. A radiografia de tórax mostra linfadenopatia hilar bilateral. Que tipo de erupção cutânea está presente?
 
-*(Figura no PDF original, p. 562 do arquivo)*
+![Figura VIII-68](figs/harrison/secaoVIII_q068_a.jpg)
+*Figura da página 562 do PDF original*
 
 - a) Acne vulgaris
 - b) Lúpus cutâneo agudo
@@ -14884,7 +15193,8 @@ Todas as seguintes condições são manifestações da doença relacionada à Ig
 
 Seu paciente é um homem de 34 anos que lhe apresentou pancreatite inexplicável 2 semanas atrás. A imagem de seu pâncreas mostrou aumento pancreático difuso. Ele nega qualquer ingestão de álcool e não tinha cálculos biliares em imagens. Curiosamente, no exame, ele também marcou o aumento da glândula lacrimal e da glândula submandibular. A biópsia de sua glândula submandibular é representada na Figura VIII-73. As células retratadas na mancha da figura são fortemente positivas para IgG4, CD19 e CD138. Qual das seguintes é a terapia apropriada?
 
-*(Figura no PDF original, p. 563 do arquivo)*
+![Figura VIII-73](figs/harrison/secaoVIII_q073_a.jpg)
+*Figura da página 563 do PDF original*
 
 - a) Talidomida e dexametasona
 - b) Imunoglobulina do citomegalovírus e ganciclovir
@@ -14964,7 +15274,10 @@ Qual das seguintes articulações é frequentemente poupada pela osteoartrite?
 
 **Gabarito:** E
 
-**Comentário:** Osteoartrite (OA) afeta certas articulações, mas poupa outros. Comumente, as articulações afetadas incluem a coluna cervical e lombossacral, quadril, joelho e a primeira articulação falangeal metatarsal (Figura VIII-78). Nas mãos, as articulações interfalângicas distais e proximais e a base do polegar são frequentemente afetadas. Geralmente poupados são o pulso, cotovelo e tornozelo. As articulações humanas foram projetadas, em um sentido evolutivo, para macacos braquiadores, animais que ainda andavam em quatro membros. Assim, desenvolvemos OA em articulações mal projetadas para tarefas humanas, como aperto de pinça (OA na base do polegar) e andar ereto (OA nos joelhos e quadris). Algumas articulações, como os tornozelos, podem ser poupadas porque sua cartilagem articular pode ser exclusivamente resistente a tensões de carga. *[Figura VIII-78 no PDF original, p. 595 do arquivo]*
+**Comentário:** Osteoartrite (OA) afeta certas articulações, mas poupa outros. Comumente, as articulações afetadas incluem a coluna cervical e lombossacral, quadril, joelho e a primeira articulação falangeal metatarsal (Figura VIII-78). Nas mãos, as articulações interfalângicas distais e proximais e a base do polegar são frequentemente afetadas. Geralmente poupados são o pulso, cotovelo e tornozelo. As articulações humanas foram projetadas, em um sentido evolutivo, para macacos braquiadores, animais que ainda andavam em quatro membros. Assim, desenvolvemos OA em articulações mal projetadas para tarefas humanas, como aperto de pinça (OA na base do polegar) e andar ereto (OA nos joelhos e quadris). Algumas articulações, como os tornozelos, podem ser poupadas porque sua cartilagem articular pode ser exclusivamente resistente a tensões de carga.
+
+![Figura VIII-78](figs/harrison/secaoVIII_q078_exp_a.jpg)
+*Figura da página 595 do PDF original (figura do comentário)*
 
 ### Questão 79 (Harrison Autoavaliação 20ª ed. – Seção VIII, questão VIII-79 – Cap. 364)
 
@@ -15011,7 +15324,8 @@ Uma mulher de 75 anos se apresenta na clínica com um joelho direito recém inch
 
 O Sr. Hinsley é um homem de 72 anos com apenas um histórico de hipertensão em hidroclorotiazida. Ele apresenta hoje com dor aguda e excruciante no joelho. Ao exame, seu joelho é quente, levemente eritematoso, inchado e sensível ao toque ou movimento passivo. O exame microscópico do fluido articular é mostrado na Figura VIII-82A. Qual dos seguintes é o distúrbio metabólico mais provável do Sr. Hinsley?
 
-*(Figura no PDF original, p. 564 do arquivo)*
+![Figura VIII-82A](figs/harrison/secaoVIII_q082_a.jpg)
+*Figura da página 564 do PDF original*
 
 - a) Infecção bacteriana aguda nas articulações
 - b) Anticorpos para antígenos antinucleares
@@ -15021,7 +15335,10 @@ O Sr. Hinsley é um homem de 72 anos com apenas um histórico de hipertensão em
 
 **Gabarito:** E
 
-**Comentário:** A micrografia ilustra cristais de urato monossódico extracelulares e intracelulares com cristais em forma de agulha e haste (Figura VIII-82B). Estes cristais são cristais birrefringentes fortemente negativos sob microscopia de luz polarizada compensada. Isso é gota. A maioria dos pacientes com gota são superprodutores de ácido úrico. A degeneração da cartilagem hialina é típica da osteoartrite, que geralmente tem um aspirado sinovial brando. Anticorpos a anticorpos antinucleares são típicos de lúpus, raros em um homem idoso, e não associados a líquido cristalino. A infecção da articulação bacteriana teria um fluido sinovial purulento com neutrófilos proeminentes. O aumento da produção de pirofosfato inorgânico é uma causa da doença de deposição de pirofosfato de cálcio (CPPD; pseudogota), outra artropatia cristalina. Cristais CPPD são mostrados abaixo. *[Figura VIII-82B no PDF original, p. 596 do arquivo]*
+**Comentário:** A micrografia ilustra cristais de urato monossódico extracelulares e intracelulares com cristais em forma de agulha e haste (Figura VIII-82B). Estes cristais são cristais birrefringentes fortemente negativos sob microscopia de luz polarizada compensada. Isso é gota. A maioria dos pacientes com gota são superprodutores de ácido úrico. A degeneração da cartilagem hialina é típica da osteoartrite, que geralmente tem um aspirado sinovial brando. Anticorpos a anticorpos antinucleares são típicos de lúpus, raros em um homem idoso, e não associados a líquido cristalino. A infecção da articulação bacteriana teria um fluido sinovial purulento com neutrófilos proeminentes. O aumento da produção de pirofosfato inorgânico é uma causa da doença de deposição de pirofosfato de cálcio (CPPD; pseudogota), outra artropatia cristalina. Cristais CPPD são mostrados abaixo.
+
+![Figura VIII-82B](figs/harrison/secaoVIII_q082_exp_a.jpg)
+*Figura da página 597 do PDF original (figura do comentário)*
 
 ### Questão 83 (Harrison Autoavaliação 20ª ed. – Seção VIII, questão VIII-83 – Cap. 365)
 
@@ -15097,7 +15414,8 @@ Qual das seguintes condições é a causa mais frequente de doença articular ne
 
 Um homem de 42 anos tem a descoberta vista na Figura VIII-88 em um exame físico. Todas as seguintes condições estão associadas a este achado EXCETO:
 
-*(Figura no PDF original, p. 565 do arquivo)*
+![Figura VIII-88](figs/harrison/secaoVIII_q088_a.jpg)
+*Figura da página 565 do PDF original*
 
 - a) Doença pulmonar obstrutiva crônica
 - b) Doença cardíaca congênita cianótica
@@ -15224,7 +15542,10 @@ Produção de qual dos seguintes hormônios seria mais prejudicada por lesões q
 
 **Gabarito:** C
 
-**Comentário:** A glândula pituitária pesa ~600 mg e está localizada dentro da ventral sela túrcica para o diafragma sela; consiste em anatomicamente e funcionalmente distintos lobos anteriores e posteriores. A sela óssea é contígua a estruturas vasculares e neurológicas, incluindo os seios cavernosos, nervos cranianos e quiasma óptico (Figura IX-1). Assim, a expansão dos processos patológicos intrasselares pode ter efeitos significativos de massa central, além do impacto endocrinológico. A hipófise posterior é fornecida pelas artérias hipofisárias inferiores. Em contraste com a hipófise anterior, o lobo posterior é diretamente inervado por neurônios hipotalâmicos (tratos nervosos supra-ópticos e tubero-hipofiseais) através do caule pituitário. Assim, a produção pituitária posterior de vasopressina (hormônio antidiurético) e oxitocina é particularmente sensível a danos neuronais por lesões que afetam o talo pituitário ou hipotálamo. *[Figura IX-1 no PDF original, p. 620 do arquivo]*
+**Comentário:** A glândula pituitária pesa ~600 mg e está localizada dentro da ventral sela túrcica para o diafragma sela; consiste em anatomicamente e funcionalmente distintos lobos anteriores e posteriores. A sela óssea é contígua a estruturas vasculares e neurológicas, incluindo os seios cavernosos, nervos cranianos e quiasma óptico (Figura IX-1). Assim, a expansão dos processos patológicos intrasselares pode ter efeitos significativos de massa central, além do impacto endocrinológico. A hipófise posterior é fornecida pelas artérias hipofisárias inferiores. Em contraste com a hipófise anterior, o lobo posterior é diretamente inervado por neurônios hipotalâmicos (tratos nervosos supra-ópticos e tubero-hipofiseais) através do caule pituitário. Assim, a produção pituitária posterior de vasopressina (hormônio antidiurético) e oxitocina é particularmente sensível a danos neuronais por lesões que afetam o talo pituitário ou hipotálamo.
+
+![Figura IX-1](figs/harrison/secaoIX_q001_exp_a.jpg)
+*Figura da página 620 do PDF original (figura do comentário)*
 
 ### Questão 2 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-2 – Cap. 371)
 
@@ -15491,6 +15812,9 @@ Uma mulher de 45 anos, previamente saudável, se apresenta na clínica relatando
 
 **Comentário:** O paciente tem uma história clássica de tireoidite subaguda na fase tireotóxica. Muitos vírus foram implicados, incluindo caxumba, coxsackie, gripe, adenovírus e ecovírus, mas as tentativas de identificar o vírus em um paciente individual são muitas vezes mal sucedidas e não influenciam o manejo. O diagnóstico de tireoidite subaguda é muitas vezes ignorado porque os sintomas podem imitar a faringite. A incidência máxima ocorre entre 30 e 50 anos, e as mulheres são afetadas três vezes mais frequentemente do que os homens. O paciente geralmente apresenta uma tireóide dolorosa e aumentada, às vezes acompanhada de febre. Pode haver características de tireotoxicose ou hipotireoidismo, dependendo da fase da doença. O mal-estar e os sintomas de uma infecção do trato respiratório superior podem preceder as características relacionadas à tireoide por várias semanas. Em outros pacientes, o início é agudo, grave e sem antecedente óbvio. O paciente normalmente se queixa de uma dor de garganta, e o exame revela um pequeno bócio que é primorosamente macio. A dor é muitas vezes referida à mandíbula ou orelha. A resolução completa é o resultado usual, mas hipotireoidismo permanente de início tardio ocorre em 15% dos casos, particularmente naqueles com autoimunidade coincidente da tireoide. Um curso prolongado ao longo de muitos meses, com uma ou mais recaídas, ocorre em uma pequena porcentagem de pacientes. Como descrito na Figura IX-20, os testes de função tireoidiana evoluem caracteristicamente através de três fases distintas ao longo de cerca de 6 meses: (1) fase tireotóxica, (2) fase hipotireoidiana e (3) fase de recuperação. Na fase tireotóxica, os níveis de T4 e T3 são aumentados, refletindo sua descarga das células da tireoide danificadas, e o hormônio estimulante da tireoide é suprimido. A relação T4/T3 é maior do que na doença de Graves ou na autonomia da tireoide, na qual o T3 é muitas vezes desproporcionalmente aumentado. O diagnóstico é confirmado por uma alta taxa de sedimentação de eritrócitos e baixa absorção de radioiodo (<5%) ou pertecnetato de 99mTc (em comparação com a concentração de pertecnetato da glândula salivar). A contagem de leucócitos pode ser aumentada, e os anticorpos da tireoide são negativos. Se o diagnóstico estiver em dúvida, a biópsia por aspiração de agulha fina pode ser útil, particularmente para distinguir o envolvimento unilateral do sangramento em um cisto ou neoplasia.
 
+![Figura IX-20](figs/harrison/secaoIX_q020_exp_a.jpg)
+*Figura da página 627 do PDF original (figura do comentário)*
+
 ### Questão 21 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-21 – Cap. 377)
 
 Uma mulher de 29 anos é avaliada por ansiedade, palpitações e diarreia e tem doença de Graves. Antes que ela comece a terapia para sua condição de tireóide, ela tem um episódio de dor aguda no peito e se apresenta para o pronto-socorro. Embora um angiograma de tomografia computadorizada seja ordenado, o radiologista liga para notificar o médico que isso é potencialmente perigoso. Qual das seguintes explica melhor a preocupação do radiologista?
@@ -15516,7 +15840,10 @@ Uma mulher de 65 anos se apresenta na clínica para seu exame de bem-estar. Ela 
 
 **Gabarito:** A
 
-**Comentário:** Uma abordagem para a avaliação de um nódulo solitário é delineada na Figura IX-22. A maioria dos pacientes com nódulos tireoidianos tem testes de função tireoidiana normais. *[Figura IX-22 no PDF original, p. 627 do arquivo]* No entanto, a função da tireoide deve ser avaliada medindo um nível de hormônio estimulante da tireoide (TSH), que pode ser suprimido por um ou mais nódulos que funcionam de forma autônoma. Se o TSH for suprimido, uma varredura de radionuclídeo é indicada para determinar se o nódulo identificado é "quente", já que lesões com aumento da captação quase nunca são malignas e a aspiração por agulha fina (FNA) é desnecessária. Caso contrário, o próximo passo na avaliação é a realização de um ultrassom da tireoide por três razões. (1) O ultrassom confirmará se o nódulo palpável é de fato um nódulo. Cerca de 15% dos nódulos "palpáveis" não são confirmados na imagem; portanto, nenhuma avaliação adicional é necessária. (2) O ultrassom avaliará se há nódulos não palpáveis adicionais para os quais o FNA pode ser recomendado com base em recursos de imagem e tamanho. (3) O ultrassom caracterizará o padrão de imagem do nódulo, que, combinado com o tamanho do nódulo, facilita a tomada de decisão sobre o FNA. Numerosos estudos demonstraram estimativas consistentes de risco para câncer de tireoide com base em certos padrões ultrassonográficos. Por exemplo, um nódulo espongiforme tem uma chance <3% de câncer e observação em vez de FNA é razoável, enquanto 10–20% de nódulos hipoecoicos sólidos com bordas lisas são malignos e FNA é recomendado em um corte de tamanho de 1 cm. Diretrizes baseadas em evidências da American Thyroid Association (ATA) e da American Association of Clinical Endocrinologists fornecem recomendações para o FNA do nódulo com base em padrões ultrassonográficos e cortes de tamanho, com cortes de tamanho mais baixos para nódulos com padrões de ultrassom mais suspeitos. Dado o que se sabe sobre a prevalência e comportamento geralmente indolente de pequenos cânceres de tireoide <1 cm, as diretrizes da ATA 2015 não recomendam a ANF para nenhum nódulo <1 cm, a menos que os linfonodos cervicais metastáticos estejam presentes.
+**Comentário:** Uma abordagem para a avaliação de um nódulo solitário é delineada na Figura IX-22. A maioria dos pacientes com nódulos tireoidianos tem testes de função tireoidiana normais. No entanto, a função da tireoide deve ser avaliada medindo um nível de hormônio estimulante da tireoide (TSH), que pode ser suprimido por um ou mais nódulos que funcionam de forma autônoma. Se o TSH for suprimido, uma varredura de radionuclídeo é indicada para determinar se o nódulo identificado é "quente", já que lesões com aumento da captação quase nunca são malignas e a aspiração por agulha fina (FNA) é desnecessária. Caso contrário, o próximo passo na avaliação é a realização de um ultrassom da tireoide por três razões. (1) O ultrassom confirmará se o nódulo palpável é de fato um nódulo. Cerca de 15% dos nódulos "palpáveis" não são confirmados na imagem; portanto, nenhuma avaliação adicional é necessária. (2) O ultrassom avaliará se há nódulos não palpáveis adicionais para os quais o FNA pode ser recomendado com base em recursos de imagem e tamanho. (3) O ultrassom caracterizará o padrão de imagem do nódulo, que, combinado com o tamanho do nódulo, facilita a tomada de decisão sobre o FNA. Numerosos estudos demonstraram estimativas consistentes de risco para câncer de tireoide com base em certos padrões ultrassonográficos. Por exemplo, um nódulo espongiforme tem uma chance <3% de câncer e observação em vez de FNA é razoável, enquanto 10–20% de nódulos hipoecoicos sólidos com bordas lisas são malignos e FNA é recomendado em um corte de tamanho de 1 cm. Diretrizes baseadas em evidências da American Thyroid Association (ATA) e da American Association of Clinical Endocrinologists fornecem recomendações para o FNA do nódulo com base em padrões ultrassonográficos e cortes de tamanho, com cortes de tamanho mais baixos para nódulos com padrões de ultrassom mais suspeitos. Dado o que se sabe sobre a prevalência e comportamento geralmente indolente de pequenos cânceres de tireoide <1 cm, as diretrizes da ATA 2015 não recomendam a ANF para nenhum nódulo <1 cm, a menos que os linfonodos cervicais metastáticos estejam presentes.
+
+![Figura IX-22](figs/harrison/secaoIX_q022_exp_a.jpg)
+*Figura da página 627 do PDF original (figura do comentário)*
 
 ### Questão 23 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-23 – Cap. 379)
 
@@ -15544,7 +15871,10 @@ Um homem de 36 anos se apresenta à clínica relatando inchaço no tornozelo. Ao
 
 **Gabarito:** C
 
-**Comentário:** A idade precoce de hipertensão e hipocalemia sugere excesso de mineralocorticóides. A triagem diagnóstica para o excesso de mineralocorticoides não é atualmente recomendada para todos os pacientes com hipertensão, mas deve ser restrita àqueles que apresentam hipertensão associada à resistência a medicamentos, hipocalemia, massa adrenal ou início da doença antes dos 40 anos de idade (Figura IX-24). O teste de triagem aceito é a medição simultânea de renina plasmática e aldosterona com cálculo subsequente ALGORITM PARA A GESTO DE PACIENTES COM EXCESSO MINERALOCRICO *[Figura IX-24 no PDF original, p. 629 do arquivo]* da relação aldosterona-renina (ARR); o potássio sérico precisa ser normalizado antes do teste. A triagem de ARR é positiva se a proporção for > 750 pmol/L por ng/mL por hora, com um normal simultaneamente alto ou aldosterona aumentada. A TC das supra-renais é recomendada se a ARR for elevada, não antes do teste. Não há sinais de síndrome de Cushing ou insuficiência adrenal para sugerir o teste dos níveis de cortisol na frente. Não há sinais neste paciente de feocromocitoma ou hipertireoidismo para indicar testes de hormônio estimulante da tireoide ou metanefrinas.
+**Comentário:** A idade precoce de hipertensão e hipocalemia sugere excesso de mineralocorticóides. A triagem diagnóstica para o excesso de mineralocorticoides não é atualmente recomendada para todos os pacientes com hipertensão, mas deve ser restrita àqueles que apresentam hipertensão associada à resistência a medicamentos, hipocalemia, massa adrenal ou início da doença antes dos 40 anos de idade (Figura IX-24). O teste de triagem aceito é a medição simultânea de renina plasmática e aldosterona com cálculo subsequente ALGORITM PARA A GESTO DE PACIENTES COM EXCESSO MINERALOCRICO da relação aldosterona-renina (ARR); o potássio sérico precisa ser normalizado antes do teste. A triagem de ARR é positiva se a proporção for > 750 pmol/L por ng/mL por hora, com um normal simultaneamente alto ou aldosterona aumentada. A TC das supra-renais é recomendada se a ARR for elevada, não antes do teste. Não há sinais de síndrome de Cushing ou insuficiência adrenal para sugerir o teste dos níveis de cortisol na frente. Não há sinais neste paciente de feocromocitoma ou hipertireoidismo para indicar testes de hormônio estimulante da tireoide ou metanefrinas.
+
+![Figura IX-24](figs/harrison/secaoIX_q024_exp_a.jpg)
+*Figura da página 629 do PDF original (figura do comentário)*
 
 ### Questão 25 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-25 – Cap. 379)
 
@@ -15563,8 +15893,6 @@ Um paciente tem neurocirurgia para um tumor pituitário que requer ressecção d
 
 Qual das seguintes é a causa mais comum da síndrome de Cushing?
 
-*(Figura no PDF original, p. 606 do arquivo)*
-
 - a) Adenoma pituitário produtor de hormônios adrenocorticotrópicos (ACTH)
 - b) Adenoma adrenocortical
 - c) Carcinoma adrenocortical
@@ -15579,7 +15907,8 @@ Qual das seguintes é a causa mais comum da síndrome de Cushing?
 
 Um homem idoso é internado no hospital depois de um acidente de carro. Seu histórico médico é desconhecido, e na apresentação, ele é obtuso e não pode fornecer nenhuma história. A tomografia computadorizada revela uma laceração esplênica, e ele é levado para a sala de cirurgia para esplenectomia, que continua sem complicações. Após a conclusão da operação, todo o sangramento parou, e ele retorna para a unidade de terapia intensiva. No entanto, ele permanece profundamente hipotensão com uma pressão arterial de 70/50, com um aumento apenas para 82/52 após um bolus de 2 L de soro fisiológico IV normal. Ele é febril com uma contagem normal de leucócitos. Repetir tomografia computadorizada do peito, abdômen e pélvis não mostra hemorragia. Pressão venosa jugular não é visível acima da clavícula. Ele é obeso com um rosto redondo e você nota anormalidades (Figura IX-27) em seu exame de pele. Qual dos seguintes é o próximo passo mais apropriado?
 
-*(Figura no PDF original, p. 606 do arquivo)*
+![Figura IX-27](figs/harrison/secaoIX_q027_a.jpg)
+*Figura da página 606 do PDF original*
 
 - a) Administrar hidrocortisona 100 mg IV
 - b) Administrar vancomicina e piperacilina/tazobactam
@@ -15798,7 +16127,10 @@ No ciclo menstrual, qual dos seguintes hormônios é secretada pré-ovulação c
 
 **Gabarito:** D
 
-**Comentário:** Durante a maior parte do ciclo ovulatório, o sistema reprodutivo funciona em um modo clássico de feedback negativo endócrino. O estradiol e a progesterona inibem a secreção do hormônio liberador de gonadotrofinas (GnRH), agindo através da kisspeptina e dinorfina nos neurônios KNDy, e as inibições atuam na hipófise seletivamente - ++ - *[Figura IX-42 no PDF original, p. 635 do arquivo]* inibir a síntese e secreção do hormônio folículo-estimulante (FSH) (Figura IX-42). Estradiol também contribui para o feedback negativo na hipófise com um efeito que é maior para FSH do que hormônio luteinizante (LH). Esse controle de feedback negativo da FSH é fundamental para o desenvolvimento do único oócito maduro que caracteriza a função reprodutiva normal em mulheres. Além desses controles de feedback negativo, o ciclo menstrual é exclusivamente dependente de feedback positivo induzido por estrogênio para produzir um surto de LH que é essencial para a ovulação de um folículo maduro. O feedback negativo de estrogênio em mulheres ocorre principalmente no hipotálamo com uma pequena contribuição pituitária, enquanto o feedback positivo de estrogênio ocorre na hipófise em mulheres com upregulation da sinalização GnRH. Nas mulheres, a secreção hipotalâmica de GnRH desempenha um papel permissivo na geração do surto pré-ovulatório de gonadotrofina, um mecanismo que difere significativamente daquele em roedores e outras espécies que dependem de derivações sazonais e circadianas, em que uma onda de GnRH também ocorre.
+**Comentário:** Durante a maior parte do ciclo ovulatório, o sistema reprodutivo funciona em um modo clássico de feedback negativo endócrino. O estradiol e a progesterona inibem a secreção do hormônio liberador de gonadotrofinas (GnRH), agindo através da kisspeptina e dinorfina nos neurônios KNDy, e as inibições atuam na hipófise seletivamente - ++ - inibir a síntese e secreção do hormônio folículo-estimulante (FSH) (Figura IX-42). Estradiol também contribui para o feedback negativo na hipófise com um efeito que é maior para FSH do que hormônio luteinizante (LH). Esse controle de feedback negativo da FSH é fundamental para o desenvolvimento do único oócito maduro que caracteriza a função reprodutiva normal em mulheres. Além desses controles de feedback negativo, o ciclo menstrual é exclusivamente dependente de feedback positivo induzido por estrogênio para produzir um surto de LH que é essencial para a ovulação de um folículo maduro. O feedback negativo de estrogênio em mulheres ocorre principalmente no hipotálamo com uma pequena contribuição pituitária, enquanto o feedback positivo de estrogênio ocorre na hipófise em mulheres com upregulation da sinalização GnRH. Nas mulheres, a secreção hipotalâmica de GnRH desempenha um papel permissivo na geração do surto pré-ovulatório de gonadotrofina, um mecanismo que difere significativamente daquele em roedores e outras espécies que dependem de derivações sazonais e circadianas, em que uma onda de GnRH também ocorre.
+
+![Figura IX-42](figs/harrison/secaoIX_q042_exp_a.jpg)
+*Figura da página 635 do PDF original (figura do comentário)*
 
 ### Questão 43 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-43 – Cap. 385)
 
@@ -15840,7 +16172,10 @@ Uma mulher de 28 anos procura avaliação para amenorreia secundária. Ela tinha
 
 **Gabarito:** B
 
-**Comentário:** O primeiro passo na avaliação da amenorreia é a avaliação do útero e do trato de saída. Se normal, a avaliação subsequente deve incluir a exclusão da gravidez seguida pela medição de andrógenos (testosterona e sulfato de dehidroepiandrosterona), hormônio folículo-estimulante (FSH) e prolactina. Como mostrado na Figura IX-45, este paciente tem achados consistentes com um tumor neuroendócrino e deve receber uma ressonância magnética. Síndrome de resistência androgênica requer gonadectomia porque há risco de gonadoblastoma nas gônadas disgenéticas. Se isso deve ser realizado na primeira infância ou após a conclusão do desenvolvimento da mama é controverso. AMENORRHEA/OLIGOMENORRHEA + - *[Figura IX-45 no PDF original, p. 636 do arquivo]*
+**Comentário:** O primeiro passo na avaliação da amenorreia é a avaliação do útero e do trato de saída. Se normal, a avaliação subsequente deve incluir a exclusão da gravidez seguida pela medição de andrógenos (testosterona e sulfato de dehidroepiandrosterona), hormônio folículo-estimulante (FSH) e prolactina. Como mostrado na Figura IX-45, este paciente tem achados consistentes com um tumor neuroendócrino e deve receber uma ressonância magnética. Síndrome de resistência androgênica requer gonadectomia porque há risco de gonadoblastoma nas gônadas disgenéticas. Se isso deve ser realizado na primeira infância ou após a conclusão do desenvolvimento da mama é controverso. AMENORRHEA/OLIGOMENORRHEA + -
+
+![Figura IX-45](figs/harrison/secaoIX_q045_exp_a.jpg)
+*Figura da página 637 do PDF original (figura do comentário)*
 
 ### Questão 46 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-46 – Cap. 386)
 
@@ -15882,7 +16217,10 @@ Uma mulher branca de 19 anos se queixa de piorar o excesso de cabelo e está pre
 
 **Gabarito:** D
 
-**Comentário:** O hirsutismo, que é definido como crescimento excessivo de cabelo masculino dependente de andrógenos, afeta aproximadamente 10% das mulheres. O hirsutismo é mais frequentemente idiopático ou a consequência do excesso de andrógeno associado à síndrome do ovário policístico. Menos frequentemente, pode resultar de superprodução androgênica adrenal como ocorre na hiperplasia adrenal congênita não clássica. Elementos históricos relevantes para a avaliação do hirsutismo incluem a idade no início e a taxa de progressão do crescimento do cabelo e sintomas ou sinais associados (por exemplo, acne). Dependendo da causa, o crescimento excessivo do cabelo geralmente é observado pela primeira vez durante a segunda e terceira décadas de vida. O crescimento é geralmente lento, mas progressivo. O desenvolvimento repentino e a rápida progressão do hirsutismo sugerem a possibilidade de uma neoplasia secretadora de andrógenos, caso em que a virilização também pode estar presente. O exame físico deve incluir a medição da altura e peso e o cálculo do índice de massa corporal (IMC). Um IMC > 30 kg / m2 é frequentemente visto em associação com o hirsutismo, provavelmente o resultado do aumento da conversão de precursores de andrógenos em testosterona. *[Figura IX-48 no PDF original, p. 638 do arquivo]* A notação deve ser feita de pressão arterial, porque as causas adrenais podem estar associadas à hipertensão. Sinais cutâneos às vezes associados ao excesso de andrógenos e resistência à insulina incluem acantose nigricans e marcas na pele. Uma avaliação clínica objetiva da distribuição e quantidade do cabelo é central para a avaliação em qualquer mulher com hirsutismo. Esta avaliação permite a distinção entre hirsutismo e hipertricose e fornece um ponto de referência para avaliar a resposta ao tratamento. Um método simples e comumente usado para avaliar o crescimento do cabelo é a escala modificada de Ferriman e Gallwey, em que cada um dos nove locais sensíveis a andrógenos é classificado de 0 a 4 (Figura IX-48). Aproximadamente 95% das mulheres brancas têm uma pontuação abaixo de 8 nesta escala; Assim, é normal que a maioria das mulheres tenha algum crescimento de cabelo em sites sensíveis a andrógenos. Pontuações acima de 8 sugerem crescimento excessivo de cabelo mediado por andrógenos, uma descoberta que deve ser avaliada ainda mais por meio de avaliação hormonal. Em grupos raciais / étnicos que são menos propensos a manifestar hirsutismo (por exemplo, mulheres asiáticas), evidências cutâneas adicionais de excesso de andrógeno devem ser buscadas, incluindo acne pustulosa e queda de cabelo no couro cabeludo.
+**Comentário:** O hirsutismo, que é definido como crescimento excessivo de cabelo masculino dependente de andrógenos, afeta aproximadamente 10% das mulheres. O hirsutismo é mais frequentemente idiopático ou a consequência do excesso de andrógeno associado à síndrome do ovário policístico. Menos frequentemente, pode resultar de superprodução androgênica adrenal como ocorre na hiperplasia adrenal congênita não clássica. Elementos históricos relevantes para a avaliação do hirsutismo incluem a idade no início e a taxa de progressão do crescimento do cabelo e sintomas ou sinais associados (por exemplo, acne). Dependendo da causa, o crescimento excessivo do cabelo geralmente é observado pela primeira vez durante a segunda e terceira décadas de vida. O crescimento é geralmente lento, mas progressivo. O desenvolvimento repentino e a rápida progressão do hirsutismo sugerem a possibilidade de uma neoplasia secretadora de andrógenos, caso em que a virilização também pode estar presente. O exame físico deve incluir a medição da altura e peso e o cálculo do índice de massa corporal (IMC). Um IMC > 30 kg / m2 é frequentemente visto em associação com o hirsutismo, provavelmente o resultado do aumento da conversão de precursores de andrógenos em testosterona. A notação deve ser feita de pressão arterial, porque as causas adrenais podem estar associadas à hipertensão. Sinais cutâneos às vezes associados ao excesso de andrógenos e resistência à insulina incluem acantose nigricans e marcas na pele. Uma avaliação clínica objetiva da distribuição e quantidade do cabelo é central para a avaliação em qualquer mulher com hirsutismo. Esta avaliação permite a distinção entre hirsutismo e hipertricose e fornece um ponto de referência para avaliar a resposta ao tratamento. Um método simples e comumente usado para avaliar o crescimento do cabelo é a escala modificada de Ferriman e Gallwey, em que cada um dos nove locais sensíveis a andrógenos é classificado de 0 a 4 (Figura IX-48). Aproximadamente 95% das mulheres brancas têm uma pontuação abaixo de 8 nesta escala; Assim, é normal que a maioria das mulheres tenha algum crescimento de cabelo em sites sensíveis a andrógenos. Pontuações acima de 8 sugerem crescimento excessivo de cabelo mediado por andrógenos, uma descoberta que deve ser avaliada ainda mais por meio de avaliação hormonal. Em grupos raciais / étnicos que são menos propensos a manifestar hirsutismo (por exemplo, mulheres asiáticas), evidências cutâneas adicionais de excesso de andrógeno devem ser buscadas, incluindo acne pustulosa e queda de cabelo no couro cabeludo.
+
+![Figura IX-48](figs/harrison/secaoIX_q048_exp_a.jpg)
+*Figura da página 639 do PDF original (figura do comentário)*
 
 ### Questão 49 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-49 – Cap. 388)
 
@@ -15896,7 +16234,10 @@ Quais das seguintes são as principais alterações hormonais que sinalizam a me
 
 **Gabarito:** C
 
-**Comentário:** A massa ovariana e a fertilidade diminuem acentuadamente após os 35 anos e ainda mais precipitadamente durante a perimenopausa; o esgotamento dos folículos primários, um processo que começa antes do nascimento, ocorre de forma constante até a menopausa. Na perimenopausa, os intervalos intermenstruais encurtam significativamente (normalmente em 3 dias) como resultado de uma fase folicular acelerada. Os níveis de hormônio folículo-estimulante (FSH) aumentam devido à foliculogênese alterada e redução da secreção de inibições. Em contraste com o FSH consistentemente alto e baixos níveis de estradiol vistos na menopausa, a perimenopausa é caracterizada por níveis hormonais "irregularmente irregulares". A propensão para ciclos anovulatórios pode produzir um ambiente hiperestrogênico e hipoprogestagênico que pode explicar o aumento da incidência de hiperplasia ou carcinoma endometrial, pólipos uterinos e leiomioma observados em mulheres em idade perimenopausa. Os níveis séricos médios de hormônios ovarianos e hipofisários selecionados durante a transição da menopausa são mostrados na Figura IX-49. Com a transição para a menopausa, os níveis de estradiol caem acentuadamente, enquanto os níveis de estrona são relativamente preservados, um padrão que reflete a aromatização periférica de andrógenos adrenais e ovarianos. Os níveis de FSH aumentam mais do que os de hormônio luteinizante, presumivelmente por causa da perda de inibina, bem como o feedback de estrogênio. *[Figura IX-49 no PDF original, p. 640 do arquivo]*
+**Comentário:** A massa ovariana e a fertilidade diminuem acentuadamente após os 35 anos e ainda mais precipitadamente durante a perimenopausa; o esgotamento dos folículos primários, um processo que começa antes do nascimento, ocorre de forma constante até a menopausa. Na perimenopausa, os intervalos intermenstruais encurtam significativamente (normalmente em 3 dias) como resultado de uma fase folicular acelerada. Os níveis de hormônio folículo-estimulante (FSH) aumentam devido à foliculogênese alterada e redução da secreção de inibições. Em contraste com o FSH consistentemente alto e baixos níveis de estradiol vistos na menopausa, a perimenopausa é caracterizada por níveis hormonais "irregularmente irregulares". A propensão para ciclos anovulatórios pode produzir um ambiente hiperestrogênico e hipoprogestagênico que pode explicar o aumento da incidência de hiperplasia ou carcinoma endometrial, pólipos uterinos e leiomioma observados em mulheres em idade perimenopausa. Os níveis séricos médios de hormônios ovarianos e hipofisários selecionados durante a transição da menopausa são mostrados na Figura IX-49. Com a transição para a menopausa, os níveis de estradiol caem acentuadamente, enquanto os níveis de estrona são relativamente preservados, um padrão que reflete a aromatização periférica de andrógenos adrenais e ovarianos. Os níveis de FSH aumentam mais do que os de hormônio luteinizante, presumivelmente por causa da perda de inibina, bem como o feedback de estrogênio.
+
+![Figura IX-49](figs/harrison/secaoIX_q049_exp_a.jpg)
+*Figura da página 640 do PDF original (figura do comentário)*
 
 ### Questão 50 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-50 – Cap. 388)
 
@@ -16021,7 +16362,10 @@ Qual das seguintes causas é mais comum de morte para mulheres do que para homen
 
 **Gabarito:** A
 
-**Comentário:** As principais causas de morte são as mesmas em homens e mulheres: (1) doenças cardíacas e (2) câncer (Figura IX-58). A principal causa de morte por câncer, câncer de pulmão, é a mesma em ambos os sexos. O câncer de mama é a segunda principal causa de morte por câncer em mulheres, mas causa cerca de 60% menos mortes do que o câncer de pulmão. Homens são mais propensos do que mulheres a morrer de suicídio e acidentes. Por exemplo, acidentes são a terceira principal causa de morte em homens, mas a sexta principal causa de morte em mulheres. Acidente vascular cerebral, doença respiratória crônica e doença de Alzheimer causam uma porcentagem maior de mortes em mulheres do que em homens. O suicídio está entre as 10 principais causas de morte em homens, mas não em mulheres. *[Figura IX-58 no PDF original, p. 645 do arquivo]*
+**Comentário:** As principais causas de morte são as mesmas em homens e mulheres: (1) doenças cardíacas e (2) câncer (Figura IX-58). A principal causa de morte por câncer, câncer de pulmão, é a mesma em ambos os sexos. O câncer de mama é a segunda principal causa de morte por câncer em mulheres, mas causa cerca de 60% menos mortes do que o câncer de pulmão. Homens são mais propensos do que mulheres a morrer de suicídio e acidentes. Por exemplo, acidentes são a terceira principal causa de morte em homens, mas a sexta principal causa de morte em mulheres. Acidente vascular cerebral, doença respiratória crônica e doença de Alzheimer causam uma porcentagem maior de mortes em mulheres do que em homens. O suicídio está entre as 10 principais causas de morte em homens, mas não em mulheres.
+
+![Figura IX-58](figs/harrison/secaoIX_q058_exp_a.jpg)
+*Figura da página 645 do PDF original (figura do comentário)*
 
 ### Questão 59 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-59 – Cap. 391)
 
@@ -16347,7 +16691,8 @@ Qual das seguintes complicações do diabetes mellitus é devido à doença micr
 
 Um homem de 55 anos com diabetes mellitus tipo 2 de longa data passa por um exame oftalmológico para mudanças visuais. Qual dos seguintes é visto em seu exame de fundo (Figura IX-82)?
 
-*(Figura no PDF original, p. 614 do arquivo)*
+![Figura IX-82](figs/harrison/secaoIX_q082_a.jpg)
+*Figura da página 614 do PDF original*
 
 - a) Arrombamento arteriovenosa
 - b) Microaneurismas
@@ -16511,7 +16856,10 @@ Qual das seguintes moléculas ativa diretamente os progenitores de osteoclastos 
 
 **Gabarito:** D
 
-**Comentário:** A reabsorção do osso é realizada principalmente por osteoclastos, células multinucleadas que são formadas pela fusão de células derivadas do precursor comum de macrófagos e osteoclastos (Figura IX-93). Assim, essas células derivam da linhagem hematopoiética, bem diferente das células mesenquimais que se tornam osteoblastos. Vários fatores que regulam o desenvolvimento de osteoclastos foram identificados. O ligante RANK, um membro da família do fator de necrose tumoral, é expresso na superfície de osteocitos, osteoblastos e fibroblastos estromais. Em um processo envolvendo interações celulares, o ligante RANK se liga ao receptor RANK em progenitores de osteoclastos, estimulando a diferenciação e ativação de osteoclastos. Denosumab é um anticorpo monoclonal que ataca RANK. *[Figura IX-93 no PDF original, p. 662 do arquivo]* -Ligante. Osteoblastos sintetizam e secretam a matriz orgânica e regulam sua mineralização. São derivados de células de origem mesenquimal. Osteócitos regulam os osteoblastos em parte secretando um potente inibidor da sinalização Wnt chamado esclerostina. Numerosos outros fatores reguladores do crescimento afetam a função dos osteoblastos, incluindo os três betas do fator de crescimento transformador intimamente relacionados, fatores de crescimento de fibroblastos 2 e 18, fator de crescimento derivado de plaquetas e fatores de crescimento semelhantes à insulina 1 e 2.
+**Comentário:** A reabsorção do osso é realizada principalmente por osteoclastos, células multinucleadas que são formadas pela fusão de células derivadas do precursor comum de macrófagos e osteoclastos (Figura IX-93). Assim, essas células derivam da linhagem hematopoiética, bem diferente das células mesenquimais que se tornam osteoblastos. Vários fatores que regulam o desenvolvimento de osteoclastos foram identificados. O ligante RANK, um membro da família do fator de necrose tumoral, é expresso na superfície de osteocitos, osteoblastos e fibroblastos estromais. Em um processo envolvendo interações celulares, o ligante RANK se liga ao receptor RANK em progenitores de osteoclastos, estimulando a diferenciação e ativação de osteoclastos. Denosumab é um anticorpo monoclonal que ataca RANK. -Ligante. Osteoblastos sintetizam e secretam a matriz orgânica e regulam sua mineralização. São derivados de células de origem mesenquimal. Osteócitos regulam os osteoblastos em parte secretando um potente inibidor da sinalização Wnt chamado esclerostina. Numerosos outros fatores reguladores do crescimento afetam a função dos osteoblastos, incluindo os três betas do fator de crescimento transformador intimamente relacionados, fatores de crescimento de fibroblastos 2 e 18, fator de crescimento derivado de plaquetas e fatores de crescimento semelhantes à insulina 1 e 2.
+
+![Figura IX-93](figs/harrison/secaoIX_q093_exp_a.jpg)
+*Figura da página 662 do PDF original (figura do comentário)*
 
 ### Questão 94 (Harrison Autoavaliação 20ª ed. – Seção IX, questão IX-94 – Cap. 402)
 
@@ -16737,7 +17085,8 @@ IX-108. Ácido zoledrónico
 
 Um homem de 65 anos se apresenta à clínica com dor na virilha direita que piorou nos últimos 6 meses. Uma radiografia do quadril mostra o espessamento do padrão trabecular com espessamento cortical no fêmur (Figura IX-109). Qual das seguintes é a causa subjacente da dor do paciente?
 
-*(Figura no PDF original, p. 617 do arquivo)*
+![Figura IX-109](figs/harrison/secaoIX_q109_a.jpg)
+*Figura da página 617 do PDF original*
 
 - a) Necrose avascular
 - b) Fratura do colo do fêmur
@@ -16891,7 +17240,8 @@ Uma mulher de 20 anos é internada no hospital por dor abdominal intermitente. E
 
 Um homem de 39 anos vem à clínica reclamando de lesões cutâneas nas costas de suas mãos e braços que são dolorosas. Eles são muitas vezes precipitados pela luz do sol e curam com cicatrizes. Ele também percebe que muitas vezes ocorrem depois de beber muito álcool. Suas mãos e antebraços têm inúmeras cicatrizes hipopigmentadas que ele diz serem de episódios anteriores. A pele sobre as costas das mãos parece grossa e grossa. Caso contrário, sua revisão de sistemas e exame físico são normais. As lesões em suas mãos são mostradas na Figura IX-120. O teste confirma o diagnóstico suspeito. Qual dos seguintes tratamentos provavelmente levará a melhorias a longo prazo para este paciente?
 
-*(Figura no PDF original, p. 619 do arquivo)*
+![Figura IX-120](figs/harrison/secaoIX_q120_a.jpg)
+*Figura da página 619 do PDF original*
 
 - a) Evitação da exposição ao sol e hemina IV para tratamento de lesões agudas
 - b) Hidroxicloroquina 200 mg duas vezes ao dia
@@ -17086,7 +17436,10 @@ Um homem de 38 anos com histórico de transtorno convulsivo apresenta estado con
 
 **Gabarito:** C
 
-**Comentário:** Status epilepticus é uma emergência médica que pode resultar em graves distúrbios metabólicos, hipertermia, colapso cardiorrespiratório e lesão neuronal irreversível. Reconhecimento imediato e tratamento adequado são necessários para evitar sequelas a longo prazo desta lesão neuronal. Status epilepticus é definido como convulsões contínuas ou convulsões discretas repetitivas com consciência prejudicada no período interictal. Status epilepticus tem muitos subtipos com o subtipo mais comum levando à apresentação e admissão de cuidados críticos sendo status convulsivo generalizado epilepticus (GCSE). A duração da atividade convulsiva que leva a um diagnóstico de GCSE é tipicamente definida como 15-30 minutos, mas praticamente se a intervenção com medicação anticonvulsivante é necessária para interromper a atividade convulsiva, então deve-se estar preocupado com GCSE. Da mesma forma, se uma convulsão é de duração suficiente para causar consequência metabólica ou cardiorrespiratória significativa, GCSE deve ser considerada. Uma vez que o GCSE é diagnosticado, o tratamento inicial deve incluir suporte cardiopulmonar básico, incluindo a manutenção de uma via aérea apropriada, o estabelecimento de acesso venoso e a obtenção de amostras de análise laboratorial para identificar anormalidades laboratoriais contribuintes. É importante entender que a supressão da atividade convulsiva através do uso de agentes paralíticos não suprime a atividade epiléptica no sistema nervoso central nem previne lesões neuronais e morte contínuas. Assim, quando esses agentes são usados para intubação de sequência rápida, a equipe de tratamento também deve continuar o tratamento para GCSE através do uso apropriado de benzodiazepínicos IV inicialmente. *[Figura X-10 no PDF original, p. 694 do arquivo]* seguido por doses de carga de fenitoína IV ou fosfenitoína, ácido valpróico ou levetiracetam (Figura X-10). Em muitos casos, o monitoramento contínuo do eletroencefalograma pode ser necessário para determinar quando a atividade convulsiva cessou. Se a atividade convulsiva não romper com esses agentes, terapia adicional com propofol ou pentobarbital pode ser necessária. Em casos mais graves, anestésicos inalados podem ser necessários. Além disso, é importante tratar qualquer infecção subjacente ou transtornos metabólicos.
+**Comentário:** Status epilepticus é uma emergência médica que pode resultar em graves distúrbios metabólicos, hipertermia, colapso cardiorrespiratório e lesão neuronal irreversível. Reconhecimento imediato e tratamento adequado são necessários para evitar sequelas a longo prazo desta lesão neuronal. Status epilepticus é definido como convulsões contínuas ou convulsões discretas repetitivas com consciência prejudicada no período interictal. Status epilepticus tem muitos subtipos com o subtipo mais comum levando à apresentação e admissão de cuidados críticos sendo status convulsivo generalizado epilepticus (GCSE). A duração da atividade convulsiva que leva a um diagnóstico de GCSE é tipicamente definida como 15-30 minutos, mas praticamente se a intervenção com medicação anticonvulsivante é necessária para interromper a atividade convulsiva, então deve-se estar preocupado com GCSE. Da mesma forma, se uma convulsão é de duração suficiente para causar consequência metabólica ou cardiorrespiratória significativa, GCSE deve ser considerada. Uma vez que o GCSE é diagnosticado, o tratamento inicial deve incluir suporte cardiopulmonar básico, incluindo a manutenção de uma via aérea apropriada, o estabelecimento de acesso venoso e a obtenção de amostras de análise laboratorial para identificar anormalidades laboratoriais contribuintes. É importante entender que a supressão da atividade convulsiva através do uso de agentes paralíticos não suprime a atividade epiléptica no sistema nervoso central nem previne lesões neuronais e morte contínuas. Assim, quando esses agentes são usados para intubação de sequência rápida, a equipe de tratamento também deve continuar o tratamento para GCSE através do uso apropriado de benzodiazepínicos IV inicialmente. seguido por doses de carga de fenitoína IV ou fosfenitoína, ácido valpróico ou levetiracetam (Figura X-10). Em muitos casos, o monitoramento contínuo do eletroencefalograma pode ser necessário para determinar quando a atividade convulsiva cessou. Se a atividade convulsiva não romper com esses agentes, terapia adicional com propofol ou pentobarbital pode ser necessária. Em casos mais graves, anestésicos inalados podem ser necessários. Além disso, é importante tratar qualquer infecção subjacente ou transtornos metabólicos.
+
+![Figura X-10](figs/harrison/secaoX_q010_exp_a.jpg)
+*Figura da página 695 do PDF original (figura do comentário)*
 
 ### Questão 11 (Harrison Autoavaliação 20ª ed. – Seção X, questão X-11 – Cap. 418)
 
@@ -17143,6 +17496,9 @@ A sra. Weiwadell lhe apresenta no pronto-socorro com disartria aguda e confusão
 **Gabarito:** B
 
 **Comentário:** Uma vez que o diagnóstico clínico de acidente vascular cerebral é feito, um estudo de imagem cerebral é necessário para determinar se a causa do acidente vascular cerebral é isquemia ou hemorragia. A tomografia computadorizada do cérebro é a modalidade padrão de imagem para detectar a presença ou ausência de hemorragia intracraniana. Se o acidente vascular cerebral é isquêmico, a administração de ativador de plasminogênio tecidual recombinante ou trombectomia mecânica endovascular pode ser benéfica na restauração da perfusão cerebral (Figura X-14). A manejo médica para reduzir o risco de complicações torna-se a próxima prioridade, seguida por planos de prevenção secundária. Para acidente vascular cerebral isquêmico, várias estratégias podem reduzir o risco de acidente vascular cerebral subsequente em todos os pacientes, enquanto outras estratégias são eficazes para pacientes com causas específicas de acidente vascular cerebral, como embolia cardíaca e aterosclerose carotídea.
+
+![Figura X-14](figs/harrison/secaoX_q014_exp_a.jpg)
+*Figura da página 697 do PDF original (figura do comentário)*
 
 ### Questão 15 (Harrison Autoavaliação 20ª ed. – Seção X, questão X-15 – Cap. 419)
 
@@ -17901,6 +18257,9 @@ Uma mulher de 40 anos com 2 anos de história de miastenia gravis generalizada s
 **Gabarito:** E
 
 **Comentário:** Em pacientes com miastenia gravis generalizada (MG) que apresentam sintomas apesar da piridostigmina, a próxima consideração é a tomectomia (Figura X-68). Até recentemente, havia um debate sobre o papel da timoectomia em MG não-timomatosa, mas um recente grande ensaio internacional de timotomia transesternal estendida em anticorpos receptores de acetilcolina não-timomatosa - positivo, MG generalizado demonstrou que os participantes que foram submetidos à timotomia melhoraram a força e a função, exigiram menos prednisona e adições de agentes de segunda linha (por exemplo, azatiopririna), e, portanto, menor número de hospitalizações. Desconhece-se se a timectomia menos invasiva pode ser benéfica ou não. Além disso, pacientes com miastenia ocular, quinase-positiva específica do músculo e MG soronegativa foram excluídos do estudo; evidências retrospectivas e anedóticas sugerem que esses pacientes podem não se beneficiar da timectomia. A timectomia nunca deve ser realizada como um procedimento de emergência, mas somente quando o paciente estiver adequadamente preparado. Se necessário, o tratamento com IVIg ou plasmaferese pode ser usado antes da cirurgia para maximizar a força em pacientes fracos. Micofenolato, azatioprina, plasmaférese e IVIg todos têm eficácia na miastenia gravis e podem ser usados no futuro para este paciente.
+
+![Figura X-68](figs/harrison/secaoX_q068_exp_a.jpg)
+*Figura da página 719 do PDF original (figura do comentário)*
 
 ### Questão 69 (Harrison Autoavaliação 20ª ed. – Seção X, questão X-69 – Cap. 441)
 
