@@ -182,6 +182,11 @@ main {
 .card.info .bar > i, .row.info .bar > i { background: var(--info); }
 .card.logic .bar > i, .row.logic .bar > i { background: var(--logic); }
 .card.harrison .bar > i, .row.harrison .bar > i { background: var(--harrison); }
+.q-figure { margin: 0 0 14px; text-align: center; }
+.q-figure a { display: block; }
+.q-figure img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--line, rgba(128,128,128,.35)); }
+.q-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 0.85rem; }
+.comment .q-figure { margin-top: 12px; }
 .figure-note {
   margin: 0 0 12px;
   padding: 10px 12px;

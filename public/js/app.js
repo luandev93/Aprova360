@@ -444,6 +444,18 @@ function optionButton(question, alt, record) {
   </button>`;
 }
 
+function figuresHtml(figures) {
+  if (!figures || !figures.length) return "";
+  return figures
+    .map(
+      (fig) => `<figure class="q-figure">
+        <a href="${escapeHtml(fig.src)}" target="_blank" rel="noopener" aria-label="Abrir a figura em tamanho maior"><img src="${escapeHtml(fig.src)}" alt="${escapeHtml(fig.alt || "Figura")}" loading="lazy" decoding="async"></a>
+        ${fig.caption ? `<figcaption>${escapeHtml(fig.caption)}</figcaption>` : ""}
+      </figure>`
+    )
+    .join("");
+}
+
 function resultBlock(question, record) {
   if (!record || (!record.choice && !record.revealed)) {
     if (!question.scorable) {
@@ -458,7 +470,7 @@ function resultBlock(question, record) {
   return `<div class="result" aria-live="polite">
     <h2 tabindex="-1" id="result-title">${title}</h2>
     <div class="gab"><span class="eyebrow">Gabarito</span><br><b>${escapeHtml(question.gabaritoRaw || "—")}</b></div>
-    <div class="comment">${commentHtml(question.comment)}</div>
+    <div class="comment">${commentHtml(question.comment)}${figuresHtml(question.commentFigures)}</div>
     <div class="actions">
       <button type="button" class="text-btn" id="retry">Responder de novo</button>
     </div>
@@ -529,6 +541,7 @@ function renderQuiz(pack, route) {
       <h2 class="q-title" id="q-title" tabindex="-1">${escapeHtml(question.source || subject.name)}</h2>
       ${base}
       ${statement}
+      ${figuresHtml(question.figures)}
       ${question.figureNote ? `<p class="figure-note">${escapeHtml(question.figureNote)}</p>` : ""}
       <div class="options" role="group" aria-label="Alternativas">
         ${question.alternatives.map((alt) => optionButton(question, alt, record)).join("")}

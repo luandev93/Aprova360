@@ -34,6 +34,8 @@ FIGURE_RE = re.compile(
     r"^\*\((Figura no PDF original, p\. .+? do arquivo)\)\*\s*$",
     re.IGNORECASE,
 )
+FIG_IMG_RE = re.compile(r"^!\[([^\]]*)\]\((figs/[^)\s]+)\)\s*$")
+FIG_CAP_RE = re.compile(r"^\*(Figura da página \d+ do PDF original[^*]*)\*\s*$")
 TEXTO_RE = re.compile(
     r"^\*\(Texto-base:\s*o mesmo da Questão\s+(\d+)[^)]*\)\*\s*$",
     re.IGNORECASE,
@@ -311,6 +313,25 @@ def strip_ce_lines(statement: str) -> str:
     return "\n".join(kept).strip()
 
 
+def extract_figures(lines: list[str]) -> tuple[list[str], list[dict]]:
+    """Take '![alt](figs/...)' lines (plus the italic caption line right after)
+    out of a block of lines. Returns the remaining lines and the figure list."""
+    kept: list[str] = []
+    figures: list[dict] = []
+    for line in lines:
+        stripped = line.strip()
+        img = FIG_IMG_RE.match(stripped)
+        if img:
+            figures.append({"src": img.group(2), "alt": img.group(1).strip(), "caption": ""})
+            continue
+        cap = FIG_CAP_RE.match(stripped)
+        if cap and figures and not figures[-1]["caption"]:
+            figures[-1]["caption"] = cap.group(1).strip()
+            continue
+        kept.append(line)
+    return kept, figures
+
+
 def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
     header = QHEAD_RE.match(block[0])
     if not header:
@@ -327,7 +348,11 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
     else:
         comment = "\n".join(block[gab_i + 1 :]).strip()
 
-    body_lines = block[1:gab_i]
+    comment_figures: list[dict] = []
+    if comment:
+        comment_lines_kept, comment_figures = extract_figures(comment.splitlines())
+        comment = "\n".join(comment_lines_kept).strip()
+    body_lines, figures = extract_figures(block[1:gab_i])
     image_note = None
     figure_notes = []
     texto_ref = None
@@ -455,6 +480,8 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         "imageNote": image_note,
         "textoBaseRef": texto_ref,
         "figureNote": "\n".join(figure_notes),
+        "figures": figures,
+        "commentFigures": comment_figures,
     }
     if image_note and qtype != "image":
         record["imageOnly"] = False
@@ -618,6 +645,10 @@ def public_question(question: dict) -> dict:
         out["imageNote"] = question["imageNote"]
     if question.get("figureNote"):
         out["figureNote"] = question["figureNote"]
+    if question.get("figures"):
+        out["figures"] = question["figures"]
+    if question.get("commentFigures"):
+        out["commentFigures"] = question["commentFigures"]
     if question.get("textoBase"):
         out["textoBase"] = question["textoBase"]
     if question.get("textoBaseMissing"):
@@ -662,13 +693,17 @@ def write_subject(subject: dict, aulas: list[dict]) -> None:
         )
 
 
-def file_list() -> list[str]:
+def file_list(include_figs: bool = True) -> list[str]:
     files = []
     for path in sorted(PUBLIC.rglob("*")):
         if not path.is_file():
             continue
         rel = path.relative_to(PUBLIC).as_posix()
         if rel in {"sw.js", "version.js", "data/precache.json", "data/relatorio.json"}:
+            continue
+        # figs/ (figuras do Harrison, ~17 MB) entram no hash da versão, mas não
+        # no precache: o service worker as guarda ao serem vistas pela 1ª vez.
+        if not include_figs and rel.startswith("figs/"):
             continue
         files.append(rel)
     return files
@@ -680,7 +715,7 @@ def write_version_and_sw(template: str) -> str:
         digest.update(rel.encode())
         digest.update((PUBLIC / rel).read_bytes())
     version = digest.hexdigest()[:16]
-    files = file_list()
+    files = file_list(include_figs=False)
     for extra in ("index.html", "manifest.json", "version.js"):
         if extra not in files:
             files.append(extra)
@@ -785,8 +820,15 @@ def main() -> int:
     sec1 = json.loads((DATA / "harrison" / "aula-01.json").read_text(encoding="utf-8"))
     q43 = next(q for q in sec1["questions"] if q["n"] == 43)
     assert q43["scorable"] and q43["gabarito"] == "C", q43["gabaritoRaw"]
-    assert q43.get("figureNote") == "Figura no PDF original, p. 17 do arquivo", q43.get("figureNote")
-    assert "Figura no PDF" not in q43["statement"]
+    assert [f["src"] for f in q43.get("figures", [])] == ["figs/harrison/secaoI_q043_a.jpg"], q43.get("figures")
+    assert q43["figures"][0]["caption"] == "Figura da página 17 do PDF original", q43["figures"]
+    assert "Figura da página" not in q43["statement"] and "![" not in q43["statement"]
+    assert "![" not in q43["comment"]
+    for aula_h in harrison["aulas"]:
+        pack_h = json.loads((DATA / "harrison" / aula_h["file"]).read_text(encoding="utf-8"))
+        for q_h in pack_h["questions"]:
+            for fig_h in q_h.get("figures", []) + q_h.get("commentFigures", []):
+                assert (PUBLIC / fig_h["src"]).is_file(), f"imagem ausente: {fig_h['src']}"
     if not ok:
         print("ERRO: contagem ou falha de parse.", file=sys.stderr)
         return 1
