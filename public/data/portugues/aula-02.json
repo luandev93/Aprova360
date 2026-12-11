@@ -2670,7 +2670,7 @@
       "alternatives": [
         {
           "id": "A",
-          "text": "Enquanto houver vida, há esperança."
+          "text": "++Enquanto++ houver vida, há esperança."
         },
         {
           "id": "B",
@@ -3623,7 +3623,7 @@
         },
         {
           "id": "B",
-          "text": "“[...] essa relação [...] pode ser fragilizada pela mudança abrupta da rotina e por reações emocionais inerentes ao momento. Dessa forma, a qualidade dos relacionamentos precisa ser valorizada.”."
+          "text": "“[...] essa relação [...] pode ser fragilizada pela mudança abrupta da rotina e por reações emocionais inerentes ao momento. ++Dessa forma++, a qualidade dos relacionamentos precisa ser valorizada.”."
         },
         {
           "id": "C",
@@ -4100,7 +4100,7 @@
       "alternatives": [
         {
           "id": "A",
-          "text": "No difícil processo de reintegração, a literatura pode ser um meio eficaz visto que devolve à sociedade uma pessoa disposta a reescrever sua história."
+          "text": "No difícil processo de reintegração, a literatura pode ser um meio eficaz ++visto que++ devolve à sociedade uma pessoa disposta a reescrever sua história."
         },
         {
           "id": "B",
