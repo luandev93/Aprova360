@@ -732,7 +732,7 @@ function confirmReset(route, total) {
 function exportProgress() {
   const payload = {
     app: "Aprova360",
-    legacyApp: "Aprova360",
+    legacyApp: "PorFarRev",
     version: 1,
     exportedAt: new Date().toISOString(),
     answers: state.answers,
@@ -762,7 +762,7 @@ function importProgress() {
       showNote("Não foi possível ler o arquivo.");
       return;
     }
-    if (!data || !(data.app === "Aprova360" || data.app === "Aprova360") || !data.answers || typeof data.answers !== "object") {
+    if (!data || !(data.app === "Aprova360" || data.app === "PorFarRev") || !data.answers || typeof data.answers !== "object") {
       showNote("Este arquivo não é um progresso do Aprova360.");
       return;
     }
