@@ -530,3 +530,14 @@ dialog h2 { font-family: var(--serif); margin-top: 0; }
 .opt:hover:not(:disabled), .nav-btn:hover:not(:disabled), .aula:hover {
   border-color: var(--ink);
 }
+
+.emphasis-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  border-radius: 8px;
+  background: var(--bg-accent);
+  color: var(--muted);
+  font: 0.88rem/1.45 var(--sans);
+}
