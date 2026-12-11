@@ -1,8 +1,8 @@
-# PorFarRev
+# Aprova360
 
 Site estático para estudar questões de **Farmácia**, **Português**, **Informática**, **Raciocínio Lógico** e **Harrison (Autoavaliação)** para concursos públicos. A interface é em português (pt-BR), funciona no celular e pode ser instalada como aplicativo.
 
-O endereço publicado é [https://luandev93.github.io/PorFarRev/](https://luandev93.github.io/PorFarRev/).
+O endereço publicado é [https://luandev93.github.io/Aprova360/](https://luandev93.github.io/Aprova360/).
 
 As questões vêm só dos dois arquivos em `sources/`. O parser não reescreve enunciado, alternativa, gabarito nem comentário, e não cria dica que não esteja no texto.
 
@@ -20,7 +20,7 @@ O script grava um JSON por aula em `public/data/farmacia/` e `public/data/portug
 python3 scripts/serve.py
 ```
 
-Abra [http://127.0.0.1:4173/PorFarRev/](http://127.0.0.1:4173/PorFarRev/). O prefixo `/PorFarRev/` é o mesmo da GitHub Pages.
+Abra [http://127.0.0.1:4173/Aprova360/](http://127.0.0.1:4173/Aprova360/). O prefixo `/Aprova360/` é o mesmo da GitHub Pages.
 
 ## GitHub Pages
 
