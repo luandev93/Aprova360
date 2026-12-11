@@ -9870,7 +9870,7 @@ Fique atento também aos possíveis usos da conjunção “pois”:
 
 ### Questão 1 (TRT-MT / 2022)
 
-Em “O espelho recusou-se a responder a Lavínia que ela é a mais bela mulher do Brasil.” (1º parágrafo), os termos sublinhados constituem, respectivamente,
+Em “O espelho recusou-se ++a++ responder ++a++ Lavínia que ela é ++a++ mais bela mulher do Brasil.” (1º parágrafo), os termos sublinhados constituem, respectivamente,
 
 - a) uma preposição, um artigo e um pronome.
 - b) um pronome, um artigo e um artigo.
@@ -10086,7 +10086,7 @@ Gabarito: questão correta.
 
 ### Questão 15 (PGE-AM / 2022)
 
-É, todavia, certo que o grãozinho não se despegou do cérebro de Quincas Borba (2º parágrafo).
+É, ++todavia++, certo que o grãozinho não se despegou do cérebro de Quincas Borba (2º parágrafo).
 
 O termo sublinhado pode ser substituído, sem prejuízo para o sentido original, por:
 
@@ -10405,7 +10405,7 @@ Gabarito: questão correta.
 
 ### Questão 38 (PREFEITURA DE SÃO JOÃO DA URTIGA - RS / 2019)
 
-No período “Quanto mais eu gritava, mais pessoas apareciam de todos os lados.”, a ideia expressa pela oração sublinhada é de:
+No período “++Quanto mais eu gritava++, mais pessoas apareciam de todos os lados.”, a ideia expressa pela oração sublinhada é de:
 
 - a) condição
 - b) consequência
@@ -10537,7 +10537,7 @@ Gabarito: questão correta.
 A frase abaixo em que a preposição sublinhada tem valor semântico, não sendo exigida por nenhum termo anterior, é:
 
 - a) Desconfiai sempre de afirmações alheias.
-- b) Alguém que tenha um milhão de euros sente-se tão bem como se fosse rico.
+- b) Alguém que tenha um milhão ++de++ euros sente-se tão bem como se fosse rico.
 - c) Não é preciso muito para ser um produtor de codornas. Você coloca um casal numa gaiola e é tudo.
 - d) Eu me disporia a tentar entender a mágica se me convencessem de que alguém entende.
 - e) Às vezes, precisamos de uma mudança para transformar uma obrigação cansativa numa interessante experiência.
@@ -10630,7 +10630,7 @@ Exemplo: Trabalhamos muito e descansamos após.
 
 ### Questão 51 (FUNDATEC / PREF. SANTA ROSA - RS / 2025)
 
-Considerando o fragmento adaptado “É possível observar menor número de faltas dos empregados e produtividade em alta”, assinale a alternativa que apresenta, respectivamente, a correta classificação das palavras sublinhadas.
+Considerando o fragmento adaptado “++É++ possível observar menor número ++de++ faltas dos empregados ++e++ produtividade em alta”, assinale a alternativa que apresenta, respectivamente, a correta classificação das palavras sublinhadas.
 
 - a) Verbo – preposição – conjunção.
 - b) Advérbio – interjeição – preposição.
@@ -10756,7 +10756,7 @@ Nas expressões destacadas no primeiro parágrafo – por séculos / por eventua
 
 ### Questão 58 (SEASTER-PA–Téc. em Enfermagem – 2019)
 
-Julgue o item a seguir. Em relação à classe e ao emprego de palavras no texto, na oração “A abordagem social constitui-se em um processo de trabalho planejado de aproximação”, o vocábulo sublinhado classifica-se como preposição.
+Julgue o item a seguir. Em relação à classe e ao emprego de palavras no texto, na oração “A abordagem social constitui-se ++em++ um processo de trabalho planejado de aproximação”, o vocábulo sublinhado classifica-se como preposição.
 
 **Gabarito:** CERTO
 
@@ -11440,7 +11440,7 @@ OBS: a locução "à medida que" indica proporção.
 
 Assinale a frase em que o termo sublinhado indica simultaneidade temporal.
 
-- a) Enquanto houver vida, há esperança.
+- a) ++Enquanto++ houver vida, há esperança.
 - b) Assim que chegou a banda, a música começou.
 - c) Após a pandemia, alguns hábitos de higiene mudaram.
 - d) As encomendas para a festa chegaram em seguida.
@@ -11552,7 +11552,7 @@ Questão incorreta.
 
 ### Questão 101 (Prefeitura de Miracema - RJ / 2024)
 
-No excerto “Mas a segunda lhe ministrava pequenos tapas enérgicos nas faces sempre que podia reeguer-lhe a cabeça; e quando deixava de fazê-lo, era para ir dilacerando a blusa, que não resistiu ao assalto e logo se esfarinhou em trapos.” (2º§), as expressões sublinhadas denotam ideia de, respectivamente:
+No excerto “++Mas++ a segunda lhe ministrava pequenos tapas enérgicos nas faces sempre que podia reeguer-lhe a cabeça; e ++quando++ deixava de fazê-lo, era para ir dilacerando a blusa, que não resistiu ao assalto e logo se esfarinhou em trapos.” (2º§), as expressões sublinhadas denotam ideia de, respectivamente:
 
 - a) Contraste e tempo.
 - b) Causa e explicação.
@@ -11599,7 +11599,7 @@ Gabarito I Certo e II Errado.
 
 ### Questão 103 (Prefeitura de Iúna - ES / 2024)
 
-Na oração “Essa campanha funciona como um convite para a sociedade [...]” (3º§), as palavras sublinhadas, conforme o contexto exposto, exercem a função de conjunção e de preposição. Sequencialmente, tais palavras dão ao trecho a ideia de:
+Na oração “Essa campanha funciona ++como++ um convite ++para++ a sociedade [...]” (3º§), as palavras sublinhadas, conforme o contexto exposto, exercem a função de conjunção e de preposição. Sequencialmente, tais palavras dão ao trecho a ideia de:
 
 - a) Causa e finalidade.
 - b) Adição e companhia.
@@ -11646,7 +11646,7 @@ Considere o trecho “Se ‘luva’ e ‘chuva’ rimam, tanto basta.” (9º§)
 
 ### Questão 106 (Prefeitura de Governador Valadares - MG / 2024)
 
-Considere a fala do padre Antônio Vieira que diz que “[...] o último sermão é o agosto dos pregadores, se se colhe algum fruto, neste sermão se colhe.” (6º§) É correto afirmar que os termos “se” sublinhados podem, correta e respectivamente, ter sua classificação morfológica identificada como:
+Considere a fala do padre Antônio Vieira que diz que “[...] o último sermão é o agosto dos pregadores, ++se++ ++se++ colhe algum fruto, neste sermão ++se++ colhe.” (6º§) É correto afirmar que os termos “se” sublinhados podem, correta e respectivamente, ter sua classificação morfológica identificada como:
 
 - a) Pronome, conjunção e artigo.
 - b) Conjunção, pronome e pronome.
@@ -11661,7 +11661,7 @@ O segundo “se” é pronome apassivador: Se algum fruto é colhido. O mesmo va
 
 ### Questão 107 (Prefeitura de Espera Feliz - MG / 2024)
 
-“Se me quiserem fazer um demônio, mostre que eu talvez tivesse um pouco de demônio, mas que a vida inteira eu tentei ser bom e amigo.” (2º§) O trecho sublinhado nessa frase tem valor de:
+“Se me quiserem fazer um demônio, mostre que eu talvez tivesse um pouco de demônio, ++mas que a vida inteira eu tentei ser bom e amigo++.” (2º§) O trecho sublinhado nessa frase tem valor de:
 
 - a) Causa.
 - b) Oposição.
@@ -11680,10 +11680,10 @@ Portanto, o sentido é de oposição.
 
 Assinale a opção em que o articulador sintático sublinhado estabelece a relação semântica indicada logo a seguir.
 
-- a) “Não sei se foi feliz na existência, e espero que não; [...]” (8º§) – condição.
-- b) “Havia um cachorro, mas era nosso conhecido, fácil de enganar.” (4º§) – consequência.
-- c) “Era natural que as Teixeiras não gostassem quando essa bola partiu uma vidraça.” (2º§) – modo.
-- d) “Nossa primeira bola de borracha era branca e pequena; um dia, entretanto, apareceu um menino com uma bola maior, [...]” (1º§) – conclusão.
+- a) “Não sei ++se++ foi feliz na existência, e espero que não; [...]” (8º§) – condição.
+- b) “Havia um cachorro, ++mas++ era nosso conhecido, fácil de enganar.” (4º§) – consequência.
+- c) “Era natural que as Teixeiras não gostassem ++quando++ essa bola partiu uma vidraça.” (2º§) – modo.
+- d) “Nossa primeira bola de borracha era branca e pequena; um dia, ++entretanto++ apareceu um menino com uma bola maior, [...]” (1º§) – conclusão.
 
 **Gabarito:** A
 
@@ -11712,7 +11712,7 @@ A locução adverbial “além disso” se origina da junção da palavra “al�
 
 ### Questão 110 (Prefeitura de Miracema - RJ / 2024)
 
-Em “Entretanto, o alarde justo e necessário sobre as mudanças climáticas demanda uma reflexão que não pode ficar encoberta como o céu cheio de fumaça daquele agosto de 2019.” (3º§), o termo destacado só não pode ser substituído por:
+Em “++Entretanto++, o alarde justo e necessário sobre as mudanças climáticas demanda uma reflexão que não pode ficar encoberta como o céu cheio de fumaça daquele agosto de 2019.” (3º§), o termo destacado só não pode ser substituído por:
 
 - a) No entanto.
 - b) Sendo assim.
@@ -11731,7 +11731,7 @@ A única substituição incorreta seria trocar “Entretanto” por “Sendo ass
 
 ### Questão 111 (Prefeitura de Santa Maria de Jetibá - ES / 2024)
 
-Em “Dava à mulher a oportunidade de cumprir seu papel na evolução, selecionando para procriação aqueles machos que, durante a aproximação, mostravam ter aptidões que favoreceriam a espécie, como potência física ou econômica, ou até um gosto por Vinicius de Morais.” (3º§), a expressão sublinhada pode ser substituída, sem prejuízo semântico, por:
+Em “Dava à mulher a oportunidade de cumprir seu papel na evolução, selecionando para procriação aqueles machos que, durante a aproximação, mostravam ter aptidões que favoreceriam a espécie, ++como++ potência física ou econômica, ou até um gosto por Vinicius de Morais.” (3º§), a expressão sublinhada pode ser substituída, sem prejuízo semântico, por:
 
 - a) Explicação.
 - b) Alternância.
@@ -12002,7 +12002,7 @@ Coerentemente, a banca não colocou "tempo" entre as opções.
 Assinale a alternativa em que o termo destacado expressa a noção semântica de conclusão.
 
 - a) “O ser humano tende a buscar prazer em todas as suas vivências. No entanto, momentos ruins fazem parte da vida e precisam ser vividos.”.
-- b) “[...] essa relação [...] pode ser fragilizada pela mudança abrupta da rotina e por reações emocionais inerentes ao momento. Dessa forma, a qualidade dos relacionamentos precisa ser valorizada.”.
+- b) “[...] essa relação [...] pode ser fragilizada pela mudança abrupta da rotina e por reações emocionais inerentes ao momento. ++Dessa forma++, a qualidade dos relacionamentos precisa ser valorizada.”.
 - c) Claramente, essa emoção precisa ser “colocada para fora”, mas, não de forma violenta [...]”.
 - d) “(...) dividir o sofrimento e as preocupações por meio do diálogo é consideravelmente mais efetivo e saudável do que uma comunicação agressiva.”.
 - e) “[...] a relação familiar é um elemento importante em tempos de pandemia, todavia, estratégias de cuidado e leitura emocional do outro e de si mesmo podem determinar a qualidade e a força dessa relação [...]”.
@@ -12120,7 +12120,7 @@ sonoros constantes interrompem fluxos de raciocínio e prolongam desnecessariame
 
 ### Questão 134 (TJ-RS / OFICIAL DE JUSTIÇA / 2020)
 
-Na frase “A natureza faz o homem feliz e bom, mas a sociedade o corrompe e torna-o miserável”, a conjunção sublinhada pode ser adequadamente substituída por:
+Na frase “A natureza faz o homem feliz e bom, ++mas++ a sociedade o corrompe e torna-o miserável”, a conjunção sublinhada pode ser adequadamente substituída por:
 
 - a) no entretanto;
 - b) embora;
@@ -12142,7 +12142,7 @@ E) contudo (oposição) Gabarito letra E.
 
 ### Questão 135 (PREF. GUZOLÂNDIA / PROCURADOR JURÍDICO / 2020)
 
-Observe com atenção! "Os receios sobre novos momentos de instabilidade global persistem assim como a ansiedade com o avanço da agenda de reformas no Brasil. No entanto, a perspectiva de que o governo americano pode evitar uma nova paralisação dos serviços federais no país, ao mesmo tempo em que busca para o conflito comercial com a China, aliviou a pressão sobre ativos de risco em todo o mundo."
+Observe com atenção! "Os receios sobre novos momentos de instabilidade global persistem assim como a ansiedade com o avanço da agenda de reformas no Brasil. ++No entanto++, a perspectiva de que o governo americano pode evitar uma nova paralisação dos serviços federais no país, ao mesmo tempo em que busca para o conflito comercial com a China, aliviou a pressão sobre ativos de risco em todo o mundo."
 
 A expressão destacada sentido de:
 
@@ -12225,7 +12225,7 @@ Em “Mente e corpo são indissociáveis, como na Antiguidade já se ensinava”
 
 A alternativa em que a expressão destacada estabelece relação de causa entre as ideias é:
 
-- a) No difícil processo de reintegração, a literatura pode ser um meio eficaz visto que devolve à sociedade uma pessoa disposta a reescrever sua história.
+- a) No difícil processo de reintegração, a literatura pode ser um meio eficaz ++visto que++ devolve à sociedade uma pessoa disposta a reescrever sua história.
 - b) No difícil processo de reintegração, a literatura pode ser, portanto, um meio eficaz de devolver à sociedade uma pessoa disposta a reescrever sua história.
 - c) Caso haja um difícil processo de reintegração, a literatura pode ser um meio eficaz de devolver à sociedade uma pessoa disposta a reescrever sua história.
 - d) À medida que ocorra um difícil processo de reintegração, a literatura pode ser um meio eficaz de devolver à sociedade uma pessoa disposta a reescrever sua história.
@@ -12237,7 +12237,7 @@ A alternativa em que a expressão destacada estabelece relação de causa entre 
 
 ### Questão 142 (SEPLAG-RECIFE–Ass. de Gestão Pública – 2019)
 
-Para cobrir o território nacional e cumprir o calendário, enfrentaram selvas, secas, tempestades. Preservando-se o sentido e a correção gramatical, a expressão sublinhada estará corretamente substituída por
+++Para cobrir++ o território nacional e cumprir o calendário, enfrentaram selvas, secas, tempestades. Preservando-se o sentido e a correção gramatical, a expressão sublinhada estará corretamente substituída por
 
 - a) A despeito de cobrir...
 - b) A fim de cobrir...
@@ -12251,7 +12251,7 @@ Para cobrir o território nacional e cumprir o calendário, enfrentaram selvas, 
 
 ### Questão 143 (PETROBRAS–Advogado JR – 2018)
 
-A teoria de um neurocientista da Universidade de Oxford (Inglaterra) ajuda a explicar essa “corrida desenfreada” por novos gadgets. De modo geral, em nosso processo evolutivo como seres humanos, nosso cérebro aprendeu a suprir necessidades básicas para a sobrevivência e a perpetuação da espécie, tais como sexo, segurança e status social. Nesse sentido, a compra de uma novidade tecnológica atende a essa última necessidade citada: nós nos sentimos melhores e superiores, ainda que momentaneamente, quando surgimos em nossos círculos sociais com um produto que quase ninguém ainda possui. No trecho sublinhado, os dois pontos poderiam ser substituídos, sem alterar a relação entre as ideias, por
+A teoria de um neurocientista da Universidade de Oxford (Inglaterra) ajuda a explicar essa “corrida desenfreada” por novos gadgets. De modo geral, em nosso processo evolutivo como seres humanos, nosso cérebro aprendeu a suprir necessidades básicas para a sobrevivência e a perpetuação da espécie, tais como sexo, segurança e status social. Nesse sentido, a compra de uma novidade tecnológica atende a essa última necessidade ++citada:++ nós nos sentimos melhores e superiores, ainda que momentaneamente, quando surgimos em nossos círculos sociais com um produto que quase ninguém ainda possui. No trecho sublinhado, os dois pontos poderiam ser substituídos, sem alterar a relação entre as ideias, por
 
 - a) mas
 - b) para
@@ -12287,7 +12287,7 @@ Quando – Conjunção temporal, indicativa de um momento “pontual”. Gabarit
 
 ### Questão 145 (ITEP-RN–Agente de Necropsia – 2018)
 
-O termo destacado em “Aos oito, já ordenhava vacas, mas ainda não conhecia um abraço”, tem como função estabelecer
+O termo destacado em “Aos oito, já ordenhava vacas, ++mas++ ainda não conhecia um abraço”, tem como função estabelecer
 
 - a) uma relação de adição entre duas orações coordenadas.
 - b) a subordinação da oração que introduz em relação à principal, que o antecede.
@@ -23629,9 +23629,9 @@ Período é a frase vista como um todo, podendo conter uma ou mais orações den
 
 ### Questão 1 (TRT 4ª REGIÃO / 2022)
 
-Em Seria indelicado insistir na recusa. (11º parágrafo), a expressão sublinhada exerce a mesma função sintática do termo sublinhado em
+Em Seria indelicado ++insistir na recusa++. (11º parágrafo), a expressão sublinhada exerce a mesma função sintática do termo sublinhado em
 
-- a) “Ou você, João, deseja alguma coisa?” (14º parágrafo)
+- a) “Ou ++você++, João, deseja alguma coisa?” (14º parágrafo)
 - b) “Por obséquio, me acompanhe até a sala VIP.” (6º parágrafo)
 - c) “Posso esperar perfeitamente aqui mesmo.” (7º parágrafo)
 - d) “Vivemos numa república, João.” (23º parágrafo)
@@ -23829,13 +23829,13 @@ Então, percebemos que o objeto de “provo” está na forma de uma oração, e
 
 ### Questão 13 (PREF. RECIFE / 2022)
 
-O termo sublinhado em a fregueses mais antigos oferece, antes do menu, o jornal do dia “facilitado” exerce a mesma função sintática do termo sublinhado em:
+O termo sublinhado em ++a fregueses mais antigos++ oferece, antes do menu, o jornal do dia “facilitado” exerce a mesma função sintática do termo sublinhado em:
 
 - a) O garçom estendeu-lhe o menu e esperou
 - b) seu Adelino veio sentar-se ao lado da antiga freguesa
 - c) Vez por outra, indaga se a comida está boa
 - d) Uma noite dessas, o movimento era pequeno
-- e) seu Adelino faculta ao cliente dar palpites ao cozinheiro
+- e) seu Adelino faculta ++ao cliente++ dar palpites ao cozinheiro
 
 **Gabarito:** E
 
@@ -23911,7 +23911,7 @@ Mas não confunda: no objeto direto preposicionado, a preposição, mesmo quando
 
 ### Questão 18 (IPE PREV / ANALISTA / 2022)
 
-Dentre as expressões destacadas, a que exerce a mesma função sintática do segmento sublinhado em “Stephanie Preston, professora de psicologia da Universidade de Michigan, nos EUA, acredita que a melhor maneira de validar as emoções é ‘apenas ouvi-las’.” é
+Dentre as expressões destacadas, a que exerce a mesma função sintática do segmento sublinhado em “Stephanie Preston, professora ++de psicologia++ da Universidade de Michigan, nos EUA, acredita que a melhor maneira de validar as emoções é ‘apenas ouvi-las’.” é
 
 - a) “O psicólogo da saúde Antonio Rodellar, especialista em transtornos de ansiedade e hipnose clínica, prefere falar em ‘emoções desreguladas’ do que ‘negativas’.”.
 - b) “O psicólogo da saúde Antonio Rodellar, especialista em transtornos de ansiedade e hipnose clínica, prefere falar em ‘emoções desreguladas’ do que ‘negativas’.”.
@@ -24265,7 +24265,7 @@ Em relação à predicação verbal, assinale a alternativa cujo verbo sublinhad
 
 - a) “Não a procuram com a mesma determinação [...]” (5º§)
 - b) “É assim que ela se torna um estado de espírito, enraizado na cultura.” (4º§)
-- c) “O simples nascer investe o indivíduo de uma soma inalienável de direitos, […]” (2º§)
+- c) “O simples nascer ++investe++ o indivíduo de uma soma inalienável de direitos, […]” (2º§)
 - d) “[…] ela deve se inscrever na própria letra das leis, mediante dispositivos institucionais [...]” (4º§)
 - e) “A metamorfose dessa liberdade teórica em direito positivo depende de condições concretas, […]” (5º§)
 
@@ -24320,7 +24320,7 @@ Assinale a alternativa na qual o termo sublinhado NÃO tenha a função sintáti
 
 - a) Estamos todos confiantes na vitória.
 - b) O professor era atencioso para com todos.
-- c) Todos bebemos da água da fonte localizada na fazenda.
+- c) Todos bebemos da água ++da fonte++ localizada na fazenda.
 - d) O júri decidiu favoravelmente ao réu.
 - e) O candidato foi considerado apto para o trabalho.
 
@@ -24575,7 +24575,7 @@ Em “Gosto de ver mapas, e me ergui para olhar aquele” (1º parágrafo), os t
 
 ### Questão 52 (PREFEITURA DE AGROLÂNDIA - SC / 2025)
 
-Na oração “Lamento a minha passividade”, o sujeito e os termos sublinhados são classificados, respectivamente, como:
+Na oração “Lamento ++a minha passividade++”, o sujeito e os termos sublinhados são classificados, respectivamente, como:
 
 - a) Sujeito desinencial; objeto direto.
 - b) Sujeito simples; objeto indireto.
@@ -24603,7 +24603,7 @@ Na oração “A maioria de nós sabe”, o sujeito é classificado como:
 
 ### Questão 54 (CIMPAJEÚ - PE / 2025)
 
-Na frase: “Entreguei o relatório ao meu chefe”, pode-se afirmar que o termo sublinhado é:
+Na frase: “Entreguei o relatório ++ao meu chefe++”, pode-se afirmar que o termo sublinhado é:
 
 - a) objeto indireto.
 - b) complemento nominal.
@@ -24618,7 +24618,7 @@ Na frase: “Entreguei o relatório ao meu chefe”, pode-se afirmar que o termo
 
 No que se refere às funções sintáticas da frase em Língua Portuguesa, assinale a alternativa que apresenta, correta e respectivamente, as funções sintáticas dos trechos sublinhados na frase a seguir:
 
-Um grupo de pesquisadores da Universidade Harvard (1), nos EUA, é categórico (2).
+++Um grupo de pesquisadores da Universidade Harvard++ (1), nos EUA, é ++categórico++ (2).
 
 - a) Sujeito – predicado verbal.
 - b) Objeto direto – predicativo do objeto.
@@ -24725,7 +24725,7 @@ Na última fala apresentada no texto, a expressão “Santa Maria” desempenha 
 
 ### Questão 61 (PREFEITURA DE SERRA ALTA - SC / 2025)
 
-Assinale a alternativa que indica a correta função sintática dos termos sublinhados na frase: Queridos dentistas, querido auxiliares, por favor, tenham paciência comigo.
+Assinale a alternativa que indica a correta função sintática dos termos sublinhados na frase: ++Queridos dentistas, querido auxiliares++, por favor, tenham paciência comigo.
 
 - a) Sujeito;
 - b) Objeto direto;
@@ -24900,7 +24900,7 @@ Portanto, isso não se trata da necessidade de focar uma área específica...
 
 ### Questão 73 (UFS / 2024)
 
-Dentre as expressões destacadas a seguir, a que exerce a mesma função sintática do termo sublinhado em “Uma das invenções modernas de mais impacto sobre a humanidade foi o plástico, (...)” é
+Dentre as expressões destacadas a seguir, a que exerce a mesma função sintática do termo sublinhado em “Uma das invenções ++modernas++ de mais impacto sobre a humanidade foi o plástico, (...)” é
 
 - a) “Porém, a produção cada vez maior de itens, alguns dos quais rapidamente descartáveis, virou um problema (...)”.
 - b) “Pesquisas mais recentes analisaram outras amostras de placentas (...)”.
@@ -25325,13 +25325,13 @@ Em “Muitos países, regiões e municípios, também dentro do Estado brasileir
 
 ### Questão 92 (ALAP / ASS. LEGISLATIVO / 2020)
 
-o desempenho dos chips de computador dobra, sem que aumentem os custos de fabricação.
+o desempenho dos chips de computador dobra, sem que aumentem ++os custos de fabricação++.
 
 O segmento sublinhado acima exerce a mesma função sintática daquele sublinhado em:
 
 - a) Algum funcionário da NASA, também envolvido com o projeto
 - b) Vale lembrar que o computador que usamos hoje também começou com um passo singelo
-- c) A revelação foi resultado de uma distração.
+- c) ++A revelação++ foi resultado de uma distração.
 - d) O arquivo, já programado para ser divulgado oficialmente, permaneceu poucos segundos no ar
 - e) O avanço ainda se restringe a âmbitos estritamente técnicos
 
@@ -25500,11 +25500,11 @@ Assinale a alternativa em que o termo indicado não exerça função sintática 
 
 Assinale a alternativa cujo termo sublinhado representa adjunto adnominal na respectiva oração.
 
-- a) “A responsabilidade é inseparável do comprometimento”
-- b) “dificilmente será comprometida com os respectivos afazeres”
-- c) “são requisitados pelas empresas”
-- d) “Ser comprometido no trabalho é muito mais que cumprir”
-- e) “atitudes favoráveis para o crescimento da empresa”
+- a) “A responsabilidade é inseparável do ++comprometimento++”
+- b) “dificilmente será comprometida ++com os respectivos afazeres++”
+- c) “são requisitados ++pelas empresas++”
+- d) “Ser comprometido ++no trabalho++ é muito mais que cumprir”
+- e) “atitudes favoráveis para o crescimento da ++empresa++”
 
 **Gabarito:** E
 
@@ -25512,7 +25512,7 @@ Assinale a alternativa cujo termo sublinhado representa adjunto adnominal na res
 
 ### Questão 103 (CAU-AC–Aux. Administrativo – 2019)
 
-Considerando a oração “às pessoas interessa o êxito”, é correto afirmar que o termo sublinhado classifica-se em
+Considerando a oração “++às pessoas++ interessa o êxito”, é correto afirmar que o termo sublinhado classifica-se em
 
 - a) objeto direto.
 - b) complemento nominal.
@@ -25526,7 +25526,7 @@ Considerando a oração “às pessoas interessa o êxito”, é correto afirmar
 
 ### Questão 104 (AL-GO–Policial Legislativo – 2019)
 
-No que se refere à relação de subordinação entre orações, assinale a alternativa que classifica a oração sublinhada em “é necessário que cada um tenha também flexibilidade, capacidade de tratar as informações racionalmente e emocionalmente.”
+No que se refere à relação de subordinação entre orações, assinale a alternativa que classifica a oração sublinhada em “é necessário ++que cada um tenha também flexibilidade, capacidade de tratar as informações racionalmente e emocionalmente++.”
 
 - a) Oração subordinada adjetiva restritiva
 - b) Oração subordinada adverbial concessiva
@@ -25637,7 +25637,7 @@ A propósito, o LHE pode sim ser adjunto adnominal, quando tem valor “possessi
 
 Leia este trecho:
 
-Todo mundo, alguns pouco, outros mais, faz esse tipo de coisa.
+Todo mundo, alguns pouco, outros mais, faz ++esse tipo de coisa++.
 
 O termo destacado no texto classifica-se como
 
@@ -41275,7 +41275,7 @@ Por fim, quando a questão cobrar a manutenção da correção gramatical, atent
 
 ### Questão 1 (IBGE / 2022)
 
-Na frase “Para salvar os búfalos, a melhor coisa que podemos fazer é comê-los. Os animais que o ser humano come não se extinguem. É por isso que temos mais galinhas que águias nos Estados Unidos”.
+Na frase “Para salvar os búfalos, a melhor coisa que podemos fazer é ++comê-los++. ++Os animais++ ++que++ o ser humano come não se extinguem. É por ++isso++ que temos mais galinhas que águias nos Estados Unidos”.
 
 Nessa frase, há cinco termos sublinhados que se referem a outros elementos da mesma frase. Assinale a opção em que a referência que está erradamente indicada.
 
@@ -41761,7 +41761,7 @@ O vocábulo “que” é um pronome relativo que introduz uma oração adjetiva 
 
 Observe o seguinte texto:
 
-É necessária a criação de novas leis, como, por exemplo, uma que permita a mudança do nome próprio, pois, às vezes, as pessoas carregam nomes que se tornaram esquisitos, nomes dados por pais idiotas porque as leis não lhes permitem o direito de escolha.
+É necessária a criação de novas leis, como, por exemplo, ++uma++ ++que++ permita a mudança do nome próprio, pois, às vezes, as pessoas carregam ++nomes++ que se tornaram esquisitos, nomes dados por pais idiotas porque as leis não ++lhes++ permitem o direito de ++escolha++.
 
 O termo sublinhado no texto acima que não estabelece coesão com algum termo anterior, é
 
@@ -41789,7 +41789,7 @@ D) lhes. (refere-se às “pessoas”)
 
 Abaixo há um texto com vários termos sublinhados:
 
-Para quem escreve memórias, onde acaba a sua lembrança? Onde começa a ficção? Talvez elas sejam inseparáveis. Os fatos da realidade, estes são como pedra, tijolo – argamassados, virados parede, casa, pelo saibro, pela cal, pelo reboco da verossimilhança – manipulados todos eles pela imaginação criadora daquele que escreve.
+Para quem escreve memórias, onde acaba a ++sua++ lembrança? Onde começa a ficção? Talvez ++elas++ sejam inseparáveis. Os fatos da realidade, estes são como pedra, tijolo – argamassados, virados parede, casa, pelo saibro, pela cal, pelo reboco da verossimilhança – manipulados todos eles pela imaginação criadora daquele que escreve.
 
 Os termos sublinhados mostram coesão com elementos anteriores.
 
@@ -42683,9 +42683,9 @@ Entre as ideias separadas por barra nessa passagem do texto, se estabelece rela�
 
 2 - A difusão da privacidade em escala maciça, com certeza uma das realizações mais impressionantes da civilização moderna, dependeu de outra realização, ainda mais impressionante: a criação da classe média. Só nos últimos 300 anos, quando a maior parte das pessoas obtiveram os meios financeiros para controlar o ambiente físico, as normas, e eventualmente os direitos, de privacidade vieram a surgir.
 
-3 - A conexão histórica entre a privacidade e a riqueza ajuda a explicar por que a privacidade está sob ataque hoje. A situação nos faz recordar que ela não é um traço básico da existência humana, mas sim um produto de determinado arranjo econômico - e portanto um estado de coisas transitório.
+3 - A conexão histórica entre a privacidade e a riqueza ajuda a explicar por que a privacidade está sob ataque hoje. A situação nos faz recordar que ++ela++ não é um traço básico da existência humana, mas sim um produto de determinado arranjo econômico - e portanto um estado de coisas transitório.
 
-4 - Hoje as forças da criação de riqueza já não favorecem a expansão da privacidade, mas trabalham para solapá-la. Testemunhamos a ascensão daquilo que a socióloga Shoshanna Zuboff define como "capitalismo de vigilância" - a transformação de nossos dados pessoais em mercadoria por gigantes da tecnologia. Encaramos um futuro no qual a vigilância ativa é uma parte tão rotineira das transações que se tornou praticamente inescapável.
+4 - Hoje as forças da criação de riqueza já não favorecem a expansão da privacidade, mas trabalham para ++solapá-la++. Testemunhamos a ascensão daquilo que a socióloga Shoshanna Zuboff define como "capitalismo de vigilância" - a transformação de nossos dados pessoais em mercadoria por gigantes da tecnologia. Encaramos um futuro ++no qual++ a vigilância ativa é uma parte tão rotineira das transações que se tornou praticamente inescapável.
 
 5 - Como nossas experiências com a mídia social têm deixado claro, agimos diferente quando sabemos estar sendo observados. A privacidade é a liberdade de agir sem ser observado, e assim, em certo sentido, de sermos quem realmente somos - não o que desejamos que os outros pensem que somos. A maioria deseja maior proteção à sua privacidade. Porém, isso requererá a criação de diversas leis.
 
@@ -42777,7 +42777,7 @@ Em “[...] apelamos, então, para a quantidade de novas mensagens, novas partic
 
 Julgue o item a seguir.
 
-Pronome sublinhado na oração “que circulou entre 1851 e 1855” (linhas 2 e 3) foi utilizado para
+Pronome sublinhado na oração “++que++ circulou entre 1851 e 1855” (linhas 2 e 3) foi utilizado para
 
 retomar o termo “a Sociedade Farmacêutica Brasileira”.
 
@@ -42913,7 +42913,7 @@ Um texto que fala sobre a “queda da Bastilha” só será plenamente compreend
 Assinale a alternativa cuja remoção do termo destacado NÃO interfere na correção gramatical, coesão e coerência do trecho.
 
 - a) “Por exemplo, no caixa preferencial em um banco, ou no check-in, prioridade é lenda.”
-- b) “Os ágeis passageiros de 30 correm na minha frente, e depois não sobra lugar para eu botar minha malinha de mão.”
+- b) “Os ágeis passageiros de 30 correm na minha frente, e ++depois++ não sobra lugar para eu botar minha malinha de mão.”
 - c) “Pior na volta, quando a aeronave para longe.”
 - d) “Outro dia, vi um senhor cair de joelhos para dentro do ônibus na pista do aeroporto de Congonhas.”
 - e) “Nós, os mais idosos, sofremos.”
@@ -43009,7 +43009,7 @@ A integração crescente da tecnologia no nosso cotidiano pode impactar a saúde
 - a) despertar o acréscimo na // a respeito dos
 - b) concorrer à intensificação na // em meio dos
 - c) relevar a importância na // para com os
-- d) favorecer a incrementação da // junto aos
+- d) favorecer a incrementação da // ++junto aos++
 - e) levar ao esgotamento com a // dentre os
 
 **Gabarito:** D
@@ -43236,7 +43236,7 @@ Quando desembarcaram, suplicaram por velas de cera. Queriam ir até a igreja mai
 
 Da última vez que a embarcação havia partido daquele porto, estava acompanhada de outras quatro naus, e a tripulação era de 243 marinheiros. Durante os anos no mar, aqueles homens enfrentaram tempestades capazes de destruir frotas inteiras, batalhas campais, rebeliões, naufrágios, doenças desconhecidas e frio. No meio do mar, passaram sede e fome severas. Depois de devorar os ratos, comeram pedaços de couro que cobriam os barcos.
 
-Com muitas perdas e só alguma carga valiosa a bordo, os viajantes retornavam de uma expedição que parecia fadada a ser vista como um fracasso. Ainda assim, a primeira viagem a contornar a Terra, que neste 2019 completa 500 anos de seu início, entrou para a história como um dos maiores feitos da humanidade.
+Com muitas perdas e só alguma carga valiosa a bordo, os viajantes retornavam de uma expedição que parecia fadada a ser vista como um fracasso. ++Ainda assim++, a primeira viagem a contornar a Terra, que neste 2019 completa 500 anos de seu início, entrou para a história como um dos maiores feitos da humanidade.
 
 Para alguns, tal saga, iniciada pelo português Fernão de Magalhães, é comparável à chegada do homem à Lua. Para outros, trata-se de façanha ainda maior, por ser a primeira viagem que efetivamente descobriu o planeta Terra.
 
@@ -43542,7 +43542,7 @@ Dessa forma, houve alteração de sentido e a assertiva está incorreta.
 
 ### Questão 89 (PREFEITURA MUNICIPAL DA ESTÂNCIA TURÍSTICA DE OLÍMPIA (SP) / 2020)
 
-No trecho – … não é de estranhar que policiais façam suas rondas ostensivas de bicicleta e abordagem sem o uso de armas de fogo, recorrendo a movimentos de artes marciais… (4º parágrafo) –, a expressão destacada pode ser substituída, sem prejuízo do sentido e em conformidade com a norma-padrão, por:
+No trecho – … não é de estranhar que policiais façam suas rondas ostensivas de bicicleta e abordagem sem o uso de armas de fogo, recorrendo ++a movimentos de artes marciais++… (4º parágrafo) –, a expressão destacada pode ser substituída, sem prejuízo do sentido e em conformidade com a norma-padrão, por:
 
 - a) usando com
 - b) empregando em

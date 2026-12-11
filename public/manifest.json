@@ -9,8 +9,8 @@
   "scope": "/PorFarRev/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#efe7d6",
-  "theme_color": "#0e3b34",
+  "background_color": "#f4f4f4",
+  "theme_color": "#f4f4f4",
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -1,0 +1,60 @@
+name: Validate PorFarRev
+
+on:
+  push:
+    branches: [chore/monochrome-editorial-frontend]
+  pull_request:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "scripts/**"
+      - "sources/**"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check source and frontend syntax
+        run: |
+          python3 -m py_compile scripts/parse_questions.py
+          node --check public/js/app.js
+          git diff --check
+
+      - name: Regenerate question JSON from canonical sources
+        run: python3 scripts/parse_questions.py
+
+      - name: Verify reviewed lessons match canonical source
+        run: |
+          git diff --exit-code -- \
+            public/data/portugues/aula-02.json \
+            public/data/portugues/aula-07.json \
+            public/data/portugues/aula-12.json
+
+      - name: Validate all JSON files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          files = sorted(Path("public/data").rglob("*.json"))
+          for path in files:
+              json.loads(path.read_text(encoding="utf-8"))
+          print(f"JSON válido: {len(files)} arquivos")
+          PY

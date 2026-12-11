@@ -1,52 +1,52 @@
 :root {
-  --bg: #efe7d6;
-  --bg-accent: #e7dcc4;
-  --card: #fffaf1;
-  --ink: #1c1914;
-  --muted: #5c564c;
-  --line: #e3d5c0;
-  --farm: #0f6b56;
-  --farm-ink: #f4efe4;
-  --port: #8d3d32;
-  --info: #1d4f91;
-  --logic: #8a5a12;
-  --harrison: #5b3a8c;
-  --good: #0f6b56;
-  --good-soft: #e5f4ee;
-  --bad: #a33b32;
-  --bad-soft: #fbeceb;
-  --tip: #f3e2b6;
-  --tip-ink: #5c4310;
-  --tip-line: #e3c98a;
-  --shadow: 0 14px 40px rgba(48, 36, 18, 0.08);
+  --bg: #f4f4f4;
+  --bg-accent: #e9e9e9;
+  --card: #ffffff;
+  --ink: #171717;
+  --muted: #666666;
+  --line: #d7d7d7;
+  --farm: #252525;
+  --farm-ink: #ffffff;
+  --port: #252525;
+  --info: #252525;
+  --logic: #252525;
+  --harrison: #252525;
+  --good: #444444;
+  --good-soft: #eeeeee;
+  --bad: #222222;
+  --bad-soft: #e5e5e5;
+  --tip: #eeeeee;
+  --tip-ink: #222222;
+  --tip-line: #bdbdbd;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.055);
   --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --radius: 18px;
+  --radius: 16px;
   --header: 64px;
   color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --bg: #121614;
-  --bg-accent: #1a211e;
-  --card: #1c2320;
-  --ink: #f3ecdf;
-  --muted: #b7ad9e;
-  --line: #31403a;
-  --farm: #3dbe9a;
-  --farm-ink: #08241c;
-  --port: #f0a598;
-  --info: #9ec4f0;
-  --logic: #e3b15a;
-  --harrison: #d2b4f0;
-  --good: #3dbe9a;
-  --good-soft: #16352c;
-  --bad: #ff8d7d;
-  --bad-soft: #3a2220;
-  --tip: #3a3118;
-  --tip-ink: #f6e2b0;
-  --tip-line: #6d5a2e;
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --bg: #111111;
+  --bg-accent: #1d1d1d;
+  --card: #202020;
+  --ink: #f2f2f2;
+  --muted: #b0b0b0;
+  --line: #3a3a3a;
+  --farm: #dedede;
+  --farm-ink: #111111;
+  --port: #dedede;
+  --info: #dedede;
+  --logic: #dedede;
+  --harrison: #dedede;
+  --good: #bdbdbd;
+  --good-soft: #303030;
+  --bad: #f0f0f0;
+  --bad-soft: #363636;
+  --tip: #292929;
+  --tip-ink: #f0f0f0;
+  --tip-line: #555555;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   color-scheme: dark;
 }
 
@@ -56,10 +56,7 @@ body {
   min-height: 100vh;
   font-family: var(--sans);
   color: var(--ink);
-  background:
-    radial-gradient(900px 420px at -10% -10%, rgba(15, 107, 86, 0.14), transparent 55%),
-    radial-gradient(700px 380px at 110% -20%, rgba(141, 61, 50, 0.12), transparent 50%),
-    var(--bg);
+  background: var(--bg);
   line-height: 1.45;
 }
 button, input { font: inherit; color: inherit; }
@@ -97,8 +94,8 @@ a { color: inherit; }
   letter-spacing: -0.04em;
   font-size: 1.35rem;
 }
-.brand .b2 { color: var(--farm); }
-.brand .b3 { color: var(--port); }
+.brand .b2 { color: var(--ink); }
+.brand .b3 { color: var(--muted); }
 .spacer { flex: 1; }
 .icon-btn, .install-btn, .text-btn, .nav-btn, .chip, .opt, .primary, .ghost, .danger {
   border: 1px solid var(--line);
@@ -159,11 +156,7 @@ main {
   font-size: 0.72rem;
   color: var(--muted);
 }
-.card.farm { box-shadow: inset 4px 0 0 var(--farm), var(--shadow); }
-.card.port { box-shadow: inset 4px 0 0 var(--port), var(--shadow); }
-.card.info { box-shadow: inset 4px 0 0 var(--info), var(--shadow); }
-.card.logic { box-shadow: inset 4px 0 0 var(--logic), var(--shadow); }
-.card.harrison { box-shadow: inset 4px 0 0 var(--harrison), var(--shadow); }
+.card.farm, .card.port, .card.info, .card.logic, .card.harrison { box-shadow: var(--shadow); }
 .bar {
   height: 8px;
   border-radius: 99px;
@@ -178,10 +171,7 @@ main {
   border-radius: inherit;
   transition: width 0.45s ease;
 }
-.card.port .bar > i, .row.port .bar > i { background: var(--port); }
-.card.info .bar > i, .row.info .bar > i { background: var(--info); }
-.card.logic .bar > i, .row.logic .bar > i { background: var(--logic); }
-.card.harrison .bar > i, .row.harrison .bar > i { background: var(--harrison); }
+.card.port .bar > i, .row.port .bar > i, .card.info .bar > i, .row.info .bar > i, .card.logic .bar > i, .row.logic .bar > i, .card.harrison .bar > i, .row.harrison .bar > i { background: var(--farm); }
 .q-figure { margin: 0 0 14px; text-align: center; }
 .q-figure a { display: block; }
 .q-figure img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--line, rgba(128,128,128,.35)); }
@@ -527,4 +517,27 @@ dialog h2 { font-family: var(--serif); margin-top: 0; }
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Editorial emphasis: underline is semantic, not a color accent. */
+.statement u, .texto-body u, .comment u, .opt .otxt u {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+.statement strong, .texto-body strong { font-weight: 720; }
+.qcard { box-shadow: 0 5px 22px rgba(0,0,0,.045); }
+.opt:hover:not(:disabled), .nav-btn:hover:not(:disabled), .aula:hover {
+  border-color: var(--ink);
+}
+
+.emphasis-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  border-radius: 8px;
+  background: var(--bg-accent);
+  color: var(--muted);
+  font: 0.88rem/1.45 var(--sans);
 }
