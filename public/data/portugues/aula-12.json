@@ -1946,7 +1946,7 @@
         },
         {
           "id": "B",
-          "text": "“Os ágeis passageiros de 30 correm na minha frente, e depois não sobra lugar para eu botar minha malinha de mão.”"
+          "text": "“Os ágeis passageiros de 30 correm na minha frente, e ++depois++ não sobra lugar para eu botar minha malinha de mão.”"
         },
         {
           "id": "C",
@@ -2059,7 +2059,7 @@
         },
         {
           "id": "D",
-          "text": "favorecer a incrementação da // junto aos"
+          "text": "favorecer a incrementação da // ++junto aos++"
         },
         {
           "id": "E",
