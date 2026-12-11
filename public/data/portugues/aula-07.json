@@ -13,7 +13,7 @@
       "alternatives": [
         {
           "id": "A",
-          "text": "“Ou você, João, deseja alguma coisa?” (14º parágrafo)"
+          "text": "“Ou ++você++, João, deseja alguma coisa?” (14º parágrafo)"
         },
         {
           "id": "B",
@@ -365,7 +365,7 @@
         },
         {
           "id": "E",
-          "text": "seu Adelino faculta ao cliente dar palpites ao cozinheiro"
+          "text": "seu Adelino faculta ++ao cliente++ dar palpites ao cozinheiro"
         }
       ],
       "type": "mc",
@@ -992,7 +992,7 @@
         },
         {
           "id": "C",
-          "text": "“O simples nascer investe o indivíduo de uma soma inalienável de direitos, […]” (2º§)"
+          "text": "“O simples nascer ++investe++ o indivíduo de uma soma inalienável de direitos, […]” (2º§)"
         },
         {
           "id": "D",
@@ -1093,7 +1093,7 @@
         },
         {
           "id": "C",
-          "text": "Todos bebemos da água da fonte localizada na fazenda."
+          "text": "Todos bebemos da água ++da fonte++ localizada na fazenda."
         },
         {
           "id": "D",
@@ -2578,7 +2578,7 @@
         },
         {
           "id": "C",
-          "text": "A revelação foi resultado de uma distração."
+          "text": "++A revelação++ foi resultado de uma distração."
         },
         {
           "id": "D",
