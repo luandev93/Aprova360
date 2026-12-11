@@ -1,5 +1,5 @@
-/* PorFarRev service worker. Cache version is stamped by scripts/parse_questions.py. */
-const CACHE = "porfarrev-5c28ffbf9977342b";
+/* Aprova360 service worker. Cache version is stamped by scripts/parse_questions.py. */
+const CACHE = "aprova360-5c28ffbf9977342b";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope);
