@@ -2892,23 +2892,23 @@
       "alternatives": [
         {
           "id": "A",
-          "text": "“A responsabilidade é inseparável do comprometimento”"
+          "text": "“A responsabilidade é inseparável do ++comprometimento++”"
         },
         {
           "id": "B",
-          "text": "“dificilmente será comprometida com os respectivos afazeres”"
+          "text": "“dificilmente será comprometida ++com os respectivos afazeres++”"
         },
         {
           "id": "C",
-          "text": "“são requisitados pelas empresas”"
+          "text": "“são requisitados ++pelas empresas++”"
         },
         {
           "id": "D",
-          "text": "“Ser comprometido no trabalho é muito mais que cumprir”"
+          "text": "“Ser comprometido ++no trabalho++ é muito mais que cumprir”"
         },
         {
           "id": "E",
-          "text": "“atitudes favoráveis para o crescimento da empresa”"
+          "text": "“atitudes favoráveis para o crescimento da ++empresa++”"
         }
       ],
       "type": "mc",
