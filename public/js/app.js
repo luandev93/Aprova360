@@ -97,6 +97,7 @@ const FORMULA_RE = /[√⁰¹²³⁴⁵⁶⁷⁸⁹ⁿₐₑₒₓₕₖₗₘ�
 function inlineHtml(value) {
   let html = escapeHtml(unescapeMd(value));
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\+\+([^+\n]+)\+\+/g, "<u>$1</u>");
   html = html.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
   return html;
 }
