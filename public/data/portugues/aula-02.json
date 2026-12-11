@@ -3033,19 +3033,19 @@
       "alternatives": [
         {
           "id": "A",
-          "text": "“Não sei se foi feliz na existência, e espero que não; [...]” (8º§) – condição."
+          "text": "“Não sei ++se++ foi feliz na existência, e espero que não; [...]” (8º§) – condição."
         },
         {
           "id": "B",
-          "text": "“Havia um cachorro, mas era nosso conhecido, fácil de enganar.” (4º§) – consequência."
+          "text": "“Havia um cachorro, ++mas++ era nosso conhecido, fácil de enganar.” (4º§) – consequência."
         },
         {
           "id": "C",
-          "text": "“Era natural que as Teixeiras não gostassem quando essa bola partiu uma vidraça.” (2º§) – modo."
+          "text": "“Era natural que as Teixeiras não gostassem ++quando++ essa bola partiu uma vidraça.” (2º§) – modo."
         },
         {
           "id": "D",
-          "text": "“Nossa primeira bola de borracha era branca e pequena; um dia, entretanto, apareceu um menino com uma bola maior, [...]” (1º§) – conclusão."
+          "text": "“Nossa primeira bola de borracha era branca e pequena; um dia, ++entretanto++ apareceu um menino com uma bola maior, [...]” (1º§) – conclusão."
         }
       ],
       "type": "mc",
@@ -4166,7 +4166,7 @@
       "id": "portugues:02:143",
       "n": 143,
       "source": "PETROBRAS–Advogado JR – 2018",
-      "statement": "A teoria de um neurocientista da Universidade de Oxford (Inglaterra) ajuda a explicar essa “corrida desenfreada” por novos gadgets. De modo geral, em nosso processo evolutivo como seres humanos, nosso cérebro aprendeu a suprir necessidades básicas para a sobrevivência e a perpetuação da espécie, tais como sexo, segurança e status social. Nesse sentido, a compra de uma novidade tecnológica atende a essa última necessidade citada: nós nos sentimos melhores e superiores, ainda que momentaneamente, quando surgimos em nossos círculos sociais com um produto que quase ninguém ainda possui. No trecho sublinhado, os dois pontos poderiam ser substituídos, sem alterar a relação entre as ideias, por",
+      "statement": "A teoria de um neurocientista da Universidade de Oxford (Inglaterra) ajuda a explicar essa “corrida desenfreada” por novos gadgets. De modo geral, em nosso processo evolutivo como seres humanos, nosso cérebro aprendeu a suprir necessidades básicas para a sobrevivência e a perpetuação da espécie, tais como sexo, segurança e status social. Nesse sentido, a compra de uma novidade tecnológica atende a essa última necessidade ++citada:++ nós nos sentimos melhores e superiores, ainda que momentaneamente, quando surgimos em nossos círculos sociais com um produto que quase ninguém ainda possui. No trecho sublinhado, os dois pontos poderiam ser substituídos, sem alterar a relação entre as ideias, por",
       "alternatives": [
         {
           "id": "A",
