@@ -1286,7 +1286,7 @@
         },
         {
           "id": "B",
-          "text": "Alguém que tenha um milhão de euros sente-se tão bem como se fosse rico."
+          "text": "Alguém que tenha um milhão ++de++ euros sente-se tão bem como se fosse rico."
         },
         {
           "id": "C",
