@@ -533,8 +533,8 @@ function renderQuiz(pack, route) {
   const statement = question.imageOnly
     ? `<p class="image-note">${escapeHtml(question.imageNote || question.statement)}</p>`
     : `<div class="statement">${richHtml(question.statement)}</div>`;
-  const emphasisSource = `${question.statement || ""}\\n${question.alternatives.map((alt) => alt.text || "").join("\\n")}`;
-  const missingUnderline = /sublinhad[oa]/i.test(question.statement || "") && !/\\+\\+[^+]+\\+\\+/.test(emphasisSource);
+  const emphasisSource = `${question.statement || ""}\n${question.alternatives.map((alt) => alt.text || "").join("\n")}`;
+  const missingUnderline = /sublinhad[oa]/i.test(question.statement || "") && !/\+\+[^+]+\+\+/.test(emphasisSource);
   const emphasisNote = missingUnderline
     ? `<p class="emphasis-note" role="note">O material-base menciona um trecho sublinhado, mas a marcação não foi recuperada. Questão sinalizada para conferência editorial.</p>`
     : "";
