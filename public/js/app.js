@@ -341,7 +341,7 @@ async function renderHome(indexes, token) {
   if (token != null && token !== renderToken) return;
   main.innerHTML = `<section class="hero">
       <p class="eyebrow">Concursos públicos</p>
-      <h1>PorFarRev</h1>
+      <h1>Aprova360</h1>
       <p class="lede">Farmácia, Português, Informática, Raciocínio Lógico e Harrison (Autoavaliação), uma questão por vez. O progresso fica neste aparelho.</p>
     </section>
     ${resumeBlock}
@@ -731,7 +731,8 @@ function confirmReset(route, total) {
 
 function exportProgress() {
   const payload = {
-    app: "PorFarRev",
+    app: "Aprova360",
+    legacyApp: "PorFarRev",
     version: 1,
     exportedAt: new Date().toISOString(),
     answers: state.answers,
@@ -742,7 +743,7 @@ function exportProgress() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "porfarrev-progresso.json";
+  link.download = "aprova360-progresso.json";
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -761,8 +762,8 @@ function importProgress() {
       showNote("Não foi possível ler o arquivo.");
       return;
     }
-    if (!data || data.app !== "PorFarRev" || !data.answers || typeof data.answers !== "object") {
-      showNote("Este arquivo não é um progresso do PorFarRev.");
+    if (!data || !(data.app === "Aprova360" || data.app === "PorFarRev") || !data.answers || typeof data.answers !== "object") {
+      showNote("Este arquivo não é um progresso do Aprova360.");
       return;
     }
     dialog.innerHTML = `<h2>Substituir o progresso deste aparelho?</h2>
@@ -787,7 +788,7 @@ function importProgress() {
 }
 
 function showNote(message) {
-  dialog.innerHTML = `<h2>PorFarRev</h2><p>${escapeHtml(message)}</p>
+  dialog.innerHTML = `<h2>Aprova360</h2><p>${escapeHtml(message)}</p>
     <form method="dialog"><button type="submit" class="primary" value="ok">Ok</button></form>`;
   dialog.showModal();
 }
@@ -907,6 +908,6 @@ updateInstall();
 render();
 
 if ("serviceWorker" in navigator) {
-  const version = self.PORFARREV_VERSION || "dev";
+  const version = self.APROVA360_VERSION || "dev";
   navigator.serviceWorker.register(`sw.js?v=${encodeURIComponent(version)}`).catch(() => {});
 }

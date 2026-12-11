@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convert the consolidated Farmácia and Português markdown files into
-per-aula JSON for the PorFarRev static site.
+per-aula JSON for the Aprova360 static site.
 
 The script copies question text as it appears. It does not rewrite wording,
 fill gaps, or invent gabaritos, comments, or tips.
@@ -725,7 +725,7 @@ def write_version_and_sw(template: str) -> str:
         encoding="utf-8",
     )
     (PUBLIC / "version.js").write_text(
-        f"self.PORFARREV_VERSION={json.dumps(version)};\n",
+        f"self.APROVA360_VERSION={json.dumps(version)};\n",
         encoding="utf-8",
     )
     sw = template.replace("__CACHE_VERSION__", version)

@@ -97,8 +97,6 @@ a { color: inherit; }
   letter-spacing: -0.04em;
   font-size: 1.35rem;
 }
-.brand .b2 { color: var(--farm); }
-.brand .b3 { color: var(--port); }
 .spacer { flex: 1; }
 .icon-btn, .install-btn, .text-btn, .nav-btn, .chip, .opt, .primary, .ghost, .danger {
   border: 1px solid var(--line);

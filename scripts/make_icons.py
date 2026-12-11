@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the PorFarRev icons. No external assets."""
+"""Draw the Aprova360 icons. No external assets."""
 
 from __future__ import annotations
 
