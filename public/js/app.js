@@ -533,6 +533,11 @@ function renderQuiz(pack, route) {
   const statement = question.imageOnly
     ? `<p class="image-note">${escapeHtml(question.imageNote || question.statement)}</p>`
     : `<div class="statement">${richHtml(question.statement)}</div>`;
+  const emphasisSource = `${question.statement || ""}\\n${question.alternatives.map((alt) => alt.text || "").join("\\n")}`;
+  const missingUnderline = /sublinhad[oa]/i.test(question.statement || "") && !/\\+\\+[^+]+\\+\\+/.test(emphasisSource);
+  const emphasisNote = missingUnderline
+    ? `<p class="emphasis-note" role="note">O material-base menciona um trecho sublinhado, mas a marcação não foi recuperada. Questão sinalizada para conferência editorial.</p>`
+    : "";
   const base = question.textoBase
     ? `<details class="texto" open><summary>Texto-base · Questão ${question.textoBase.questao}</summary><div class="texto-body">${richHtml(question.textoBase.text)}</div></details>`
     : "";
@@ -541,6 +546,7 @@ function renderQuiz(pack, route) {
       <p class="q-kicker"><span>Questão ${question.n} de ${questions.length}</span><span>${index + 1}/${list.length} no filtro</span></p>
       <h2 class="q-title" id="q-title" tabindex="-1">${escapeHtml(question.source || subject.name)}</h2>
       ${base}
+      ${emphasisNote}
       ${statement}
       ${figuresHtml(question.figures)}
       ${question.figureNote ? `<p class="figure-note">${escapeHtml(question.figureNote)}</p>` : ""}
