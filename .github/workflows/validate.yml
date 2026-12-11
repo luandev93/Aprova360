@@ -1,6 +1,8 @@
 name: Validate PorFarRev
 
 on:
+  push:
+    branches: [chore/monochrome-editorial-frontend]
   pull_request:
     branches: [main]
     paths:
