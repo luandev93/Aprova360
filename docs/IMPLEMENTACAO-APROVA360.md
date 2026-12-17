@@ -9,7 +9,7 @@
 ## Requisitos funcionais consolidados
 1. Três paletas selecionáveis: Azul Institucional, Grafite e Esmeralda, cada uma em modo claro e escuro.
 2. Textos longos (enunciados, textos-base, comentários e justificativas) justificados; títulos, alternativas curtas, tabelas, indicadores e navegação mantêm alinhamento adequado à leitura.
-3. Cada questão deve possuir gabarito identificável e comentário tecnicamente explicativo. Estados editoriais: COMPLETA, REVISAR, INCOMPLETA e EXCEÇÃO documentada.
+3. Corrigir exclusivamente questões cujo campo de resposta esteja explicitamente marcado como não encontrado/não explicitado. Recuperar o gabarito da fonte ou da resolução já existente; não revisar comentários de questões que já possuem resposta.
 4. Login multiusuário com conta master reservada `APROVA360`, painel administrativo, permissões por módulo e auditoria.
 5. PostgreSQL como persistência oficial de progresso, identidade estável das questões e versões editoriais; progresso não pode depender do dispositivo.
 6. Arquivamento lógico de questões. Nunca apagar respostas, versões ou resultados históricos em cascata.
@@ -34,7 +34,7 @@ Arquivar com `deleted_at`, `deleted_by`, `deletion_reason` e `status`. Questão 
 
 ## Etapas e critérios de aceite
 1. Fundação visual e proteção de release: temas, acessibilidade, justificativa, cache isolado por namespace; sem publicação automática.
-2. Auditoria editorial integral: inventário de todas as questões, validação de gabarito, comentário explicativo, figuras e exceções; não inventar conteúdo.
+2. Correção pontual de gabaritos: localizar apenas marcadores explícitos de resposta não encontrada/não explicitada, recuperar a resposta com base na fonte ou resolução existente e manter pendente qualquer caso sem evidência suficiente.
 3. Testes e integridade: validação JSON, parser, IDs estáveis, referências e regressões.
 4. API e autenticação: contas, master protegida, permissões por módulo, sessões, rate limiting e auditoria.
 5. PostgreSQL: progresso multiusuário, versões, migrações, backup/restore e sincronização offline.
@@ -51,12 +51,13 @@ Arquivar com `deleted_at`, `deleted_by`, `deletion_reason` e `status`. Questão 
 ## Regra de release
 CI pode validar branches e PRs. Publicação deve ocorrer somente por acionamento manual consciente a partir da referência aprovada. Não usar `push` para `main` como gatilho de deploy.
 
-## Auditoria estrutural inicial — 17/12/2026
-Execução do workflow `Validate Aprova360` sobre a base atual (95 arquivos de questões):
-- 9.203 questões inventariadas.
-- 103 arquivos JSON válidos no diretório `public`.
-- 24 questões classificadas como `INCOMPLETA` por ausência de gabarito exigido ou comentário.
-- 9.179 classificadas como `REVISAR`, pois ainda não possuem aprovação editorial humana registrada no campo `editorialReview`.
-- 0 classificadas como `COMPLETA` ou `EXCEÇÃO` aprovada.
+## Correção pontual de respostas não encontradas — 17/12/2026
 
-Interpretação obrigatória: os 9.179 itens em `REVISAR` não são automaticamente defeituosos; o classificador exige registro de revisão semântica humana. A auditoria automática não confirma a correção do gabarito nem a suficiência técnico-científica do comentário. Nenhum conteúdo foi alterado nesta auditoria.
+Escopo restrito aos registros cujo campo de gabarito estava explicitamente marcado como `não explicitado no PDF (ver comentário)`. Foram localizados e corrigidos dois registros, usando exclusivamente a resolução comentada já presente em cada questão:
+
+- `farmacia:21:1` — alternativa D (Toxicologia Social).
+- `portugues:07:1` — alternativa A (sujeito “você”).
+
+Nos dois casos, `gabarito` e `gabaritoRaw` foram preenchidos, `scorable` foi habilitado e `gabaritoNote` registra que a resposta foi recuperada do comentário existente. Nenhum enunciado, alternativa ou comentário foi reescrito.
+
+O script `scripts/audit_question_completeness.py` verifica somente marcadores explícitos de resposta não encontrada/não explicitada. Ele não faz auditoria geral dos comentários nem tenta inferir respostas.
