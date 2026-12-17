@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Find only questions explicitly marked as having an unavailable/unfound answer.
+"""Find only explicit unavailable-answer markers in Aprova360 questions.
 
-This is intentionally narrow: it does not audit all explanations, infer answers,
-or flag every non-scorable question.
+Questions whose source is explicitly an image in the original PDF are reported
+as pending-source exceptions; they are not silently marked as answered.
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ def main() -> int:
     args = parser.parse_args()
 
     unresolved = []
+    pending_source = []
     invalid = []
     files = sorted(DATA.glob("*/aula-*.json"))
     for file in files:
@@ -41,19 +42,28 @@ def main() -> int:
             note = str(q.get("gabaritoNote") or "")
             marker = MARKER.search(raw) or MARKER.search(note)
             if marker:
-                unresolved.append({
+                item = {
                     "id": q.get("id"),
                     "file": str(file.relative_to(ROOT)),
                     "gabarito": q.get("gabarito"),
                     "marker": marker.group(0),
-                })
+                }
+                statement = str(q.get("statement") or "").lower()
+                image_pending = (
+                    "imagem no pdf original" in statement
+                    or "enunciado/alternativas em imagem" in statement
+                    or "não extraível como texto" in statement
+                )
+                (pending_source if image_pending else unresolved).append(item)
 
     report = {
         "scope": "Somente marcadores explícitos de resposta não encontrada/não explicitada.",
         "filesScanned": len(files),
         "unresolvedMarkers": len(unresolved),
+        "pendingOriginalImageSource": len(pending_source),
         "invalidJsonFiles": invalid,
         "items": unresolved,
+        "pendingSourceItems": pending_source,
     }
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
@@ -61,7 +71,8 @@ def main() -> int:
         args.output.write_text(rendered + "\n", encoding="utf-8")
 
     print(f"Arquivos examinados: {len(files)}")
-    print(f"Marcadores explícitos pendentes: {len(unresolved)}")
+    print(f"Marcadores sem resposta recuperada: {len(unresolved)}")
+    print(f"Questões pendentes por dependerem de imagem do PDF original: {len(pending_source)}")
     print(f"Arquivos JSON inválidos: {len(invalid)}")
     for item in unresolved:
         print(f"- {item['id']} ({item['file']}): {item['marker']}")
