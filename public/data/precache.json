@@ -1,8 +1,10 @@
 {
-  "version": "5c28ffbf9977342b",
+  "version": "aprovado-brand-20261217",
   "files": [
     ".nojekyll",
+    "brand-mark.svg",
     "css/app.css",
+    "css/brand.css",
     "data/farmacia/aula-00.json",
     "data/farmacia/aula-01.json",
     "data/farmacia/aula-02.json",
@@ -110,6 +112,7 @@
     "icons/icon-maskable-512.png",
     "index.html",
     "js/app.js",
+    "js/brand.js",
     "manifest.json",
     "version.js"
   ]

@@ -1,16 +1,16 @@
 {
-  "name": "Aprova360",
-  "short_name": "Aprova360",
+  "name": "APROVADO",
+  "short_name": "APROVADO",
   "description": "Questões de Farmácia, Português, Informática, Raciocínio Lógico e Harrison (Autoavaliação) para concursos públicos.",
   "lang": "pt-BR",
   "dir": "ltr",
-  "id": "/Aprova360/",
-  "start_url": "/Aprova360/",
-  "scope": "/Aprova360/",
+  "id": "/aprovado/",
+  "start_url": "/aprovado/",
+  "scope": "/aprovado/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eff6ff",
-  "theme_color": "#1d4ed8",
+  "background_color": "#f4f7fc",
+  "theme_color": "#2458d3",
   "icons": [
     {
       "src": "icons/icon-192.png",

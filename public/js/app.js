@@ -340,23 +340,10 @@ async function renderHome(indexes, token) {
   const grandTotal = SUBJECTS.reduce((sum, subject) => sum + sumAulas(indexes[subject.id]), 0);
   const grand = tally("", grandTotal);
   if (token != null && token !== renderToken) return;
-  main.innerHTML = `<section class="hero">
-      <p class="eyebrow">Concursos públicos</p>
-      <h1>Aprova360</h1>
-      <p class="lede">Farmácia, Português, Informática, Raciocínio Lógico e Harrison (Autoavaliação), uma questão por vez. O progresso fica neste aparelho.</p>
-    </section>
-    ${resumeBlock}
-    <div class="stats-row">
-      <div class="stat"><b>${formatInt(grand.done)}</b><span>estudadas</span></div>
-      <div class="stat"><b>${formatPct(grand.accuracy)}</b><span>acurácia</span></div>
-      <div class="stat"><b>${formatInt(grand.wrong)}</b><span>erros</span></div>
-    </div>
-    <div class="subject-grid">${cards}</div>
-    <div class="section-head"><h2>Painel</h2><a href="#/painel">Abrir</a></div>
-    <div class="actions">
-      <button type="button" class="ghost" id="export">Exportar progresso</button>
-      <button type="button" class="ghost" id="import">Importar progresso</button>
-    </div>`;
+  main.innerHTML = `<section class="brand-hero"><div class="brand-hero-copy"><p class="brand-kicker"><span class="pulse-dot"></span> PLATAFORMA DE PREPARAÇÃO</p><h1 id="brand-title">Sua próxima<br><span>aprovação</span> começa aqui.</h1><p class="brand-lede">Estude com método, acompanhe sua evolução e transforme preparação em resultado. Um passo de cada vez, com consistência.</p><div class="brand-hero-actions"><a class="brand-cta" href="#/farmacia">Começar a estudar <span>↗</span></a><a class="brand-secondary" href="#/painel">Ver meu desempenho</a></div><div class="brand-proof"><span class="proof-mark">✓</span> Seu ritmo. Sua evolução. Seu objetivo.</div></div><div class="brand-hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emblem"><img src="brand-mark.svg" alt=""></div><div class="float-card float-card-top"><span class="float-icon">↗</span><span><b>Progresso contínuo</b><small>Uma questão por vez</small></span></div><div class="float-card float-card-bottom"><span class="float-check">✓</span><span><b>Foco no resultado</b><small>Estude com direção</small></span></div></div></section>
+    <section class="brand-section-head"><div><p class="eyebrow">SUA JORNADA</p><h2>Escolha por onde começar</h2><p>Conteúdo organizado para manter sua preparação em movimento.</p></div><span class="brand-section-index">01 / 05</span></section>
+    ${resumeBlock}<div class="stats-row brand-stats"><div class="stat"><b>${formatInt(grand.done)}</b><span>questões estudadas</span></div><div class="stat"><b>${formatPct(grand.accuracy)}</b><span>taxa de acerto</span></div><div class="stat"><b>${formatInt(grand.wrong)}</b><span>respostas incorretas</span></div></div><div class="subject-grid brand-subject-grid">${cards}</div>
+    <section class="brand-bottom"><div><p class="eyebrow">ACOMPANHE SUA EVOLUÇÃO</p><h2>Consistência gera resultado.</h2><p>Revise seu histórico, identifique pontos de melhoria e mantenha o foco no que importa.</p></div><a class="brand-cta" href="#/painel">Abrir painel <span>↗</span></a></section><div class="brand-data-note">Nesta versão, o progresso permanece salvo neste dispositivo. A sincronização segura por conta será habilitada após a integração de autenticação e banco de dados.</div><div class="section-head"><h2>Ferramentas</h2><a href="#/painel">Painel completo ↗</a></div><div class="actions"><button type="button" class="ghost" id="export">Exportar progresso</button><button type="button" class="ghost" id="import">Importar progresso</button></div>`;
   document.querySelector("#export").addEventListener("click", exportProgress);
   document.querySelector("#import").addEventListener("click", importProgress);
 }

@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e3b34">
-  <meta name="description" content="Aprova360 — questões de Farmácia, Português, Informática, Raciocínio Lógico e Harrison (Autoavaliação) para concursos públicos.">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="APROVADO — preparação inteligente para concursos públicos.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Aprova360">
-  <title>Aprova360</title>
+  <meta name="apple-mobile-web-app-title" content="APROVADO">
+  <title>APROVADO — sua aprovação começa aqui</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/brand.css">
   <script>
     try {
       var saved = JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}");
@@ -21,14 +25,15 @@
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.palette = saved.palette || "blue";
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === "dark" ? "#121614" : "#0e3b34";
+      if (meta) meta.content = theme === "dark" ? "#0b1728" : "#0b1f3a";
     } catch (error) {}
   </script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="top">
-    <a class="brand" href="#/">Aprova360</a>
+    <a class="brand" href="#/" aria-label="APROVADO — início"><img src="brand-mark.svg" alt="" width="34" height="34"><span>aprovado</span></a>
+    <div class="top-meta"><span class="top-date" id="brand-date"></span><time id="brand-clock"></time></div>
     <span class="spacer"></span>
     <button type="button" class="install-btn" id="install" hidden>Instalar app</button>
     <button type="button" class="icon-btn" id="appearance" aria-label="Configurar aparência" title="Aparência">Aa</button>
@@ -43,5 +48,6 @@
   <dialog id="dialog"></dialog>
   <script src="version.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/brand.js"></script>
 </body>
 </html>
