@@ -48,7 +48,7 @@ jobs:
           print(f"{len(files)} arquivos JSON válidos.")
           PY
 
-      - name: Generate editorial completeness report
+      - name: Find unresolved answer markers
         run: python scripts/audit_question_completeness.py --output "${{ runner.temp }}/editorial-audit.json"
 
       - name: Upload editorial audit
