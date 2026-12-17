@@ -53,11 +53,24 @@ CI pode validar branches e PRs. Publicação deve ocorrer somente por acionament
 
 ## Correção pontual de respostas não encontradas — 17/12/2026
 
-Escopo restrito aos registros cujo campo de gabarito estava explicitamente marcado como `não explicitado no PDF (ver comentário)`. Foram localizados e corrigidos dois registros, usando exclusivamente a resolução comentada já presente em cada questão:
+O inventário identificou 59 questões com marcador explícito de gabarito não encontrado/não explicitado.
 
-- `farmacia:21:1` — alternativa D (Toxicologia Social).
-- `portugues:07:1` — alternativa A (sujeito “você”).
+Resultado na branch:
+- **48 gabaritos recuperados**, a partir de comentários existentes, cálculos demonstráveis ou gabaritos oficiais/localizados.
+- **2 questões anuladas** identificadas pela própria justificativa; permanecem sem pontuação e foram marcadas como `ANULADA`.
+- **9 questões continuam pendentes**, pois enunciado e alternativas dependem de imagens do PDF original que não estão disponíveis no repositório. Não foi inventada resposta para esses itens.
 
-Nos dois casos, `gabarito` e `gabaritoRaw` foram preenchidos, `scorable` foi habilitado e `gabaritoNote` registra que a resposta foi recuperada do comentário existente. Nenhum enunciado, alternativa ou comentário foi reescrito.
+Questões pendentes por falta da imagem original:
+- `informatica:11:21`
+- `portugues:01:21`, `portugues:08:3`, `portugues:09:22`
+- `raciocinio:00:32`, `raciocinio:01:28`, `raciocinio:06:13`, `raciocinio:06:20`, `raciocinio:06:21`
 
-O script `scripts/audit_question_completeness.py` verifica somente marcadores explícitos de resposta não encontrada/não explicitada. Ele não faz auditoria geral dos comentários nem tenta inferir respostas.
+Respostas oficiais externas utilizadas para conferir casos específicos:
+- Farmácia, IADES 2022, Tipo U, questão 24: alternativa E.
+- Farmácia, FCC/PM-AP 2018, Tipo 1, questão 34: alternativa E.
+- Farmácia, FGV/PC-AM 2022, questão sobre morfina: alternativa D.
+- Raciocínio, VUNESP/São Bernardo do Campo 2023, questão de razão entre matrículas: alternativa E.
+
+O script `scripts/audit_question_completeness.py` verifica exclusivamente esses marcadores. Ele separa itens efetivamente sem resposta recuperada das exceções cuja fonte é uma imagem do PDF original. A CI falha para novos marcadores não resolvidos ou JSON inválido; as 9 exceções de imagem ficam registradas no relatório, sem serem declaradas como respondidas.
+
+Nenhum enunciado ou alternativa foi reescrito. Comentários só receberam complemento nos itens em que isso era necessário para explicar a resposta recuperada ou sinalizar conflito com o gabarito oficial.
