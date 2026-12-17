@@ -82,6 +82,7 @@ def main() -> int:
         try:
             payload = json.loads(file.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
+            report["summary"]["JSON_INVALIDO"] += 1
             report["items"].append({"file": str(file.relative_to(ROOT)), "status": "JSON_INVALIDO", "reasons": [str(exc)]})
             continue
 
