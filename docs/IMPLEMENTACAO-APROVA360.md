@@ -50,3 +50,13 @@ Arquivar com `deleted_at`, `deleted_by`, `deletion_reason` e `status`. Questão 
 
 ## Regra de release
 CI pode validar branches e PRs. Publicação deve ocorrer somente por acionamento manual consciente a partir da referência aprovada. Não usar `push` para `main` como gatilho de deploy.
+
+## Auditoria estrutural inicial — 17/12/2026
+Execução do workflow `Validate Aprova360` sobre a base atual (95 arquivos de questões):
+- 9.203 questões inventariadas.
+- 103 arquivos JSON válidos no diretório `public`.
+- 24 questões classificadas como `INCOMPLETA` por ausência de gabarito exigido ou comentário.
+- 9.179 classificadas como `REVISAR`, pois ainda não possuem aprovação editorial humana registrada no campo `editorialReview`.
+- 0 classificadas como `COMPLETA` ou `EXCEÇÃO` aprovada.
+
+Interpretação obrigatória: os 9.179 itens em `REVISAR` não são automaticamente defeituosos; o classificador exige registro de revisão semântica humana. A auditoria automática não confirma a correção do gabarito nem a suficiência técnico-científica do comentário. Nenhum conteúdo foi alterado nesta auditoria.
