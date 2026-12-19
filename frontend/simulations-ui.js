@@ -132,11 +132,17 @@ export function mountSimulationCenter({ runtime, getArchivedIds = () => [] }) {
       });
     }
   };
-  const loadAllTopics = async () => {
+  const loadSelectedTopics = async (subjectFilter, topicFilter) => {
     const data = await loadReport();
-    for (const subject of data) {
-      for (const topic of subject.aulas || []) await loadTopic(subject.subject, topic.n);
+    const tasks = [];
+    for (const subject of data.filter((item) => subjectFilter === "all" || item.subject === subjectFilter)) {
+      for (const topic of subject.aulas || []) {
+        const key = subject.subject + ":" + String(topic.n).padStart(2, "0");
+        if (topicFilter !== "all" && key !== topicFilter) continue;
+        tasks.push(loadTopic(subject.subject, topic.n));
+      }
     }
+    await Promise.all(tasks);
   };
   const close = () => {
     if (timerId) clearInterval(timerId);
@@ -198,7 +204,7 @@ export function mountSimulationCenter({ runtime, getArchivedIds = () => [] }) {
         if (busy) return;
         busy = true; startButton.disabled = true; startButton.textContent = "Preparando questões…"; error.replaceChildren();
         try {
-          await loadAllTopics();
+          await loadSelectedTopics(subject.select.value, topic.select.value);
           const archived = new Set(getArchivedIds());
           let pool = catalog.filter((q) => !archived.has(q.id));
           if (subject.select.value !== "all") pool = pool.filter((q) => q.subject === subject.select.value);
@@ -212,7 +218,7 @@ export function mountSimulationCenter({ runtime, getArchivedIds = () => [] }) {
           deadline = active.duration ? active.startedAt + active.duration * 60000 : null;
           if (deadline) localStorage.setItem("aprovado-sim-deadline:" + active.id, String(deadline));
           showQuestion();
-        } catch (error) { showError(error, error.message || "Não foi possível iniciar o simulado."); }
+        } catch (error) { showError(form, error.message || "Não foi possível iniciar o simulado."); }
         finally { busy = false; startButton.disabled = false; startButton.textContent = "Iniciar simulado"; }
       }}, "Iniciar simulado");
       form.append(error, $("div", { className: "sim-actions" }, ""), startButton);
@@ -322,12 +328,14 @@ export function mountSimulationCenter({ runtime, getArchivedIds = () => [] }) {
       const wrap = shell("Resultado do simulado", "Resultado calculado e persistido pelo servidor.");
       const panel = $("section", { className: "sim-panel" });
       const accuracy = Math.round(result.correctCount / Math.max(1, result.questionCount) * 100);
-      panel.append($("div", { className: "sim-kpis" },
+      const kpis = $("div", { className: "sim-kpis" });
+      kpis.append(
         $("span", {}, `${result.correctCount} acertos`),
         $("span", {}, `${result.wrongCount} erros`),
         $("span", {}, `${result.answeredCount}/${result.questionCount} respondidas`),
         $("span", {}, `${accuracy}% de aproveitamento`),
-      ));
+      );
+      panel.append(kpis);
       panel.append($("p", { className: "sim-muted" }, "As tentativas e o histórico foram preservados na sua conta."));
       wrap.append(panel, $("button", { type: "button", className: "primary", onClick: () => { active = null; showHome(); } }, "Voltar à central"));
       active = null; answers = new Map(); deadline = null;
