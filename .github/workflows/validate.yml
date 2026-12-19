@@ -43,6 +43,8 @@ jobs:
           node --check public/js/cloud-loader.js
           node --check public/js/cloud.bundle.js
           node --check public/config.js
+          node --check scripts/test-convex-local.mjs
+          node --check scripts/test-cloud-e2e.mjs
 
       - name: Type-check Convex backend
         run: npm run typecheck
@@ -51,6 +53,11 @@ jobs:
         run: |
           npm run cloud:build
           git diff --exit-code -- public/js/cloud.bundle.js
+
+      - name: Ensure generated content and PWA cache are up to date
+        run: |
+          python scripts/parse_questions.py
+          git diff --exit-code -- public/data public/sw.js public/version.js
 
       - name: Validate JSON files
         run: |
@@ -66,6 +73,51 @@ jobs:
 
       - name: Unit, integrity and parser reproducibility tests
         run: npm test
+
+      - name: Install Chromium for browser tests
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Run browser, accessibility and offline PWA tests
+        run: |
+          export BROWSER_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          test -n "$BROWSER_PATH"
+          npm run test:browser
+
+      - name: Run Convex integration and cloud E2E against isolated local backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx convex dev > "$RUNNER_TEMP/convex-local.log" 2>&1 &
+          CONVEX_PID=$!
+          trap 'kill "$CONVEX_PID" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in $(seq 1 120); do
+            if grep -q "Convex functions ready" "$RUNNER_TEMP/convex-local.log"; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$CONVEX_PID" 2>/dev/null; then
+              cat "$RUNNER_TEMP/convex-local.log"
+              exit 1
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            cat "$RUNNER_TEMP/convex-local.log"
+            echo "Convex local backend did not become ready in time."
+            exit 1
+          fi
+
+          cat "$RUNNER_TEMP/convex-local.log"
+          grep -q '^CONVEX_URL=' .env.local
+          npm run cloud:seed:questions
+          npm run test:convex
+
+          export BROWSER_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          test -n "$BROWSER_PATH"
+          npm run test:cloud-e2e
 
       - name: Find unresolved answer markers
         run: python scripts/audit_question_completeness.py --output "${{ runner.temp }}/editorial-audit.json"
