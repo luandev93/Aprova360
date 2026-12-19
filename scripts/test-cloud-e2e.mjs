@@ -164,6 +164,16 @@ async function waitServerState(username, check, timeout = 30000) {
   throw new Error(`Tempo esgotado aguardando estado do servidor: ${JSON.stringify(last)}`);
 }
 
+async function signIn(username) {
+  const anonymous = new ConvexHttpClient(CONVEX_URL);
+  const result = await anonymous.mutation("auth:signInWithUsernamePassword", {
+    username,
+    password: PASSWORD,
+  });
+  assert.equal(result.status, "complete", JSON.stringify(result));
+  return new ConvexHttpClient(CONVEX_URL, { auth: result.tokens.accessToken });
+}
+
 async function selectDialogInput(selector, value) {
   await page.locator(selector).fill(value);
 }
