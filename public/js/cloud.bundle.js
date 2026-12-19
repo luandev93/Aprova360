@@ -6426,12 +6426,21 @@
             const count = Number(quantity.select.value);
             if (pool.length < count) throw new Error(`H\xE1 apenas ${pool.length} quest\xF5es ativas neste filtro; reduza a quantidade.`);
             const picked = shuffle(pool).slice(0, count);
-            const started = await runtime2.startSimulation({ title: "Simulado personalizado", questionIds: picked.map((q) => q.id) });
-            active = { id: started.simulationId, questions: picked, startedAt: started.startedAt, duration: Number(duration.select.value) };
+            const durationMinutes = Number(duration.select.value);
+            const started = await runtime2.startSimulation({
+              title: "Simulado personalizado",
+              questionIds: picked.map((q) => q.id),
+              durationMinutes
+            });
+            active = {
+              id: started.simulationId,
+              questions: picked,
+              startedAt: started.startedAt,
+              duration: durationMinutes
+            };
             answers = /* @__PURE__ */ new Map();
             currentIndex = 0;
-            deadline = active.duration ? active.startedAt + active.duration * 6e4 : null;
-            if (deadline) localStorage.setItem("aprovado-sim-deadline:" + active.id, String(deadline));
+            deadline = started.deadlineAt ?? null;
             showQuestion();
           } catch (error2) {
             showError(form, error2.message || "N\xE3o foi poss\xEDvel iniciar o simulado.");
@@ -6560,14 +6569,18 @@
         }));
         const questions = detail.questionIds.map((id) => catalog.find((question) => question.id === id));
         if (questions.some((question) => !question)) throw new Error("N\xE3o foi poss\xEDvel reconstruir todas as quest\xF5es deste simulado.");
-        active = { id: summary.simulationId, questions, startedAt: summary.startedAt, duration: 0 };
+        active = {
+          id: summary.simulationId,
+          questions,
+          startedAt: summary.startedAt,
+          duration: detail.simulation.durationMinutes ?? 0
+        };
         answers = new Map(detail.answers.map((answer) => [answer.questionId, {
           choice: answer.choice,
           correct: answer.correct
         }]));
         currentIndex = Math.max(0, questions.findIndex((question) => !answers.has(question.id)));
-        const storedDeadline = Number(localStorage.getItem("aprovado-sim-deadline:" + active.id));
-        deadline = Number.isFinite(storedDeadline) && storedDeadline > 0 ? storedDeadline : null;
+        deadline = detail.simulation.deadlineAt ?? null;
         showQuestion();
         updateClock();
       } catch (error) {
@@ -6598,7 +6611,6 @@
         const result = await runtime2.finishSimulation(active.id);
         if (timerId) clearInterval(timerId);
         timerId = null;
-        if (deadline) localStorage.removeItem("aprovado-sim-deadline:" + active.id);
         const wrap = shell("Resultado do simulado", "Resultado calculado e persistido pelo servidor.");
         const panel = $("section", { className: "sim-panel" });
         const accuracy = Math.round(result.correctCount / Math.max(1, result.questionCount) * 100);
