@@ -1,8 +1,12 @@
 {
-  "version": "5c28ffbf9977342b",
+  "version": "4539a0f128de074a",
   "files": [
     ".nojekyll",
+    "brand-mark.svg",
+    "config.js",
     "css/app.css",
+    "css/auth.css",
+    "css/brand.css",
     "data/farmacia/aula-00.json",
     "data/farmacia/aula-01.json",
     "data/farmacia/aula-02.json",
@@ -103,6 +107,7 @@
     "data/raciocinio/aula-14.json",
     "data/raciocinio/aula-15.json",
     "data/raciocinio/index.json",
+    "favicon.svg",
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
     "icons/icon-512.png",
@@ -110,6 +115,9 @@
     "icons/icon-maskable-512.png",
     "index.html",
     "js/app.js",
+    "js/brand.js",
+    "js/cloud-loader.js",
+    "js/cloud.bundle.js",
     "manifest.json",
     "version.js"
   ]

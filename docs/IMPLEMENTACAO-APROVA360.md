@@ -1,5 +1,7 @@
 # Aprova360 — plano de implementação e decisões técnicas
 
+> **Revisão de escopo (17/12/2026):** o proprietário alterou a decisão de banco desta etapa para **Convex**. O plano PostgreSQL abaixo fica registrado como histórico das etapas 1–3 e dos requisitos que continuam válidos (isolamento, arquivamento lógico, histórico, acessibilidade e release manual). A arquitetura e a operação atuais estão em [`CONVEX-AUTENTICACAO-PROGRESSO.md`](CONVEX-AUTENTICACAO-PROGRESSO.md) e [`OPERACAO-CONVEX.md`](OPERACAO-CONVEX.md). O nome do produto no frontend atual é APROVADO.
+
 ## Estado e proteção
 - Branch de trabalho: `feat/aprova360-foundation-2026-12`.
 - `main` e GitHub Pages de produção não devem ser alterados durante o desenvolvimento.
@@ -58,12 +60,14 @@ O inventário identificou 59 questões com marcador explícito de gabarito não 
 Resultado na branch:
 - **48 gabaritos recuperados**, a partir de comentários existentes, cálculos demonstráveis ou gabaritos oficiais/localizados.
 - **2 questões anuladas** identificadas pela própria justificativa; permanecem sem pontuação e foram marcadas como `ANULADA`.
-- **9 questões continuam pendentes**, pois enunciado e alternativas dependem de imagens do PDF original que não estão disponíveis no repositório. Não foi inventada resposta para esses itens.
+- **9 questões foram excluídas do catálogo publicado**, pois enunciado e alternativas dependiam de imagens do PDF original indisponíveis no repositório. Não foi inventada resposta para esses itens.
 
-Questões pendentes por falta da imagem original:
+IDs removidos do catálogo ativo:
 - `informatica:11:21`
 - `portugues:01:21`, `portugues:08:3`, `portugues:09:22`
 - `raciocinio:00:32`, `raciocinio:01:28`, `raciocinio:06:13`, `raciocinio:06:20`, `raciocinio:06:21`
+
+O parser exclui esses IDs na geração do catálogo, os JSON publicados e os índices foram atualizados, e os testes verificam que nenhum dos nove aparece no catálogo ativo. Os arquivos-fonte consolidados permanecem no repositório como material bruto de referência, mas esses registros não são disponibilizados aos usuários.
 
 Respostas oficiais externas utilizadas para conferir casos específicos:
 - Farmácia, IADES 2022, Tipo U, questão 24: alternativa E.
