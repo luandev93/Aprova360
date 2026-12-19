@@ -6455,6 +6455,11 @@
           info.append($("strong", {}, item.title || "Simulado"), $("div", { className: "sim-muted" }, `${fmtDate(item.startedAt)} \xB7 ${item.answeredCount}/${item.questionCount} respondidas`));
           const result = item.status === "completed" ? `${item.correctCount} acertos \xB7 ${Math.round(item.correctCount / Math.max(1, item.questionCount) * 100)}%` : item.status === "in_progress" ? "Em andamento" : "Abandonado";
           row.append(info, $("strong", {}, result));
+          if (item.status === "in_progress") {
+            row.append($("button", { type: "button", className: "ghost", onClick: () => {
+              void resumeSimulation(item);
+            } }, "Retomar"));
+          }
           historyList.append(row);
         }
         wrap.append(historyPanel);
@@ -6502,7 +6507,9 @@
             const feedback = $("p", { className: "sim-note", role: "status" }, result.correct ? "Resposta correta." : "Resposta incorreta. A corre\xE7\xE3o foi confirmada pelo servidor.");
             panel.append(feedback);
             updateProgress();
-            if (answers.size === active.questions.length) finishSimulation();
+            if (answers.size === active.questions.length) setTimeout(() => {
+              void finishSimulation();
+            }, 0);
           } catch (error) {
             showError(panel, error.message || "N\xE3o foi poss\xEDvel registrar a resposta. Tente novamente.");
             for (const node of options.querySelectorAll("button")) node.disabled = false;
@@ -6536,6 +6543,38 @@
       setMain(wrap);
       updateClock();
       if (deadline && !timerId) timerId = setInterval(updateClock, 1e3);
+    };
+    const resumeSimulation = async (summary) => {
+      if (busy) return;
+      busy = true;
+      try {
+        const detail = await runtime2.getMySimulation(summary.simulationId);
+        if (!detail) throw new Error("Este simulado n\xE3o est\xE1 dispon\xEDvel nesta conta.");
+        const topicKeys = [...new Set(detail.questionIds.map((id) => {
+          const parts = id.split(":");
+          return parts.length >= 3 ? parts[0] + ":" + parts[1] : "";
+        }).filter(Boolean))];
+        await Promise.all(topicKeys.map((key) => {
+          const [subject, aula] = key.split(":");
+          return loadTopic(subject, Number(aula));
+        }));
+        const questions = detail.questionIds.map((id) => catalog.find((question) => question.id === id));
+        if (questions.some((question) => !question)) throw new Error("N\xE3o foi poss\xEDvel reconstruir todas as quest\xF5es deste simulado.");
+        active = { id: summary.simulationId, questions, startedAt: summary.startedAt, duration: 0 };
+        answers = new Map(detail.answers.map((answer) => [answer.questionId, {
+          choice: answer.choice,
+          correct: answer.correct
+        }]));
+        currentIndex = Math.max(0, questions.findIndex((question) => !answers.has(question.id)));
+        const storedDeadline = Number(localStorage.getItem("aprovado-sim-deadline:" + active.id));
+        deadline = Number.isFinite(storedDeadline) && storedDeadline > 0 ? storedDeadline : null;
+        showQuestion();
+        updateClock();
+      } catch (error) {
+        showError(document.querySelector(".sim-wrap") || main, error.message || "N\xE3o foi poss\xEDvel retomar o simulado.");
+      } finally {
+        busy = false;
+      }
     };
     const updateProgress = () => {
       const node = document.querySelector(".sim-progress i");
