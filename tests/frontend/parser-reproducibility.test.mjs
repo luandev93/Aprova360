@@ -49,9 +49,13 @@ test(
       for (const relative of repositoryFiles) {
         const expected = readFileSync(path.join(ROOT, "public", relative));
         const actual = readFileSync(path.join(temporary, "public", relative));
+        const generatedVersion =
+          relative === "data/precache.json"
+            ? JSON.parse(actual.toString("utf8")).version
+            : null;
         assert.ok(
           expected.equals(actual),
-          `regeneração divergente em public/${relative}; rode python scripts/parse_questions.py`,
+          `regeneração divergente em public/${relative}; versão gerada: ${generatedVersion ?? "n/a"}; rode python scripts/parse_questions.py`,
         );
       }
     } finally {
