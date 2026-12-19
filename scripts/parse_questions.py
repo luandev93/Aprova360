@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Convert the consolidated Farmácia and Português markdown files into
-per-aula JSON for the Aprova360 static site.
+"""Convert the consolidated source markdown files into per-aula JSON for the
+APROVADO static site.
 
 The script copies question text as it appears. It does not rewrite wording,
-fill gaps, or invent gabaritos, comments, or tips.
+fill gaps, or invent gabaritos, comments, or tips. The only editorial changes
+applied are the validated overrides in scripts/editorial_overrides.json, whose
+ids are limited to records that had an explicit unavailable-answer marker.
 
 Usage:
   python3 scripts/parse_questions.py
@@ -21,6 +23,64 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "sources"
 PUBLIC = ROOT / "public"
 DATA = PUBLIC / "data"
+OVERRIDES_PATH = ROOT / "scripts" / "editorial_overrides.json"
+
+# Exclusão definitiva do catálogo ativo: questões sem enunciado/alternativas
+# recuperáveis do material original. As fontes internas permanecem para rastreabilidade.
+EXCLUDED_QUESTION_IDS = frozenset({
+    "informatica:11:21",
+    "portugues:01:21",
+    "portugues:08:3",
+    "portugues:09:22",
+    "raciocinio:00:32",
+    "raciocinio:01:28",
+    "raciocinio:06:13",
+    "raciocinio:06:20",
+    "raciocinio:06:21",
+})
+
+
+def load_editorial_overrides() -> dict[str, dict]:
+    """Correções pontuais de gabarito já validadas editorialmente (PR #9).
+
+    Elas existem apenas para registros que tinham marcador explícito de
+    resposta não encontrada/não explicitada e precisam sobreviver quando o
+    parser regenera os JSON a partir de sources/. O overlay não altera
+    enunciados, alternativas nem questões fora desse escopo.
+    """
+    if not OVERRIDES_PATH.exists():
+        return {}
+    data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("editorial_overrides.json deve ser um objeto por id de questão")
+    return data
+
+
+EDITORIAL_OVERRIDES = load_editorial_overrides()
+EDITORIAL_OVERRIDE_FIELDS = {
+    "gabarito",
+    "gabaritoRaw",
+    "gabaritoNote",
+    "scorable",
+    "comment",
+}
+
+
+def apply_editorial_override(question: dict) -> None:
+    override = EDITORIAL_OVERRIDES.get(question.get("id"))
+    if not override:
+        return
+    unknown = set(override) - EDITORIAL_OVERRIDE_FIELDS
+    if unknown:
+        raise ValueError(
+            f"editorial_overrides.json: campos não permitidos em {question['id']}: {sorted(unknown)}"
+        )
+    for field, value in override.items():
+        question[field] = value
+    if override.get("scorable") is True:
+        question["reason"] = None
+    elif "ANULAD" in str(question.get("gabaritoRaw") or "").upper():
+        question["reason"] = "anulada"
 
 AULA_RE = re.compile(r"^# Aula (\d+)\s*[–—-]\s*(.+?)\s*$")
 QHEAD_RE = re.compile(r"^### Questão\s+(\d+)(?:\s*\((.*)\))?\s*$")
@@ -75,13 +135,13 @@ SUBJECTS = (
         "id": "portugues",
         "name": "Português",
         "file": "Portugues_Consolidado_Aulas_00-16_9220.md",
-        "expected": 2066,
+        "expected": 2063,
     },
     {
         "id": "informatica",
         "name": "Informática",
         "file": "Informatica_Consolidado_Aulas_00-15.md",
-        "expected": 2740,
+        "expected": 2739,
         "expected_aulas": {
             0: 105,
             1: 127,
@@ -94,7 +154,7 @@ SUBJECTS = (
             8: 124,
             9: 203,
             10: 147,
-            11: 76,
+            11: 75,
             12: 54,
             13: 177,
             14: 227,
@@ -105,15 +165,15 @@ SUBJECTS = (
         "id": "raciocinio",
         "name": "Raciocínio Lógico",
         "file": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
-        "expected": 1824,
+        "expected": 1819,
         "expected_aulas": {
-            0: 262,
-            1: 164,
+            0: 261,
+            1: 163,
             2: 85,
             3: 119,
             4: 86,
             5: 57,
-            6: 129,
+            6: 126,
             7: 82,
             8: 116,
             9: 201,
@@ -517,7 +577,11 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             # Stop before a following aula heading if it sits inside the slice.
             block = lines[qstart:qend]
             try:
-                questions.append(parse_question(block, number, subject["id"]))
+                question = parse_question(block, number, subject["id"])
+                if question["id"] in EXCLUDED_QUESTION_IDS:
+                    continue
+                apply_editorial_override(question)
+                questions.append(question)
             except Exception as exc:  # noqa: BLE001 - report and continue
                 failures.append(
                     {
@@ -566,7 +630,7 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             }
         )
     total = sum(len(aula["questions"]) for aula in parsed_aulas)
-    header_count = len(q_at)
+    header_count = len(q_at) - sum(1 for question_id in EXCLUDED_QUESTION_IDS if question_id.startswith(subject["id"] + ":"))
     report = {
         "subject": subject["id"],
         "name": subject["name"],
@@ -695,7 +759,13 @@ def write_subject(subject: dict, aulas: list[dict]) -> None:
 
 def file_list(include_figs: bool = True) -> list[str]:
     files = []
-    for path in sorted(PUBLIC.rglob("*")):
+    # Ordenação explícita por caminho POSIX: o PurePath do Windows ordena
+    # ignorando maiúsculas/minúsculas e produziria outro hash no Linux.
+    paths = sorted(
+        PUBLIC.rglob("*"),
+        key=lambda item: item.relative_to(PUBLIC).as_posix(),
+    )
+    for path in paths:
         if not path.is_file():
             continue
         rel = path.relative_to(PUBLIC).as_posix()
@@ -709,11 +779,38 @@ def file_list(include_figs: bool = True) -> list[str]:
     return files
 
 
+HASH_TEXT_EXTENSIONS = {
+    ".css",
+    ".html",
+    ".js",
+    ".json",
+    ".md",
+    ".svg",
+    ".txt",
+    ".webmanifest",
+    ".xml",
+}
+
+
+def hashable_bytes(path: Path) -> bytes:
+    """Bytes usados no hash de versão.
+
+    Git pode normalizar CRLF/LF conforme a plataforma; o hash precisa ser o
+    mesmo em Windows e Linux para que o service worker e o precache gerados no
+    CI coincidam com os ativos versionados. Para arquivos de texto, normalizamos
+    as quebras de linha antes de calcular o hash. Binários permanecem intactos.
+    """
+    data = path.read_bytes()
+    if path.suffix.lower() in HASH_TEXT_EXTENSIONS:
+        data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
+
+
 def write_version_and_sw(template: str) -> str:
     digest = hashlib.sha256()
     for rel in file_list():
         digest.update(rel.encode())
-        digest.update((PUBLIC / rel).read_bytes())
+        digest.update(hashable_bytes(PUBLIC / rel))
     version = digest.hexdigest()[:16]
     files = file_list(include_figs=False)
     for extra in ("index.html", "manifest.json", "version.js"):
@@ -792,15 +889,15 @@ def main() -> int:
     q1 = farm["questions"][0]
     assert q1["n"] == 1 and q1["gabarito"] == "E" and len(q1["alternatives"]) == 5, q1["id"]
     q4 = next(q for q in farm["questions"] if q["n"] == 4)
-    assert q4["scorable"] is False and q4["comment"], q4["gabaritoRaw"]
+    # Gabarito recuperado do comentário na PR #9 (ver editorial_overrides.json).
+    assert q4["scorable"] is True and q4["gabarito"] == "E" and q4["comment"], q4["gabaritoRaw"]
     port = json.loads((DATA / "portugues" / "aula-00.json").read_text(encoding="utf-8"))
     q3 = next(q for q in port["questions"] if q["n"] == 3)
     assert q3["type"] == "ce" and q3["gabarito"] == "ERRADO", q3
     aula1 = json.loads((DATA / "portugues" / "aula-01.json").read_text(encoding="utf-8"))
     q81 = next(q for q in aula1["questions"] if q["n"] == 81)
     assert q81.get("textoBase") and "140 toques" in q81["textoBase"]["text"], "texto-base"
-    q21 = next(q for q in aula1["questions"] if q["n"] == 21)
-    assert q21["imageOnly"] and q21["scorable"] is False, q21
+    assert all(q["id"] != "portugues:01:21" for q in aula1["questions"])
     info06 = json.loads((DATA / "informatica" / "aula-06.json").read_text(encoding="utf-8"))
     q99 = next(q for q in info06["questions"] if q["n"] == 99)
     assert q99["type"] == "ce" and q99["gabarito"] == "ERRADO" and q99["scorable"], q99
@@ -811,7 +908,7 @@ def main() -> int:
     expected = next(item for item in SUBJECTS if item["id"] == "raciocinio")["expected_aulas"]
     got = {aula["n"]: aula["count"] for aula in logica["aulas"]}
     assert got == expected, got
-    assert sum(got.values()) == 1824
+    assert sum(got.values()) == 1819
     harrison = json.loads((DATA / "harrison" / "index.json").read_text(encoding="utf-8"))
     expected_h = next(item for item in SUBJECTS if item["id"] == "harrison")["expected_aulas"]
     got_h = {aula["n"]: aula["count"] for aula in harrison["aulas"]}
