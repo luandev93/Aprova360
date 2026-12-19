@@ -67,6 +67,16 @@ Questões pendentes por falta da imagem original:
 - `portugues:01:21`, `portugues:08:3`, `portugues:09:22`
 - `raciocinio:00:32`, `raciocinio:01:28`, `raciocinio:06:13`, `raciocinio:06:20`, `raciocinio:06:21`
 
+### Arquivamento das 9 pendências de fonte
+
+As nove questões acima foram marcadas como arquivadas editorialmente no frontend:
+- não aparecem em novas práticas;
+- permanecem nos arquivos de conteúdo, com seus IDs estáveis;
+- nenhum registro de progresso ou resultado histórico é apagado;
+- a lista editorial é preservada no código e combinada com a lista de arquivamento recebida do Convex.
+
+O arquivamento é provisório quanto ao conteúdo: se os PDFs originais forem recuperados e permitirem validar enunciado, alternativas e gabarito, as questões poderão passar por revisão e restauração. Até lá, não recebem gabarito inventado.
+
 Respostas oficiais externas utilizadas para conferir casos específicos:
 - Farmácia, IADES 2022, Tipo U, questão 24: alternativa E.
 - Farmácia, FCC/PM-AP 2018, Tipo 1, questão 34: alternativa E.
