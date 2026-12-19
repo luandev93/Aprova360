@@ -612,9 +612,9 @@
     "subject": "portugues",
     "name": "Português",
     "source": "Portugues_Consolidado_Aulas_00-16_9220.md",
-    "headerCount": 2066,
-    "parsed": 2066,
-    "expected": 2066,
+    "headerCount": 2063,
+    "parsed": 2063,
+    "expected": 2063,
     "failures": [],
     "aulas": [
       {
@@ -638,15 +638,13 @@
       {
         "n": 1,
         "title": "Classes de Palavras I (Substantivo, Adjetivo, Advérbio, Artigo, Numeral, Interjeição)",
-        "count": 130,
+        "count": 129,
         "scorable": 128,
         "types": {
           "ce": 39,
-          "mc": 90,
-          "image": 1
+          "mc": 90
         },
         "reasons": {
-          "nao_explicitado": 1,
           "anulada": 1
         },
         "unresolvedTexto": [],
@@ -772,16 +770,14 @@
       {
         "n": 8,
         "title": "Sintaxe do Período (Coordenação e Subordinação; Palavras QUE, SE, COMO)",
-        "count": 102,
+        "count": 101,
         "scorable": 100,
         "types": {
           "mc": 47,
           "ce": 53,
-          "image": 1,
           "open": 1
         },
         "reasons": {
-          "nao_explicitado": 1,
           "anulada": 1
         },
         "unresolvedTexto": [],
@@ -793,16 +789,16 @@
       {
         "n": 9,
         "title": "Pontuação",
-        "count": 150,
+        "count": 149,
         "scorable": 145,
         "types": {
           "ce": 63,
           "open": 2,
-          "image": 3,
+          "image": 2,
           "mc": 82
         },
         "reasons": {
-          "nao_explicitado": 3,
+          "nao_explicitado": 2,
           "imagem": 2
         },
         "unresolvedTexto": [],
@@ -953,9 +949,9 @@
     "subject": "informatica",
     "name": "Informática",
     "source": "Informatica_Consolidado_Aulas_00-15.md",
-    "headerCount": 2740,
-    "parsed": 2740,
-    "expected": 2740,
+    "headerCount": 2739,
+    "parsed": 2739,
+    "expected": 2739,
     "failures": [],
     "aulas": [
       {
@@ -1172,16 +1168,15 @@
       {
         "n": 11,
         "title": "Microsoft PowerPoint",
-        "count": 76,
+        "count": 75,
         "scorable": 74,
         "types": {
           "mc": 66,
           "ce": 8,
-          "open": 1,
-          "image": 1
+          "open": 1
         },
         "reasons": {
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1268,24 +1263,23 @@
     "subject": "raciocinio",
     "name": "Raciocínio Lógico",
     "source": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
-    "headerCount": 1824,
-    "parsed": 1824,
-    "expected": 1824,
+    "headerCount": 1819,
+    "parsed": 1819,
+    "expected": 1819,
     "failures": [],
     "aulas": [
       {
         "n": 0,
         "title": "Lógica de Proposições – Proposições, Conectivos, Tabela-Verdade, Tautologia",
-        "count": 262,
+        "count": 261,
         "scorable": 260,
         "types": {
           "ce": 68,
           "mc": 192,
-          "image": 1,
           "open": 1
         },
         "reasons": {
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1296,16 +1290,13 @@
       {
         "n": 1,
         "title": "Equivalências Lógicas e Álgebra de Proposições",
-        "count": 164,
+        "count": 163,
         "scorable": 163,
         "types": {
           "mc": 131,
-          "ce": 32,
-          "image": 1
+          "ce": 32
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -1423,16 +1414,13 @@
       {
         "n": 6,
         "title": "Operações Fundamentais, Potenciação, Radiciação e Expressões",
-        "count": 129,
+        "count": 126,
         "scorable": 126,
         "types": {
           "mc": 120,
-          "image": 3,
           "ce": 6
         },
-        "reasons": {
-          "nao_explicitado": 3
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
