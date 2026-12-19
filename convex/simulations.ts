@@ -151,9 +151,6 @@ export const submitAnswer = mutation({
     if (simulation.status !== "in_progress") {
       fail("SIMULATION_NOT_IN_PROGRESS", { status: simulation.status });
     }
-    if (simulation.deadlineAt !== undefined && now >= simulation.deadlineAt) {
-      fail("SIMULATION_TIME_EXPIRED", { deadlineAt: simulation.deadlineAt });
-    }
     if (!simulation.questionIds.includes(args.questionId)) {
       fail("QUESTION_NOT_IN_SIMULATION", { questionId: args.questionId });
     }
@@ -193,6 +190,10 @@ export const submitAnswer = mutation({
         answeredAt,
         duplicate: true,
       };
+    }
+
+    if (simulation.deadlineAt !== undefined && now >= simulation.deadlineAt) {
+      fail("SIMULATION_TIME_EXPIRED", { deadlineAt: simulation.deadlineAt });
     }
 
     const order = simulation.questionIds.indexOf(args.questionId) + 1;
