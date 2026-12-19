@@ -25,6 +25,20 @@ PUBLIC = ROOT / "public"
 DATA = PUBLIC / "data"
 OVERRIDES_PATH = ROOT / "scripts" / "editorial_overrides.json"
 
+# Exclusão definitiva do catálogo ativo: questões sem enunciado/alternativas
+# recuperáveis do material original. As fontes internas permanecem para rastreabilidade.
+EXCLUDED_QUESTION_IDS = frozenset({
+    "informatica:11:21",
+    "portugues:01:21",
+    "portugues:08:3",
+    "portugues:09:22",
+    "raciocinio:00:32",
+    "raciocinio:01:28",
+    "raciocinio:06:13",
+    "raciocinio:06:20",
+    "raciocinio:06:21",
+})
+
 
 def load_editorial_overrides() -> dict[str, dict]:
     """Correções pontuais de gabarito já validadas editorialmente (PR #9).
@@ -121,13 +135,13 @@ SUBJECTS = (
         "id": "portugues",
         "name": "Português",
         "file": "Portugues_Consolidado_Aulas_00-16_9220.md",
-        "expected": 2066,
+        "expected": 2063,
     },
     {
         "id": "informatica",
         "name": "Informática",
         "file": "Informatica_Consolidado_Aulas_00-15.md",
-        "expected": 2740,
+        "expected": 2739,
         "expected_aulas": {
             0: 105,
             1: 127,
@@ -140,7 +154,7 @@ SUBJECTS = (
             8: 124,
             9: 203,
             10: 147,
-            11: 76,
+            11: 75,
             12: 54,
             13: 177,
             14: 227,
@@ -151,15 +165,15 @@ SUBJECTS = (
         "id": "raciocinio",
         "name": "Raciocínio Lógico",
         "file": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
-        "expected": 1824,
+        "expected": 1819,
         "expected_aulas": {
-            0: 262,
-            1: 164,
+            0: 261,
+            1: 163,
             2: 85,
             3: 119,
             4: 86,
             5: 57,
-            6: 129,
+            6: 126,
             7: 82,
             8: 116,
             9: 201,
@@ -564,6 +578,8 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             block = lines[qstart:qend]
             try:
                 question = parse_question(block, number, subject["id"])
+                if question["id"] in EXCLUDED_QUESTION_IDS:
+                    continue
                 apply_editorial_override(question)
                 questions.append(question)
             except Exception as exc:  # noqa: BLE001 - report and continue
@@ -614,7 +630,7 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             }
         )
     total = sum(len(aula["questions"]) for aula in parsed_aulas)
-    header_count = len(q_at)
+    header_count = len(q_at) - sum(1 for question_id in EXCLUDED_QUESTION_IDS if question_id.startswith(subject["id"] + ":"))
     report = {
         "subject": subject["id"],
         "name": subject["name"],
@@ -882,7 +898,7 @@ def main() -> int:
     q81 = next(q for q in aula1["questions"] if q["n"] == 81)
     assert q81.get("textoBase") and "140 toques" in q81["textoBase"]["text"], "texto-base"
     q21 = next(q for q in aula1["questions"] if q["n"] == 21)
-    assert q21["imageOnly"] and q21["scorable"] is False, q21
+    assert all(q["id"] != "portugues:01:21" for q in aula1["questions"])
     info06 = json.loads((DATA / "informatica" / "aula-06.json").read_text(encoding="utf-8"))
     q99 = next(q for q in info06["questions"] if q["n"] == 99)
     assert q99["type"] == "ce" and q99["gabarito"] == "ERRADO" and q99["scorable"], q99
