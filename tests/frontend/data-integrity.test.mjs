@@ -133,7 +133,7 @@ test("auditoria editorial mantém somente as 9 pendências de fonte em imagem", 
 
 test("as 9 questões sem fonte suficiente ficam arquivadas sem exclusão", () => {
   const app = readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
-  const block = app.match(/const EDITORIAL_ARCHIVED_IDS = Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\);/);
+  const block = app.match(/const EDITORIAL_ARCHIVED_IDS = Object\.freeze\(\[([\s\S]*?)\]\);/);
   assert.ok(block, "lista editorial de arquivamento ausente");
   const archivedIds = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]).sort();
   assert.deepEqual(archivedIds, [
@@ -147,7 +147,7 @@ test("as 9 questões sem fonte suficiente ficam arquivadas sem exclusão", () =>
     "raciocinio:06:20",
     "raciocinio:06:21",
   ]);
-  assert.match(app, /if \\(archivedQuestionIds\\.has\\(question\\.id\\)\\) return false;/);
+  assert.match(app, /if \(archivedQuestionIds\.has\(question\.id\)\) return false;/);
   // Os registros continuam no catálogo e podem manter o progresso histórico.
   const allQuestions = new Map();
   for (const { file } of lessonFiles()) {
