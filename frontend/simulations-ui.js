@@ -281,7 +281,7 @@ export function mountSimulationCenter({ runtime, getArchivedIds = () => [] }) {
           const feedback = $("p", { className: "sim-note", role: "status" }, result.correct ? "Resposta correta." : "Resposta incorreta. A correção foi confirmada pelo servidor.");
           panel.append(feedback);
           updateProgress();
-          if (answers.size === active.questions.length) finishSimulation();
+          if (answers.size === active.questions.length) setTimeout(() => { void finishSimulation(); }, 0);
         } catch (error) {
           showError(panel, error.message || "Não foi possível registrar a resposta. Tente novamente.");
           for (const node of options.querySelectorAll("button")) node.disabled = false;
