@@ -5,7 +5,7 @@
  * - Usa o AuthClient oficial e framework-agnóstico do Convex Auth (SPA).
  * - Não contém regra de autorização: o servidor resolve a identidade da sessão.
  */
-import { ConvexClient } from "convex/browser";
+import { ConvexClient, ConvexHttpClient } from "convex/browser";
 import { AuthClient, defaultStorage } from "@convex-dev/auth/browser";
 import { api } from "../convex/_generated/api.js";
 
@@ -39,14 +39,20 @@ export function createCloudRuntime(config) {
     throw new Error("convexUrl não configurada");
   }
   const convex = new ConvexClient(config.convexUrl);
+  // O refresh e o signOut usam um cliente HTTP separado, seguindo exatamente o
+  // ConvexAuthProvider oficial: o websocket pode estar pausado aguardando o
+  // token, e chamar o refresh por ele criaria um deadlock.
+  const httpConvex = new ConvexHttpClient(config.convexUrl);
   const authClient = new AuthClient({
     mode: "spa",
     storage: defaultStorage(),
     storageNamespace: storageNamespaceFor(config.convexUrl),
     authApi: {
       refreshSession: (refreshToken) =>
-        convex.mutation(api.auth.refreshSession, { refreshToken }),
-      signOut: (refreshToken) => convex.mutation(api.auth.signOut, { refreshToken }),
+        httpConvex.mutation(api.auth.refreshSession, { refreshToken }),
+      signOut: async (refreshToken) => {
+        await httpConvex.mutation(api.auth.signOut, { refreshToken });
+      },
     },
   });
 
@@ -69,9 +75,9 @@ export function createCloudRuntime(config) {
     }
   }
 
-  function applyAuthToConvex() {
+  function applyAuthToConvex(force = false) {
     const snapshot = authClient.getSnapshot();
-    if (authApplied && snapshot.isAuthenticated === lastAuthenticated) return;
+    if (!force && authApplied && snapshot.isAuthenticated === lastAuthenticated) return;
     authApplied = true;
     lastAuthenticated = snapshot.isAuthenticated;
     // O Convex renova o token sob demanda chamando fetchAccessToken com
@@ -131,9 +137,11 @@ export function createCloudRuntime(config) {
     return authClient.getSnapshot();
   }
 
-  async function signIn(username, password) {
+  async function signIn(email, password) {
+    // O AuthClient v2 recebe o e-mail como identificador no componente de
+    // username; a UI e a validação tratam esse campo sempre como e-mail.
     const result = await convex.mutation(api.auth.signInWithUsernamePassword, {
-      username,
+      username: email,
       password,
     });
     if (result.status === "complete") {
@@ -145,9 +153,9 @@ export function createCloudRuntime(config) {
     return result;
   }
 
-  async function signUp(username, password) {
+  async function signUp(email, password) {
     const result = await convex.mutation(api.auth.signUpWithUsernamePassword, {
-      username,
+      username: email,
       password,
     });
     if (result.status === "complete") {
@@ -163,6 +171,15 @@ export function createCloudRuntime(config) {
     await authClient.signOut();
     applyAuthToConvex();
     notifyAuth();
+  }
+
+  async function refreshSession() {
+    // Força a validação do refresh token no servidor e renova o access token.
+    // É usado no carregamento da página para detectar sessões expiradas/revogadas
+    // sem depender apenas de uma consulta autenticada que pode ficar aguardando.
+    const token = await authClient.fetchAccessToken({ forceRefreshToken: true });
+    applyAuthToConvex(true);
+    return token;
   }
 
   async function waitForAuthentication(timeoutMs = AUTH_CONFIRM_TIMEOUT_MS) {
@@ -236,6 +253,7 @@ export function createCloudRuntime(config) {
     signIn,
     signUp,
     signOut,
+    refreshSession,
     waitForAuthentication,
     me,
     listArchivedIds,

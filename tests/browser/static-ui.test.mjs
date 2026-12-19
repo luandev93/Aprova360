@@ -89,6 +89,22 @@ async function newPage({ javascript = true } = {}) {
   return { context, page };
 }
 
+// Estes testes cobrem a UI do app já autenticado sem depender do backend. O
+// estado de sessão é injetado pela própria API usada pelo cloud-main; o fluxo
+// real de login, cadastro, logout e persistência é validado em
+// `npm run test:cloud-e2e`, contra o Convex local.
+async function forceSignedIn(page) {
+  await page.waitForFunction(
+    () =>
+      Boolean(window.AprovadoApp) &&
+      document.documentElement.dataset.auth !== "checking",
+    null,
+    { timeout: 15000 },
+  );
+  await page.evaluate(() => window.AprovadoApp.setAuthState("signed-in"));
+  await page.waitForSelector(".brand-hero");
+}
+
 async function axe(page) {
   await page.addScriptTag({ content: AXE_SOURCE });
   return await page.evaluate(async () => {
@@ -98,18 +114,18 @@ async function axe(page) {
   });
 }
 
-test("home, aula e quiz funcionam sem backend e sem botão de conta", async () => {
+test("UI autenticada: home, aula e quiz funcionam com fixture de sessão", async () => {
   const { context, page } = await newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
   assert.equal(await page.title(), "APROVADO — sua aprovação começa aqui");
   assert.equal(await page.locator(".subject-grid .card").count(), 5);
-  assert.equal(await page.locator("#cloud-account-button").count(), 0);
-  assert.equal(await page.locator("link[href='css/auth.css']").count(), 0);
+  assert.equal(await page.locator("link[href='css/auth.css']").count(), 1);
+  assert.equal(await page.locator("#auth-screen").isVisible(), false);
 
-  await page.goto(`${baseUrl}#/farmacia/00/1`, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { location.hash = "#/farmacia/00/1"; });
   await page.waitForSelector(".qcard .opt");
   assert.match(await page.locator(".q-kicker").innerText(), /Questão 1 de 40/);
   assert.ok((await page.locator("#q-title").innerText()).length > 0);
@@ -125,16 +141,16 @@ test("home, aula e quiz funcionam sem backend e sem botão de conta", async () =
   await context.close();
 });
 
-test("tema, paleta e navegação por teclado preservam o comportamento existente", async () => {
+test("UI autenticada: tema, paleta e navegação por teclado são preservados", async () => {
   const { context, page } = await newPage();
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
 
   await page.locator("#theme").click();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("porfarrev-progress-v1")).theme), "dark");
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
 
   await page.locator("#appearance").click();
@@ -144,7 +160,7 @@ test("tema, paleta e navegação por teclado preservam o comportamento existente
   assert.equal(await page.evaluate(() => document.documentElement.dataset.palette), "emerald");
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("porfarrev-progress-v1")).palette), "emerald");
 
-  await page.goto(`${baseUrl}#/farmacia/00/1`, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { location.hash = "#/farmacia/00/1"; });
   await page.waitForSelector(".qcard .opt");
   await page.locator("#conteudo").click({ position: { x: 2, y: 2 } });
   await page.keyboard.press("ArrowRight");
@@ -153,23 +169,29 @@ test("tema, paleta e navegação por teclado preservam o comportamento existente
   await context.close();
 });
 
-test("skip link, foco e estrutura semântica são utilizáveis", async () => {
+test("UI autenticada: skip link, foco e estrutura semântica são utilizáveis", async () => {
   const { context, page } = await newPage();
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
+  await page.evaluate(() => {
+    // A fixture de autenticação focou elementos da tela de acesso; posiciona o
+    // ponto de navegação sequencial no início do documento para testar o skip.
+    document.body.tabIndex = -1;
+    document.body.focus();
+  });
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Ir para o conteúdo");
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => document.activeElement?.id === "conteudo");
   assert.equal(await page.evaluate(() => document.documentElement.lang), "pt-BR");
-  assert.equal(await page.locator("h1").count(), 1);
+  assert.equal(await page.locator("#conteudo h1").count(), 1);
   await context.close();
 });
 
-test("layout não cria rolagem horizontal em celular, tablet e desktop", async () => {
+test("UI autenticada: layout não cria rolagem horizontal em celular, tablet e desktop", async () => {
   const { context, page } = await newPage();
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
   for (const viewport of [
     { width: 360, height: 800 },
     { width: 390, height: 844 },
@@ -209,10 +231,10 @@ function unexpectedSeriousViolations(result) {
     );
 }
 
-test("WCAG A/AA automatizado via axe-core na home e no quiz", async () => {
+test("UI autenticada: WCAG A/AA automatizado via axe-core na home e no quiz", async () => {
   const { context, page } = await newPage();
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero");
+  await forceSignedIn(page);
   await page.addStyleTag({
     content: "*,*::before,*::after{animation:none!important;transition:none!important;}",
   });
@@ -222,7 +244,7 @@ test("WCAG A/AA automatizado via axe-core na home e no quiz", async () => {
     [],
     "violações sérias/críticas novas na home",
   );
-  await page.goto(`${baseUrl}#/farmacia/00/1`, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { location.hash = "#/farmacia/00/1"; });
   await page.waitForSelector(".qcard .opt");
   await page.addStyleTag({
     content: "*,*::before,*::after{animation:none!important;transition:none!important;}",
@@ -236,12 +258,13 @@ test("WCAG A/AA automatizado via axe-core na home e no quiz", async () => {
   await context.close();
 });
 
-test("service worker instala o precache e permite abrir o app offline", async () => {
+test("UI autenticada: service worker permite abrir o conteúdo offline", async () => {
   const context = await browser.newContext({ serviceWorkers: "allow" });
   await context.route("https://fonts.googleapis.com/**", (route) => route.abort());
   await context.route("https://fonts.gstatic.com/**", (route) => route.abort());
   const page = await context.newPage();
   await page.goto(baseUrl, { waitUntil: "load" });
+  await forceSignedIn(page);
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -260,10 +283,9 @@ test("service worker instala o precache e permite abrir o app offline", async ()
   );
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".brand-hero", { timeout: 15000 });
+  await forceSignedIn(page);
   assert.equal(await page.title(), "APROVADO — sua aprovação começa aqui");
   const offlineCards = await page.locator(".subject-grid .card").count();
   assert.equal(offlineCards, 5);
-  assert.equal(await page.locator("#cloud-account-button").count(), 0);
   await context.close();
 });

@@ -24,26 +24,28 @@ work.
 ## Escopo e proteção
 
 - O frontend é uma PWA estática em `public/` (HTML/CSS/JS vanilla). Não migre para Next.js nem introduza React sem pedido explícito.
-- Não altere `main`, não faça merge e não execute deploy/publicação. A branch de preparação é `feat/auth-convex-persistence-2026-12`, empilhada sobre a PR #10 (`feat/aprovado-brand-home-2026-12`), que por sua vez depende da PR #9.
+- Não altere `main`, não faça merge e não execute deploy/publicação sem pedido explícito do proprietário. A branch desta entrega é `feat/login-obrigatorio-email-2026-12`, baseada em `main`; a PR deve permanecer em Draft enquanto o login não for validado contra o deployment de produção.
 - Não use credenciais pessoais, não crie contas pagas e não commite `.env.local`, `.convex/` nem segredos.
-- Mudanças visuais não pertencem a esta branch de infraestrutura. A dívida visual herdada (contraste e `.stats-row` a 360 px) está registrada no relatório.
+- A tela de acesso e o bloqueio de renderização fazem parte desta entrega de autenticação. A dívida visual herdada (contraste e `.stats-row` a 360 px) continua registrada no relatório e não deve ser ampliada.
 
 ## Arquitetura em uma tela
 
 - `convex/schema.ts`: tabelas e índices. Leia antes de alterar qualquer função.
-- `convex/auth.config.ts`, `convex/auth.ts`, `convex/convex.config.ts`: Convex Auth v2 (username + password).
+- `convex/auth.config.ts`, `convex/auth.ts`, `convex/convex.config.ts`: Convex Auth v2. A UI e o backend usam e-mail como identificador no método `username-password` existente; não há verificação de link de e-mail.
 - `convex/users.ts`: `me`, `createUser` (interna) e `setRole` (interna; única forma de virar admin).
 - `convex/progress.ts`: `syncProgress` (lote idempotente), `getMyState`, `getMyHistory`.
 - `convex/questions.ts`: catálogo derivado, arquivamento/restauração e auditoria.
 - `convex/simulations.ts`: simulados e histórico.
 - `frontend/`: fontes ESM do bundle de nuvem. Helpers puros em `frontend/sync-core.js`; UI/sync em `frontend/cloud-main.js`; cliente Convex/Auth em `frontend/cloud-runtime.js`.
 - `public/js/app.js`: frontend local. Ele expõe `window.AprovadoApp` e chama hooks de `window.AprovadoCloudHooks`.
-- `public/config.js`: URL pública do deployment; vazia = modo local. Nunca coloque segredos aqui.
+- `public/config.js`: URL pública do deployment. Vazia = tela de acesso indisponível e conteúdo bloqueado, não modo convidado. Nunca coloque segredos aqui.
 - `public/js/cloud.bundle.js` é gerado por `npm run cloud:build` (fonte em `frontend/`); não edite o bundle à mão.
 - `scripts/editorial_overrides.json` + `scripts/parse_questions.py`: preservam as 50 correções editoriais. Não remova o overlay. As 9 pendências de imagem ficam sem gabarito.
 
 ## Regras de segurança que não podem regredir
 
+- O acesso é obrigatório: sem sessão válida, o frontend não renderiza header nem conteúdo. O bloqueio visual não é a fronteira de segurança: todas as funções públicas de dados de usuário (`progress`, `simulations`, `users.me`, `questions.listArchived`) exigem sessão no servidor.
+- Os arquivos de questões em `public/data/` continuam publicamente legíveis neste repositório público; o gate de autenticação não os torna secretos. Não prometa confidencialidade do catálogo estático em relatórios.
 - Funções públicas nunca aceitam `userId` do cliente. A identidade vem de `getAuthUserId(ctx, components.auth)` e o usuário é carregado de `users`.
 - `correct` é calculado no servidor a partir de `questions.answerKey`; o cliente só envia `choice`.
 - `answerAttempts` e `questionArchiveEvents` são históricos append-only. Nada de apagar respostas, tentativas ou questões.
@@ -88,5 +90,5 @@ python scripts/parse_questions.py # regenerar dados/cache (preserva o overlay)
 - Se mudar `frontend/` ou `public/`, rode `npm run cloud:build` e, em seguida, `python scripts/parse_questions.py`; confirme que `npm test` (que inclui a reprodutibilidade do parser) passa.
 - Se mudar schema/funções, commite `convex/_generated/` atualizado.
 - Atualize os documentos afetados e registre decisões e pendências.
-- A PR deve continuar em Draft, sem merge, com base na branch da PR #10 até que a pilha #9 → #10 seja integrada.
+- A PR desta entrega mira `main` e deve continuar em Draft até o login obrigatório ser validado contra o deployment Convex de produção. Não publique com `public/config.js` vazio.
 

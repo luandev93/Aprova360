@@ -27,6 +27,109 @@
   // node_modules/@convex-dev/auth/dist/lib/password.js
   var DEFAULT_MIN_PASSWORD_LENGTH = 10;
 
+  // frontend/auth-utils.js
+  var MIN_PASSWORD_LENGTH = DEFAULT_MIN_PASSWORD_LENGTH;
+  var MAX_EMAIL_LENGTH = 100;
+  var MAX_PASSWORD_LENGTH = 100;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function normalizeEmail(value) {
+    return String(value ?? "").trim().toLowerCase();
+  }
+  function emailError(value) {
+    const email = normalizeEmail(value);
+    if (!email) return "Informe seu e-mail.";
+    if ([...email].length > MAX_EMAIL_LENGTH) {
+      return `O e-mail pode ter no m\xE1ximo ${MAX_EMAIL_LENGTH} caracteres.`;
+    }
+    if (!EMAIL_RE.test(email)) return "Informe um e-mail v\xE1lido.";
+    return null;
+  }
+  function passwordError(value, { signup = false } = {}) {
+    if (!value) return "Informe sua senha.";
+    if (typeof value !== "string") return "Informe sua senha.";
+    if ([...value].length > MAX_PASSWORD_LENGTH) {
+      return `A senha pode ter no m\xE1ximo ${MAX_PASSWORD_LENGTH} caracteres.`;
+    }
+    if (signup && /^\s|\s$/.test(value)) {
+      return "A senha n\xE3o pode come\xE7ar nem terminar com espa\xE7o.";
+    }
+    if (signup && [...value].length < MIN_PASSWORD_LENGTH) {
+      return `A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`;
+    }
+    return null;
+  }
+  function validateSignInInput({ email, password }) {
+    const errors = {};
+    const cleanEmail = normalizeEmail(email);
+    const eError = emailError(email);
+    if (eError) errors.email = eError;
+    const pError = passwordError(password);
+    if (pError) errors.password = pError;
+    return {
+      email: cleanEmail,
+      password: password || "",
+      errors,
+      valid: Object.keys(errors).length === 0
+    };
+  }
+  function validateSignUpInput({ email, password, confirmPassword }) {
+    const errors = {};
+    const cleanEmail = normalizeEmail(email);
+    const eError = emailError(email);
+    if (eError) errors.email = eError;
+    const pError = passwordError(password, { signup: true });
+    if (pError) errors.password = pError;
+    if (!confirmPassword) {
+      errors.confirmPassword = "Confirme sua senha.";
+    } else if (confirmPassword !== password) {
+      errors.confirmPassword = "As senhas n\xE3o coincidem.";
+    }
+    return {
+      email: cleanEmail,
+      password: password || "",
+      confirmPassword: confirmPassword || "",
+      errors,
+      valid: Object.keys(errors).length === 0
+    };
+  }
+  var CONNECTION_ERROR_MESSAGE = "N\xE3o foi poss\xEDvel conectar ao servidor. Verifique sua internet e tente novamente.";
+  function authErrorMessage(userError) {
+    const code2 = userError?.error || userError?.data?.code || userError?.code;
+    if (!code2) return "N\xE3o foi poss\xEDvel concluir a opera\xE7\xE3o.";
+    switch (code2) {
+      case "USER_NOT_FOUND":
+      case "INVALID_CREDENTIALS":
+        return "E-mail ou senha incorretos.";
+      case "RATE_LIMITED": {
+        const retryAfterMs = Number(userError.retryAfterMs) || 1e3;
+        return `Muitas tentativas. Tente novamente em ${Math.ceil(retryAfterMs / 1e3)} segundos.`;
+      }
+      case "PASSWORD_TOO_SHORT":
+        return `A senha precisa ter pelo menos ${Number(userError.minimumLength) || MIN_PASSWORD_LENGTH} caracteres.`;
+      case "PASSWORD_TOO_LONG":
+        return `A senha pode ter no m\xE1ximo ${Number(userError.maximumLength) || MAX_PASSWORD_LENGTH} caracteres.`;
+      case "PASSWORD_HAS_SURROUNDING_WHITESPACE":
+        return "A senha n\xE3o pode come\xE7ar nem terminar com espa\xE7o.";
+      case "PASSWORD_TOO_COMMON":
+        return "Essa senha \xE9 muito comum. Escolha uma senha diferente.";
+      case "USERNAME_TAKEN":
+        return "Este e-mail j\xE1 est\xE1 cadastrado. Entre com sua conta ou use outro e-mail.";
+      case "USERNAME_TOO_SHORT":
+        return "O e-mail informado \xE9 muito curto.";
+      case "USERNAME_TOO_LONG":
+        return `O e-mail pode ter no m\xE1ximo ${MAX_EMAIL_LENGTH} caracteres.`;
+      case "USERNAME_HAS_SURROUNDING_WHITESPACE":
+        return "O e-mail n\xE3o pode come\xE7ar nem terminar com espa\xE7o.";
+      case "USERNAME_HAS_INVALID_CHARACTERS":
+        return "O e-mail cont\xE9m caracteres inv\xE1lidos.";
+      case "NETWORK_ERROR":
+        return CONNECTION_ERROR_MESSAGE;
+      case "OTHER_ERROR":
+      default:
+        return "N\xE3o foi poss\xEDvel concluir agora. Tente novamente.";
+    }
+  }
+
   // node_modules/convex/dist/esm/index.js
   var version = "1.52.0";
 
@@ -5058,6 +5161,449 @@
     }
   };
 
+  // node_modules/convex/dist/esm/browser/http_client.js
+  var __defProp15 = Object.defineProperty;
+  var __defNormalProp15 = (obj, key, value) => key in obj ? __defProp15(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField15 = (obj, key, value) => __defNormalProp15(obj, typeof key !== "symbol" ? key + "" : key, value);
+  var STATUS_CODE_UDF_FAILED = 560;
+  var specifiedFetch = void 0;
+  var ConvexHttpClient = class {
+    /**
+     * Create a new {@link ConvexHttpClient}.
+     *
+     * @param address - The url of your Convex deployment, often provided
+     * by an environment variable. E.g. `https://small-mouse-123.convex.cloud`.
+     * @param options - An object of options.
+     * - `skipConvexDeploymentUrlCheck` - Skip validating that the Convex deployment URL looks like
+     * `https://happy-animal-123.convex.cloud` or localhost. This can be useful if running a self-hosted
+     * Convex backend that uses a different URL.
+     * - `logger` - A logger or a boolean. If not provided, logs to the console.
+     * You can construct your own logger to customize logging to log elsewhere
+     * or not log at all, or use `false` as a shorthand for a no-op logger.
+     * A logger is an object with 4 methods: log(), warn(), error(), and logVerbose().
+     * These methods can receive multiple arguments of any types, like console.log().
+     * - `auth` - A JWT containing identity claims accessible in Convex functions.
+     * This identity may expire so it may be necessary to call `setAuth()` later,
+     * but for short-lived clients it's convenient to specify this value here.
+     * - `fetch` - A custom fetch implementation to use for all HTTP requests made by this client.
+     */
+    constructor(address, options) {
+      __publicField15(this, "address");
+      __publicField15(this, "auth");
+      __publicField15(this, "adminAuth");
+      __publicField15(this, "encodedTsPromise");
+      __publicField15(this, "debug");
+      __publicField15(this, "fetchOptions");
+      __publicField15(this, "fetch");
+      __publicField15(this, "logger");
+      __publicField15(this, "mutationQueue", []);
+      __publicField15(this, "isProcessingQueue", false);
+      if (typeof options === "boolean") {
+        throw new Error(
+          "skipConvexDeploymentUrlCheck as the second argument is no longer supported. Please pass an options object, `{ skipConvexDeploymentUrlCheck: true }`."
+        );
+      }
+      const opts = options ?? {};
+      if (opts.skipConvexDeploymentUrlCheck !== true) {
+        validateDeploymentUrl(address);
+      }
+      this.logger = options?.logger === false ? instantiateNoopLogger({ verbose: false }) : options?.logger !== true && options?.logger ? options.logger : instantiateDefaultLogger({ verbose: false });
+      this.address = address;
+      this.debug = true;
+      this.auth = void 0;
+      this.adminAuth = void 0;
+      this.fetch = options?.fetch;
+      if (options?.auth) {
+        this.setAuth(options.auth);
+      }
+    }
+    /**
+     * Obtain the {@link ConvexHttpClient}'s URL to its backend.
+     * @deprecated Use url, which returns the url without /api at the end.
+     *
+     * @returns The URL to the Convex backend, including the client's API version.
+     */
+    backendUrl() {
+      return `${this.address}/api`;
+    }
+    /**
+     * Return the address for this client, useful for creating a new client.
+     *
+     * Not guaranteed to match the address with which this client was constructed:
+     * it may be canonicalized.
+     */
+    get url() {
+      return this.address;
+    }
+    /**
+     * Set the authentication token to be used for subsequent queries and mutations.
+     *
+     * Should be called whenever the token changes (i.e. due to expiration and refresh).
+     *
+     * @param value - JWT-encoded OpenID Connect identity token.
+     */
+    setAuth(value) {
+      this.clearAuth();
+      this.auth = value;
+    }
+    /**
+     * Set admin auth token to allow calling internal queries, mutations, and actions
+     * and acting as an identity.
+     *
+     * @internal
+     */
+    setAdminAuth(token, actingAsIdentity) {
+      this.clearAuth();
+      if (actingAsIdentity !== void 0) {
+        const bytes = new TextEncoder().encode(JSON.stringify(actingAsIdentity));
+        const actingAsIdentityEncoded = btoa(String.fromCodePoint(...bytes));
+        this.adminAuth = `${token}:${actingAsIdentityEncoded}`;
+      } else {
+        this.adminAuth = token;
+      }
+    }
+    /**
+     * Clear the current authentication token if set.
+     */
+    clearAuth() {
+      this.auth = void 0;
+      this.adminAuth = void 0;
+    }
+    /**
+     * Sets whether the result log lines should be printed on the console or not.
+     *
+     * @internal
+     */
+    setDebug(debug) {
+      this.debug = debug;
+    }
+    /**
+     * Used to customize the fetch behavior in some runtimes.
+     *
+     * @internal
+     */
+    setFetchOptions(fetchOptions) {
+      this.fetchOptions = fetchOptions;
+    }
+    /**
+     * This API is experimental: it may change or disappear.
+     *
+     * Execute a Convex query function at the same timestamp as every other
+     * consistent query execution run by this HTTP client.
+     *
+     * This doesn't make sense for long-lived ConvexHttpClients as Convex
+     * backends can read a limited amount into the past: beyond 30 seconds
+     * in the past may not be available.
+     *
+     * Create a new client to use a consistent time.
+     *
+     * @param name - The name of the query.
+     * @param args - The arguments object for the query. If this is omitted,
+     * the arguments will be `{}`.
+     * @returns A promise of the query's result.
+     *
+     * @deprecated This API is experimental: it may change or disappear.
+     */
+    async consistentQuery(query, ...args) {
+      const queryArgs = parseArgs(args[0]);
+      const timestampPromise = this.getTimestamp();
+      return await this.queryInner(query, queryArgs, { timestampPromise });
+    }
+    async getTimestamp() {
+      if (this.encodedTsPromise) {
+        return this.encodedTsPromise;
+      }
+      return this.encodedTsPromise = this.getTimestampInner();
+    }
+    async getTimestampInner() {
+      const localFetch = this.fetch || specifiedFetch || fetch;
+      const headers = {
+        "Content-Type": "application/json",
+        "Convex-Client": `npm-${version}`
+      };
+      const response = await localFetch(`${this.address}/api/query_ts`, {
+        ...this.fetchOptions,
+        method: "POST",
+        headers
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+      const { ts } = await response.json();
+      return ts;
+    }
+    /**
+     * Execute a Convex query function.
+     *
+     * @param name - The name of the query.
+     * @param args - The arguments object for the query. If this is omitted,
+     * the arguments will be `{}`.
+     * @returns A promise of the query's result.
+     */
+    async query(query, ...args) {
+      const queryArgs = parseArgs(args[0]);
+      return await this.queryInner(query, queryArgs, {});
+    }
+    async queryInner(query, queryArgs, options) {
+      const name = getFunctionName(query);
+      const args = [convexToJson(queryArgs)];
+      const headers = {
+        "Content-Type": "application/json",
+        "Convex-Client": `npm-${version}`
+      };
+      if (this.adminAuth) {
+        headers["Authorization"] = `Convex ${this.adminAuth}`;
+      } else if (this.auth) {
+        headers["Authorization"] = `Bearer ${this.auth}`;
+      }
+      const localFetch = this.fetch || specifiedFetch || fetch;
+      const timestamp = options.timestampPromise ? await options.timestampPromise : void 0;
+      const body = JSON.stringify({
+        path: name,
+        format: "convex_encoded_json",
+        args,
+        ...timestamp ? { ts: timestamp } : {}
+      });
+      const endpoint = timestamp ? `${this.address}/api/query_at_ts` : `${this.address}/api/query`;
+      const response = await localFetch(endpoint, {
+        ...this.fetchOptions,
+        body,
+        method: "POST",
+        headers
+      });
+      if (!response.ok && response.status !== STATUS_CODE_UDF_FAILED) {
+        throw new Error(await response.text());
+      }
+      const respJSON = await response.json();
+      if (this.debug) {
+        for (const line of respJSON.logLines ?? []) {
+          logForFunction(this.logger, "info", "query", name, line);
+        }
+      }
+      switch (respJSON.status) {
+        case "success":
+          return jsonToConvex(respJSON.value);
+        case "error":
+          if (respJSON.errorData !== void 0) {
+            throw forwardErrorData(
+              respJSON.errorData,
+              new ConvexError(respJSON.errorMessage)
+            );
+          }
+          throw new Error(respJSON.errorMessage);
+        default:
+          throw new Error(`Invalid response: ${JSON.stringify(respJSON)}`);
+      }
+    }
+    async mutationInner(mutation, mutationArgs) {
+      const name = getFunctionName(mutation);
+      const body = JSON.stringify({
+        path: name,
+        format: "convex_encoded_json",
+        args: [convexToJson(mutationArgs)]
+      });
+      const headers = {
+        "Content-Type": "application/json",
+        "Convex-Client": `npm-${version}`
+      };
+      if (this.adminAuth) {
+        headers["Authorization"] = `Convex ${this.adminAuth}`;
+      } else if (this.auth) {
+        headers["Authorization"] = `Bearer ${this.auth}`;
+      }
+      const localFetch = this.fetch || specifiedFetch || fetch;
+      const response = await localFetch(`${this.address}/api/mutation`, {
+        ...this.fetchOptions,
+        body,
+        method: "POST",
+        headers
+      });
+      if (!response.ok && response.status !== STATUS_CODE_UDF_FAILED) {
+        throw new Error(await response.text());
+      }
+      const respJSON = await response.json();
+      if (this.debug) {
+        for (const line of respJSON.logLines ?? []) {
+          logForFunction(this.logger, "info", "mutation", name, line);
+        }
+      }
+      switch (respJSON.status) {
+        case "success":
+          return jsonToConvex(respJSON.value);
+        case "error":
+          if (respJSON.errorData !== void 0) {
+            throw forwardErrorData(
+              respJSON.errorData,
+              new ConvexError(respJSON.errorMessage)
+            );
+          }
+          throw new Error(respJSON.errorMessage);
+        default:
+          throw new Error(`Invalid response: ${JSON.stringify(respJSON)}`);
+      }
+    }
+    async processMutationQueue() {
+      if (this.isProcessingQueue) {
+        return;
+      }
+      this.isProcessingQueue = true;
+      while (this.mutationQueue.length > 0) {
+        const { mutation, args, resolve, reject } = this.mutationQueue.shift();
+        try {
+          const result = await this.mutationInner(mutation, args);
+          resolve(result);
+        } catch (error) {
+          reject(error);
+        }
+      }
+      this.isProcessingQueue = false;
+    }
+    enqueueMutation(mutation, args) {
+      return new Promise((resolve, reject) => {
+        this.mutationQueue.push({ mutation, args, resolve, reject });
+        void this.processMutationQueue();
+      });
+    }
+    /**
+     * Execute a Convex mutation function. Mutations are queued by default.
+     *
+     * @param name - The name of the mutation.
+     * @param args - The arguments object for the mutation. If this is omitted,
+     * the arguments will be `{}`.
+     * @param options - An optional object containing
+     * @returns A promise of the mutation's result.
+     */
+    async mutation(mutation, ...args) {
+      const [fnArgs, options] = args;
+      const mutationArgs = parseArgs(fnArgs);
+      const queued = !options?.skipQueue;
+      if (queued) {
+        return await this.enqueueMutation(mutation, mutationArgs);
+      } else {
+        return await this.mutationInner(mutation, mutationArgs);
+      }
+    }
+    /**
+     * Execute a Convex action function. Actions are not queued.
+     *
+     * @param name - The name of the action.
+     * @param args - The arguments object for the action. If this is omitted,
+     * the arguments will be `{}`.
+     * @returns A promise of the action's result.
+     */
+    async action(action, ...args) {
+      const actionArgs = parseArgs(args[0]);
+      const name = getFunctionName(action);
+      const body = JSON.stringify({
+        path: name,
+        format: "convex_encoded_json",
+        args: [convexToJson(actionArgs)]
+      });
+      const headers = {
+        "Content-Type": "application/json",
+        "Convex-Client": `npm-${version}`
+      };
+      if (this.adminAuth) {
+        headers["Authorization"] = `Convex ${this.adminAuth}`;
+      } else if (this.auth) {
+        headers["Authorization"] = `Bearer ${this.auth}`;
+      }
+      const localFetch = this.fetch || specifiedFetch || fetch;
+      const response = await localFetch(`${this.address}/api/action`, {
+        ...this.fetchOptions,
+        body,
+        method: "POST",
+        headers
+      });
+      if (!response.ok && response.status !== STATUS_CODE_UDF_FAILED) {
+        throw new Error(await response.text());
+      }
+      const respJSON = await response.json();
+      if (this.debug) {
+        for (const line of respJSON.logLines ?? []) {
+          logForFunction(this.logger, "info", "action", name, line);
+        }
+      }
+      switch (respJSON.status) {
+        case "success":
+          return jsonToConvex(respJSON.value);
+        case "error":
+          if (respJSON.errorData !== void 0) {
+            throw forwardErrorData(
+              respJSON.errorData,
+              new ConvexError(respJSON.errorMessage)
+            );
+          }
+          throw new Error(respJSON.errorMessage);
+        default:
+          throw new Error(`Invalid response: ${JSON.stringify(respJSON)}`);
+      }
+    }
+    /**
+     * Execute a Convex function of an unknown type. These function calls are not queued.
+     *
+     * @param name - The name of the function.
+     * @param args - The arguments object for the function. If this is omitted,
+     * the arguments will be `{}`.
+     * @returns A promise of the function's result.
+     *
+     * @internal
+     */
+    async function(anyFunction, componentPath, ...args) {
+      const functionArgs = parseArgs(args[0]);
+      const name = typeof anyFunction === "string" ? anyFunction : getFunctionName(anyFunction);
+      const body = JSON.stringify({
+        componentPath,
+        path: name,
+        format: "convex_encoded_json",
+        args: convexToJson(functionArgs)
+      });
+      const headers = {
+        "Content-Type": "application/json",
+        "Convex-Client": `npm-${version}`
+      };
+      if (this.adminAuth) {
+        headers["Authorization"] = `Convex ${this.adminAuth}`;
+      } else if (this.auth) {
+        headers["Authorization"] = `Bearer ${this.auth}`;
+      }
+      const localFetch = this.fetch || specifiedFetch || fetch;
+      const response = await localFetch(`${this.address}/api/function`, {
+        ...this.fetchOptions,
+        body,
+        method: "POST",
+        headers
+      });
+      if (!response.ok && response.status !== STATUS_CODE_UDF_FAILED) {
+        throw new Error(await response.text());
+      }
+      const respJSON = await response.json();
+      if (this.debug) {
+        for (const line of respJSON.logLines ?? []) {
+          logForFunction(this.logger, "info", "any", name, line);
+        }
+      }
+      switch (respJSON.status) {
+        case "success":
+          return jsonToConvex(respJSON.value);
+        case "error":
+          if (respJSON.errorData !== void 0) {
+            throw forwardErrorData(
+              respJSON.errorData,
+              new ConvexError(respJSON.errorMessage)
+            );
+          }
+          throw new Error(respJSON.errorMessage);
+        default:
+          throw new Error(`Invalid response: ${JSON.stringify(respJSON)}`);
+      }
+    }
+  };
+  function forwardErrorData(errorData, error) {
+    error.data = jsonToConvex(errorData);
+    return error;
+  }
+
   // node_modules/@convex-dev/auth/dist/browser/storage.js
   var JWT_STORAGE_KEY = "__convexAuthJWT";
   var REFRESH_TOKEN_STORAGE_KEY = "__convexAuthRefreshToken";
@@ -5665,22 +6211,22 @@
   };
 
   // node_modules/convex/dist/esm/server/schema.js
-  var __defProp15 = Object.defineProperty;
-  var __defNormalProp15 = (obj, key, value) => key in obj ? __defProp15(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-  var __publicField15 = (obj, key, value) => __defNormalProp15(obj, typeof key !== "symbol" ? key + "" : key, value);
+  var __defProp16 = Object.defineProperty;
+  var __defNormalProp16 = (obj, key, value) => key in obj ? __defProp16(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField16 = (obj, key, value) => __defNormalProp16(obj, typeof key !== "symbol" ? key + "" : key, value);
   var TableDefinition = class {
     /**
      * @internal
      */
     constructor(documentType) {
-      __publicField15(this, "indexes");
-      __publicField15(this, "stagedDbIndexes");
-      __publicField15(this, "searchIndexes");
-      __publicField15(this, "stagedSearchIndexes");
-      __publicField15(this, "vectorIndexes");
-      __publicField15(this, "stagedVectorIndexes");
-      __publicField15(this, "validator");
-      __publicField15(this, "stagedValidator");
+      __publicField16(this, "indexes");
+      __publicField16(this, "stagedDbIndexes");
+      __publicField16(this, "searchIndexes");
+      __publicField16(this, "stagedSearchIndexes");
+      __publicField16(this, "vectorIndexes");
+      __publicField16(this, "stagedVectorIndexes");
+      __publicField16(this, "validator");
+      __publicField16(this, "stagedValidator");
       this.indexes = [];
       this.stagedDbIndexes = [];
       this.searchIndexes = [];
@@ -5893,9 +6439,9 @@
      * @internal
      */
     constructor(tables, options) {
-      __publicField15(this, "tables");
-      __publicField15(this, "strictTableNameTypes");
-      __publicField15(this, "schemaValidation");
+      __publicField16(this, "tables");
+      __publicField16(this, "strictTableNameTypes");
+      __publicField16(this, "schemaValidation");
       this.tables = tables;
       this.schemaValidation = options?.schemaValidation === void 0 ? true : options.schemaValidation;
     }
@@ -6021,13 +6567,16 @@
       throw new Error("convexUrl n\xE3o configurada");
     }
     const convex = new ConvexClient(config.convexUrl);
+    const httpConvex = new ConvexHttpClient(config.convexUrl);
     const authClient = new AuthClient({
       mode: "spa",
       storage: defaultStorage(),
       storageNamespace: storageNamespaceFor(config.convexUrl),
       authApi: {
-        refreshSession: (refreshToken) => convex.mutation(api.auth.refreshSession, { refreshToken }),
-        signOut: (refreshToken) => convex.mutation(api.auth.signOut, { refreshToken })
+        refreshSession: (refreshToken) => httpConvex.mutation(api.auth.refreshSession, { refreshToken }),
+        signOut: async (refreshToken) => {
+          await httpConvex.mutation(api.auth.signOut, { refreshToken });
+        }
       }
     });
     const authListeners = /* @__PURE__ */ new Set();
@@ -6047,9 +6596,9 @@
         }
       }
     }
-    function applyAuthToConvex() {
+    function applyAuthToConvex(force = false) {
       const snapshot = authClient.getSnapshot();
-      if (authApplied && snapshot.isAuthenticated === lastAuthenticated) return;
+      if (!force && authApplied && snapshot.isAuthenticated === lastAuthenticated) return;
       authApplied = true;
       lastAuthenticated = snapshot.isAuthenticated;
       convex.setAuth(authClient.fetchAccessToken);
@@ -6102,9 +6651,9 @@
     function getAuthState() {
       return authClient.getSnapshot();
     }
-    async function signIn(username, password) {
+    async function signIn(email, password) {
       const result = await convex.mutation(api.auth.signInWithUsernamePassword, {
-        username,
+        username: email,
         password
       });
       if (result.status === "complete") {
@@ -6115,9 +6664,9 @@
       }
       return result;
     }
-    async function signUp(username, password) {
+    async function signUp(email, password) {
       const result = await convex.mutation(api.auth.signUpWithUsernamePassword, {
-        username,
+        username: email,
         password
       });
       if (result.status === "complete") {
@@ -6132,6 +6681,11 @@
       await authClient.signOut();
       applyAuthToConvex();
       notifyAuth();
+    }
+    async function refreshSession() {
+      const token = await authClient.fetchAccessToken({ forceRefreshToken: true });
+      applyAuthToConvex(true);
+      return token;
     }
     async function waitForAuthentication(timeoutMs = AUTH_CONFIRM_TIMEOUT_MS) {
       if (!authClient.getSnapshot().isAuthenticated) return false;
@@ -6195,6 +6749,7 @@
       signIn,
       signUp,
       signOut,
+      refreshSession,
       waitForAuthentication,
       me,
       listArchivedIds,
@@ -6371,12 +6926,12 @@
     const bySubject = {};
     for (const [key, value] of Object.entries(rawBySubject).slice(0, 20)) {
       if (typeof key !== "string" || key.length < 1 || key.length > 40) continue;
-      const location = validLocation({
+      const location2 = validLocation({
         subject: value && value.subject ? value.subject : key,
         aula: value && value.aula,
         n: value && value.n
       });
-      if (location) bySubject[key] = location;
+      if (location2) bySubject[key] = location2;
     }
     const last = {};
     for (const [key, value] of Object.entries(rawLast).slice(0, 20)) {
@@ -6440,8 +6995,10 @@
   // frontend/cloud-main.js
   var App = window.AprovadoApp;
   var cloudConfig = window.APROVADO_CLOUD_CONFIG;
+  var authCard = document.getElementById("auth-card");
   var PROMPT_DISMISS_KEY = "aprovado-guest-migration-prompt-v1";
   var AUTH_TIMEOUT_MS = 15e3;
+  var AUTH_REQUEST_TIMEOUT_MS = 12e3;
   var REQUEST_TIMEOUT_MS = 2e4;
   var MAX_RETRY_DELAY_MS = 3e4;
   var runtime = null;
@@ -6467,6 +7024,11 @@
   var authTask = Promise.resolve();
   var establishing = false;
   var establishingAgain = false;
+  var authFormMode = "signin";
+  var authFormBusy = false;
+  var authView = "loading";
+  var offlineSession = false;
+  var booting = true;
   function delay(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
@@ -6582,13 +7144,267 @@
       return "Ainda n\xE3o sincronizado";
     }
   }
-  function injectStyles() {
-    if (document.querySelector("link[data-aprovado-cloud]")) return;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "css/auth.css";
-    link.dataset.aprovadoCloud = "true";
-    document.head.appendChild(link);
+  function focusElement(element) {
+    if (!element || typeof element.focus !== "function") return;
+    try {
+      element.focus({ preventScroll: true });
+    } catch (error) {
+      element.focus();
+    }
+  }
+  function setAuthLoading(message = "Verificando sua sess\xE3o\u2026") {
+    authView = "loading";
+    if (!authCard) return;
+    authCard.innerHTML = `<div class="auth-loading" role="status">
+    <span class="auth-spinner" aria-hidden="true"></span>
+    <p>${escapeHtml(message)}</p>
+  </div>`;
+  }
+  function setAuthStateError({
+    view = "connection",
+    kicker,
+    title,
+    message,
+    retryLabel = "Tentar novamente",
+    allowChangeAccount = false
+  }) {
+    authView = view;
+    if (!authCard) return;
+    authCard.innerHTML = `<div class="auth-state auth-state-error" role="alert">
+    <p class="auth-state-kicker">${escapeHtml(kicker)}</p>
+    <h2 id="auth-title" tabindex="-1">${escapeHtml(title)}</h2>
+    <p>${escapeHtml(message)}</p>
+    <div class="auth-state-actions">
+      <button type="button" class="primary" id="auth-retry">${escapeHtml(retryLabel)}</button>
+      ${allowChangeAccount ? '<button type="button" class="auth-link auth-state-link" id="auth-clear-session">Entrar com outra conta</button>' : ""}
+    </div>
+  </div>`;
+    authCard.querySelector("#auth-retry")?.addEventListener("click", () => window.location.reload());
+    authCard.querySelector("#auth-clear-session")?.addEventListener("click", async () => {
+      try {
+        if (runtime) await runtime.signOut();
+      } catch (error) {
+        console.warn("[APROVADO] Falha ao limpar a sess\xE3o:", error);
+      }
+      showAuthSignIn({ force: true });
+    });
+    focusElement(authCard.querySelector("#auth-title"));
+  }
+  function showAuthUnavailable(message) {
+    App.setAuthState("unavailable");
+    setAuthStateError({
+      view: "unavailable",
+      kicker: "ACESSO INDISPON\xCDVEL",
+      title: "N\xE3o foi poss\xEDvel abrir o acesso.",
+      message
+    });
+  }
+  function showAuthConnectionError() {
+    App.setAuthState("signed-out");
+    setAuthStateError({
+      view: "connection",
+      kicker: "SEM CONEX\xC3O",
+      title: "N\xE3o foi poss\xEDvel confirmar sua sess\xE3o.",
+      message: "O servi\xE7o de autentica\xE7\xE3o n\xE3o respondeu. Verifique sua conex\xE3o e tente novamente. O conte\xFAdo permanece bloqueado at\xE9 a confirma\xE7\xE3o.",
+      allowChangeAccount: Boolean(runtime)
+    });
+  }
+  function showAuthSignIn({ force = false, focus = "email" } = {}) {
+    if (authView === "signin" && !force) return;
+    App.setAuthState("signed-out");
+    renderAuthForm("signin", { focus });
+  }
+  function renderAuthForm(mode, { email = "", focus = "email" } = {}) {
+    const isSignup = mode === "signup";
+    authFormMode = isSignup ? "signup" : "signin";
+    authFormBusy = false;
+    authView = authFormMode;
+    if (!authCard) return;
+    const title = isSignup ? "Criar sua conta" : "Entrar na sua conta";
+    const submitLabel = isSignup ? "Criar conta" : "Entrar";
+    const lede = isSignup ? "Crie sua conta para come\xE7ar a estudar e manter seu progresso." : "Acesse sua conta para continuar de onde parou.";
+    const passwordHint = isSignup ? `<p class="auth-hint" id="auth-password-hint">Use pelo menos ${MIN_PASSWORD_LENGTH} caracteres.</p>` : "";
+    const passwordDescribedBy = isSignup ? "auth-password-hint auth-password-error" : "auth-password-error";
+    const confirmField = isSignup ? `<div class="auth-field">
+        <label for="auth-password-confirm">Confirmar senha</label>
+        <div class="auth-password-row">
+          <input id="auth-password-confirm" name="confirmPassword" class="auth-input" type="password" autocomplete="new-password" maxlength="${MAX_PASSWORD_LENGTH}" minlength="${MIN_PASSWORD_LENGTH}" required aria-describedby="auth-password-confirm-error">
+          <button type="button" class="auth-password-toggle" id="auth-password-confirm-toggle" aria-controls="auth-password-confirm" aria-label="Mostrar confirma\xE7\xE3o de senha" aria-pressed="false">Mostrar</button>
+        </div>
+        <p id="auth-password-confirm-error" class="auth-field-error" role="alert" hidden></p>
+      </div>` : "";
+    authCard.innerHTML = `<form id="auth-form" class="auth-form" data-mode="${authFormMode}" novalidate aria-labelledby="auth-title" aria-busy="false">
+    <div class="auth-form-heading">
+      <p class="auth-eyebrow">${isSignup ? "PRIMEIRO ACESSO" : "BEM-VINDO DE VOLTA"}</p>
+      <h2 id="auth-title" tabindex="-1">${title}</h2>
+      <p class="auth-lede">${lede}</p>
+    </div>
+    <div class="auth-field">
+      <label for="auth-email">E-mail</label>
+      <input id="auth-email" name="email" class="auth-input" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="${MAX_EMAIL_LENGTH}" value="${escapeHtml(email)}" placeholder="voce@exemplo.com" required aria-describedby="auth-email-error">
+      <p id="auth-email-error" class="auth-field-error" role="alert" hidden></p>
+    </div>
+    <div class="auth-field">
+      <label for="auth-password">Senha</label>
+      ${passwordHint}
+      <div class="auth-password-row">
+        <input id="auth-password" name="password" class="auth-input" type="password" autocomplete="${isSignup ? "new-password" : "current-password"}" maxlength="${MAX_PASSWORD_LENGTH}" ${isSignup ? `minlength="${MIN_PASSWORD_LENGTH}"` : ""} required aria-describedby="${passwordDescribedBy}">
+        <button type="button" class="auth-password-toggle" id="auth-password-toggle" aria-controls="auth-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+      </div>
+      <p id="auth-password-error" class="auth-field-error" role="alert" hidden></p>
+    </div>
+    ${confirmField}
+    <p class="auth-error" id="auth-error" role="alert" tabindex="-1" hidden></p>
+    <button type="submit" class="primary auth-submit" id="auth-submit">${submitLabel}</button>
+  </form>
+  <p class="auth-switch">${isSignup ? "J\xE1 tem uma conta?" : "Ainda n\xE3o tem conta?"} <button type="button" class="auth-link" id="auth-switch">${isSignup ? "Entrar" : "Criar conta"}</button></p>`;
+    const form = authCard.querySelector("#auth-form");
+    const emailInput = authCard.querySelector("#auth-email");
+    const passwordInput = authCard.querySelector("#auth-password");
+    const confirmInput = authCard.querySelector("#auth-password-confirm");
+    const errorNode = authCard.querySelector("#auth-error");
+    const submit = authCard.querySelector("#auth-submit");
+    const switchButton = authCard.querySelector("#auth-switch");
+    const fields = {
+      email: { input: emailInput, error: authCard.querySelector("#auth-email-error") },
+      password: { input: passwordInput, error: authCard.querySelector("#auth-password-error") }
+    };
+    if (confirmInput) {
+      fields.confirmPassword = {
+        input: confirmInput,
+        error: authCard.querySelector("#auth-password-confirm-error")
+      };
+    }
+    const fieldOrder = isSignup ? ["email", "password", "confirmPassword"] : ["email", "password"];
+    const clearFieldError = (name) => {
+      const field = fields[name];
+      if (!field) return;
+      field.error.textContent = "";
+      field.error.hidden = true;
+      field.input.setAttribute("aria-invalid", "false");
+    };
+    const clearFieldErrors = () => {
+      fieldOrder.forEach(clearFieldError);
+    };
+    const showFieldErrors = (errors) => {
+      let first = null;
+      fieldOrder.forEach((name) => {
+        const field = fields[name];
+        if (!field) return;
+        const message = errors[name] || "";
+        field.error.textContent = message;
+        field.error.hidden = !message;
+        field.input.setAttribute("aria-invalid", message ? "true" : "false");
+        if (message && !first) first = field.input;
+      });
+      if (first) focusElement(first);
+    };
+    const showFormError = (message) => {
+      errorNode.textContent = message;
+      errorNode.hidden = false;
+      errorNode.focus();
+    };
+    const clearFormError = () => {
+      errorNode.textContent = "";
+      errorNode.hidden = true;
+    };
+    const setBusy = (busy) => {
+      authFormBusy = busy;
+      form.setAttribute("aria-busy", busy ? "true" : "false");
+      [...form.querySelectorAll("input, button"), switchButton].forEach((control) => {
+        if (control) control.disabled = busy;
+      });
+      submit.textContent = busy ? isSignup ? "Criando conta\u2026" : "Entrando\u2026" : submitLabel;
+    };
+    fieldOrder.forEach((name) => {
+      const field = fields[name];
+      field.input.addEventListener("input", () => {
+        clearFieldError(name);
+        clearFormError();
+      });
+    });
+    const wirePasswordToggle = (button, input, description) => {
+      if (!button || !input) return;
+      button.addEventListener("click", () => {
+        if (authFormBusy) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        button.textContent = show ? "Ocultar" : "Mostrar";
+        button.setAttribute("aria-label", show ? `Ocultar ${description}` : `Mostrar ${description}`);
+        button.setAttribute("aria-pressed", show ? "true" : "false");
+        focusElement(input);
+      });
+    };
+    wirePasswordToggle(authCard.querySelector("#auth-password-toggle"), passwordInput, "senha");
+    wirePasswordToggle(
+      authCard.querySelector("#auth-password-confirm-toggle"),
+      confirmInput,
+      "confirma\xE7\xE3o de senha"
+    );
+    switchButton.addEventListener("click", () => {
+      if (authFormBusy) return;
+      const currentEmail = emailInput.value;
+      renderAuthForm(isSignup ? "signin" : "signup", { email: currentEmail, focus: "email" });
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (authFormBusy) return;
+      const validation = isSignup ? validateSignUpInput({
+        email: emailInput.value,
+        password: passwordInput.value,
+        confirmPassword: confirmInput ? confirmInput.value : ""
+      }) : validateSignInInput({
+        email: emailInput.value,
+        password: passwordInput.value
+      });
+      clearFormError();
+      clearFieldErrors();
+      if (!validation.valid) {
+        showFieldErrors(validation.errors);
+        return;
+      }
+      if (!runtime) {
+        showAuthUnavailable("O servi\xE7o de autentica\xE7\xE3o n\xE3o est\xE1 dispon\xEDvel neste momento.");
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        showFormError(CONNECTION_ERROR_MESSAGE);
+        return;
+      }
+      setBusy(true);
+      try {
+        const result = await withTimeout(
+          isSignup ? runtime.signUp(validation.email, validation.password) : runtime.signIn(validation.email, validation.password),
+          AUTH_REQUEST_TIMEOUT_MS,
+          "autentica\xE7\xE3o"
+        );
+        if (result.status !== "complete") {
+          if (form.isConnected) {
+            showFormError(authErrorMessage(result.userError));
+            setBusy(false);
+          }
+          return;
+        }
+        if (!account) await establishAccount();
+        const active = await waitForAccount(AUTH_TIMEOUT_MS);
+        if (!active) {
+          if (form.isConnected) {
+            showFormError(
+              "A autentica\xE7\xE3o foi conclu\xEDda, mas a conta ainda n\xE3o foi carregada. Verifique sua conex\xE3o e tente novamente."
+            );
+            setBusy(false);
+          }
+        }
+      } catch (error) {
+        console.warn("[APROVADO] Falha na autentica\xE7\xE3o:", error);
+        if (form.isConnected) {
+          showFormError(CONNECTION_ERROR_MESSAGE);
+          setBusy(false);
+        }
+      }
+    });
+    if (focus === "email") focusElement(emailInput);
+    else focusElement(authCard.querySelector("#auth-title"));
   }
   function ensureDialog() {
     if (header && header.dialog) return;
@@ -6639,40 +7455,6 @@
     button.addEventListener("click", openAccountOrSignIn);
     header = { button, live, dialog, title: dialog.querySelector("#cloud-dialog-title"), body: dialog.querySelector("#cloud-dialog-body") };
   }
-  function authErrorMessage(userError) {
-    if (!userError) return "N\xE3o foi poss\xEDvel concluir a opera\xE7\xE3o.";
-    switch (userError.error) {
-      case "USER_NOT_FOUND":
-        return "N\xE3o encontramos uma conta com esse nome de usu\xE1rio.";
-      case "INVALID_CREDENTIALS":
-        return "Nome de usu\xE1rio ou senha incorretos.";
-      case "RATE_LIMITED":
-        return `Muitas tentativas. Tente novamente em ${Math.ceil((userError.retryAfterMs || 1e3) / 1e3)} segundos.`;
-      case "PASSWORD_TOO_SHORT":
-        return `A senha precisa ter pelo menos ${userError.minimumLength || DEFAULT_MIN_PASSWORD_LENGTH} caracteres.`;
-      case "PASSWORD_TOO_LONG":
-        return `A senha pode ter no m\xE1ximo ${userError.maximumLength || 100} caracteres.`;
-      case "PASSWORD_HAS_SURROUNDING_WHITESPACE":
-        return "A senha n\xE3o pode come\xE7ar nem terminar com espa\xE7o.";
-      case "PASSWORD_TOO_COMMON":
-        return "Essa senha \xE9 muito comum. Escolha uma senha diferente.";
-      case "USERNAME_TAKEN":
-        return "Esse nome de usu\xE1rio j\xE1 est\xE1 em uso.";
-      case "USERNAME_TOO_SHORT":
-        return "O nome de usu\xE1rio est\xE1 muito curto.";
-      case "USERNAME_TOO_LONG":
-        return "O nome de usu\xE1rio \xE9 muito longo.";
-      case "USERNAME_HAS_SURROUNDING_WHITESPACE":
-        return "O nome de usu\xE1rio n\xE3o pode come\xE7ar nem terminar com espa\xE7o.";
-      case "USERNAME_HAS_INVALID_CHARACTERS":
-        return "O nome de usu\xE1rio cont\xE9m caracteres inv\xE1lidos.";
-      case "NETWORK_ERROR":
-        return "N\xE3o foi poss\xEDvel conectar ao servidor. Verifique sua conex\xE3o e tente novamente.";
-      case "OTHER_ERROR":
-      default:
-        return "N\xE3o foi poss\xEDvel concluir agora. Tente novamente.";
-    }
-  }
   function syncErrorMessage(error) {
     const code2 = error && error.data && typeof error.data === "object" ? error.data.code : null;
     if (code2 === "QUESTION_NOT_FOUND") {
@@ -6714,7 +7496,7 @@
     if (!header) return;
     const status = statusSentence();
     const kind = syncStateKind();
-    const label = account ? `Conta de ${account.username}. ${status}` : "Entrar na sua conta";
+    const label = account ? `Conta de ${account.email}. ${status}` : "Entrar na sua conta";
     header.button.setAttribute("aria-label", label);
     header.button.title = account ? label : "Entrar";
     header.button.dataset.state = kind;
@@ -6746,99 +7528,7 @@
   function openAccountOrSignIn() {
     if (!runtime) return;
     if (account) openAccountDialog();
-    else openAuthDialog("signin");
-  }
-  function openAuthDialog(mode) {
-    const isSignup = mode === "signup";
-    const title = isSignup ? "Criar conta" : "Entrar na sua conta";
-    const submitLabel = isSignup ? "Criar conta" : "Entrar";
-    const hint = isSignup ? `<p class="cloud-hint">Use um nome de usu\xE1rio e uma senha de pelo menos ${DEFAULT_MIN_PASSWORD_LENGTH} caracteres.</p>` : `<p class="cloud-dialog-lede">Entre para sincronizar seu progresso entre aparelhos. O progresso local continua salvo neste dispositivo.</p>`;
-    setDialogContent(
-      mode,
-      title,
-      `${hint}
-      <form id="cloud-auth-form" class="cloud-form" novalidate>
-        <label for="cloud-username">Nome de usu\xE1rio</label>
-        <input id="cloud-username" name="username" class="cloud-input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required>
-        <label for="cloud-password">Senha</label>
-        <input id="cloud-password" name="password" class="cloud-input" type="password" autocomplete="${isSignup ? "new-password" : "current-password"}" maxlength="100" ${isSignup ? `minlength="${DEFAULT_MIN_PASSWORD_LENGTH}"` : ""} required>
-        <p id="cloud-auth-error" class="cloud-error" role="alert" hidden></p>
-        <div class="actions cloud-actions">
-          <button type="button" class="ghost" id="cloud-auth-cancel">Cancelar</button>
-          <button type="submit" class="primary" id="cloud-auth-submit">${submitLabel}</button>
-        </div>
-      </form>
-      <p class="cloud-auth-switch">${isSignup ? "J\xE1 tem uma conta?" : "Ainda n\xE3o tem conta?"} <button type="button" class="text-btn" id="cloud-auth-switch">${isSignup ? "Entrar" : "Criar conta"}</button></p>`
-    );
-    const form = header.body.querySelector("#cloud-auth-form");
-    const usernameInput = header.body.querySelector("#cloud-username");
-    const passwordInput = header.body.querySelector("#cloud-password");
-    const errorNode = header.body.querySelector("#cloud-auth-error");
-    const submit = header.body.querySelector("#cloud-auth-submit");
-    let busy = false;
-    const showError = (message) => {
-      errorNode.textContent = message;
-      errorNode.hidden = false;
-      errorNode.focus?.();
-    };
-    header.body.querySelector("#cloud-auth-cancel")?.addEventListener("click", closeDialog);
-    header.body.querySelector("#cloud-auth-switch")?.addEventListener("click", () => {
-      if (busy) return;
-      openAuthDialog(isSignup ? "signin" : "signup");
-    });
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (busy) return;
-      const username = usernameInput.value.trim();
-      const password = passwordInput.value;
-      if (!username || !password) {
-        showError("Preencha nome de usu\xE1rio e senha.");
-        return;
-      }
-      busy = true;
-      form.querySelectorAll("input, button").forEach((control) => {
-        control.disabled = true;
-      });
-      submit.textContent = isSignup ? "Criando conta\u2026" : "Entrando\u2026";
-      errorNode.hidden = true;
-      let result;
-      try {
-        result = isSignup ? await runtime.signUp(username, password) : await runtime.signIn(username, password);
-      } catch (error) {
-        console.warn("[APROVADO] Falha na autentica\xE7\xE3o:", error);
-        showError(authErrorMessage({ error: "NETWORK_ERROR" }));
-        busy = false;
-        form.querySelectorAll("input, button").forEach((control) => {
-          control.disabled = false;
-        });
-        submit.textContent = submitLabel;
-        return;
-      }
-      if (result.status === "complete") {
-        const active = await waitForAccount(AUTH_TIMEOUT_MS);
-        busy = false;
-        form.querySelectorAll("input, button").forEach((control) => {
-          control.disabled = false;
-        });
-        submit.textContent = submitLabel;
-        if (active) {
-          closeDialog();
-          setTimeout(maybeAutoPromptMigration, 350);
-        } else {
-          showError(
-            "A autentica\xE7\xE3o foi conclu\xEDda, mas a conta ainda n\xE3o foi carregada. Feche e abra a conta novamente."
-          );
-        }
-        return;
-      }
-      showError(authErrorMessage(result.userError));
-      busy = false;
-      form.querySelectorAll("input, button").forEach((control) => {
-        control.disabled = false;
-      });
-      submit.textContent = submitLabel;
-    });
-    usernameInput.focus();
+    else showAuthSignIn();
   }
   async function waitForAccount(timeoutMs = AUTH_TIMEOUT_MS) {
     const started = Date.now();
@@ -6850,7 +7540,7 @@
   }
   function openAccountDialog() {
     if (!account) {
-      openAuthDialog("signin");
+      showAuthSignIn({ force: true });
       return;
     }
     const info = migrationEligibility();
@@ -6860,7 +7550,7 @@
       "Sua conta",
       `<p class="cloud-dialog-lede">Seu progresso \xE9 sincronizado pela conta. O progresso local tamb\xE9m fica guardado neste aparelho.</p>
       <dl class="cloud-facts">
-        <div><dt>Conta</dt><dd>${escapeHtml(account.username)}</dd></div>
+        <div><dt>Conta</dt><dd>${escapeHtml(account.email)}</dd></div>
         <div><dt>Progresso neste aparelho</dt><dd id="cloud-local-count">${countLocalAnswers(App.getState().answers)} respostas</dd></div>
         <div><dt>Altera\xE7\xF5es pendentes</dt><dd id="cloud-pending-count">${outboxOpCount(activeOutbox)}</dd></div>
         <div><dt>Situa\xE7\xE3o</dt><dd id="cloud-account-status">${escapeHtml(statusSentence())}</dd></div>
@@ -7230,7 +7920,7 @@
         if (!isReadyForSync()) return true;
         openNoticeDialog(
           "Importar progresso",
-          "A importa\xE7\xE3o de arquivo JSON est\xE1 dispon\xEDvel no modo local. Para substituir o progresso da conta por um arquivo, saia da conta e importe; seu progresso local ser\xE1 preservado e poder\xE1 ser migrado depois."
+          "A importa\xE7\xE3o de arquivo JSON n\xE3o est\xE1 dispon\xEDvel para contas sincronizadas nesta vers\xE3o. O progresso da sua conta continua sendo atualizado pelas respostas dadas no app."
         );
         return false;
       }
@@ -7406,12 +8096,14 @@
   function activateAccount(identity) {
     if (!identity || typeof identity.userId !== "string") return;
     if (account && account.userId === identity.userId) {
-      const changed = account.username !== identity.username || account.role !== identity.role;
-      account = { ...account, username: identity.username, role: identity.role };
+      const changed = account.email !== identity.email || account.role !== identity.role;
+      account = { ...account, email: identity.email, role: identity.role };
       if (changed) {
         writeJson(LAST_ACCOUNT_KEY, { ...account, at: Date.now() });
         updateHeader();
       }
+      authView = "signed-in";
+      App.setAuthState("signed-in");
       return;
     }
     if (account) {
@@ -7436,6 +8128,9 @@
       switching = false;
     }
     updateHeader();
+    authView = "signed-in";
+    App.setAuthState("signed-in");
+    refreshArchivedIds();
     void (async () => {
       await syncNow({ pull: true });
       if (generation !== runGeneration) return;
@@ -7448,6 +8143,7 @@
     account = null;
     accountKey = null;
     activeOutbox = createOutbox();
+    offlineSession = false;
     syncError = null;
     syncInFlight = false;
     syncAgain = false;
@@ -7474,7 +8170,7 @@
     updateHeader();
   }
   async function fetchIdentity() {
-    if (!isConnected()) return null;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
     try {
       await runtime.waitForAuthentication(8e3);
       for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -7499,16 +8195,8 @@
     }
     establishing = true;
     try {
-      let identity = await fetchIdentity();
-      if (!identity) {
-        if (runtime.getAuthState().isAuthenticated) {
-          const cached = readJson(LAST_ACCOUNT_KEY, null);
-          if (cached && typeof cached.userId === "string" && !account) {
-            activateAccount(cached);
-          }
-        }
-        return;
-      }
+      const identity = await fetchIdentity();
+      if (!identity) return;
       if (account && account.userId !== identity.userId) {
         teardownAccount({ switchToGuest: false, clearLast: false });
       }
@@ -7525,32 +8213,100 @@
     authTask = authTask.then(task, task);
     return authTask;
   }
-  async function onAuthSnapshot(snapshot, initial = false) {
+  function cachedAccountIdentity() {
+    const cached = readJson(LAST_ACCOUNT_KEY, null);
+    if (!cached || typeof cached.userId !== "string") return null;
+    const email = typeof cached.email === "string" ? cached.email : typeof cached.username === "string" ? cached.username : "";
+    if (!email) return null;
+    return { ...cached, email };
+  }
+  async function handleInitialAuth(snapshot) {
+    if (!snapshot || !snapshot.isAuthenticated) {
+      removeKey(LAST_ACCOUNT_KEY);
+      showAuthSignIn({ force: true });
+      return;
+    }
+    const cached = cachedAccountIdentity();
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (cached) {
+        offlineSession = true;
+        activateAccount(cached);
+        return;
+      }
+      showAuthConnectionError();
+      return;
+    }
+    setAuthLoading("Verificando sua sess\xE3o\u2026");
+    try {
+      const token = await withTimeout(
+        runtime.refreshSession(),
+        AUTH_REQUEST_TIMEOUT_MS,
+        "sess\xE3o"
+      );
+      if (!token) {
+        removeKey(LAST_ACCOUNT_KEY);
+        showAuthSignIn({ force: true });
+        return;
+      }
+    } catch (error) {
+      console.warn("[APROVADO] N\xE3o foi poss\xEDvel renovar a sess\xE3o:", error);
+      if (typeof navigator !== "undefined" && navigator.onLine === false && cached) {
+        offlineSession = true;
+        activateAccount(cached);
+        return;
+      }
+      if (!runtime || !runtime.getAuthState().isAuthenticated) {
+        removeKey(LAST_ACCOUNT_KEY);
+        showAuthSignIn({ force: true });
+        return;
+      }
+      showAuthConnectionError();
+      return;
+    }
+    const identity = await fetchIdentity();
+    if (identity) {
+      offlineSession = false;
+      activateAccount(identity);
+      return;
+    }
+    if (!runtime || !runtime.getAuthState().isAuthenticated) {
+      removeKey(LAST_ACCOUNT_KEY);
+      showAuthSignIn({ force: true });
+      return;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false && cached) {
+      offlineSession = true;
+      activateAccount(cached);
+      return;
+    }
+    showAuthConnectionError();
+  }
+  async function onAuthSnapshot(snapshot) {
     if (!snapshot || snapshot.isLoading) return;
     await queueAuthTask(async () => {
       try {
         if (!snapshot.isAuthenticated) {
-          if (account) {
+          const hadAccount = Boolean(account);
+          if (hadAccount) {
+            App.setAuthState("signed-out");
             teardownAccount({ switchToGuest: true, clearLast: true });
-          } else if (initial) {
+            if (location.hash && location.hash !== "#/") {
+              history.replaceState(null, "", "#/");
+            }
+            showAuthSignIn({ force: true });
+          } else {
             removeKey(LAST_ACCOUNT_KEY);
+            if (!["signin", "signup"].includes(authView)) {
+              showAuthSignIn({ force: true });
+            }
           }
           updateHeader();
           return;
         }
         if (account) {
+          if (!App.isAuthenticated()) App.setAuthState("signed-in");
           updateHeader();
           return;
-        }
-        if (initial) {
-          const cached = readJson(LAST_ACCOUNT_KEY, null);
-          if (cached && typeof cached.userId === "string" && typeof cached.username === "string") {
-            activateAccount(cached);
-            void verifyCachedIdentity().then(() => {
-              if (account && isConnected()) void syncNow({ pull: true });
-            });
-            return;
-          }
         }
         await establishAccount();
         updateHeader();
@@ -7562,6 +8318,7 @@
   async function verifyCachedIdentity() {
     const identity = await fetchIdentity();
     if (!identity) return;
+    offlineSession = false;
     if (!account) {
       activateAccount(identity);
       return;
@@ -7589,9 +8346,15 @@
     connection = state || null;
     const connected = Boolean(state && state.isWebSocketConnected);
     if (connected && !wasConnected) {
-      refreshArchivedIds();
       if (account) {
-        if (!syncInFlight) scheduleSync(250);
+        refreshArchivedIds();
+        if (offlineSession) {
+          void verifyCachedIdentity().then(() => {
+            if (account && isConnected() && !syncInFlight) scheduleSync(250);
+          });
+        } else if (!syncInFlight) {
+          scheduleSync(250);
+        }
       } else if (runtime && runtime.getAuthState().isAuthenticated) {
         void establishAccount();
       }
@@ -7609,39 +8372,71 @@
     openMigrationDialog();
   }
   async function bootstrap() {
-    if (!App || !cloudConfig || typeof cloudConfig.convexUrl !== "string" || !cloudConfig.convexUrl.trim()) {
-      return;
-    }
+    if (!App || !authCard) return;
     if (window.__APROVADO_CLOUD_STARTED__) return;
     window.__APROVADO_CLOUD_STARTED__ = true;
-    injectStyles();
+    booting = true;
+    App.setAuthState("checking");
+    const convexUrl = cloudConfig && typeof cloudConfig.convexUrl === "string" ? cloudConfig.convexUrl.trim() : "";
+    if (!convexUrl) {
+      booting = false;
+      console.error("[APROVADO] convexUrl n\xE3o est\xE1 configurada em public/config.js.");
+      showAuthUnavailable(
+        "O servi\xE7o de autentica\xE7\xE3o n\xE3o est\xE1 configurado neste ambiente. O conte\xFAdo permanece bloqueado at\xE9 a configura\xE7\xE3o ser conclu\xEDda."
+      );
+      return;
+    }
+    let parsedUrl;
     try {
-      runtime = createCloudRuntime({ convexUrl: cloudConfig.convexUrl.trim() });
+      parsedUrl = new URL(convexUrl);
+    } catch (error) {
+      booting = false;
+      console.error("[APROVADO] convexUrl inv\xE1lida em public/config.js.");
+      showAuthUnavailable("A configura\xE7\xE3o do servi\xE7o de autentica\xE7\xE3o \xE9 inv\xE1lida neste ambiente.");
+      return;
+    }
+    if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+      booting = false;
+      console.error("[APROVADO] convexUrl deve usar http(s).");
+      showAuthUnavailable("A configura\xE7\xE3o do servi\xE7o de autentica\xE7\xE3o \xE9 inv\xE1lida neste ambiente.");
+      return;
+    }
+    try {
+      runtime = createCloudRuntime({ convexUrl });
       installHooks();
       ensureDialog();
       updateHeader();
+      setAuthLoading("Verificando sua sess\xE3o\u2026");
       await runtime.init();
+      runtime.subscribeAuth((snapshot) => {
+        if (snapshot.isLoading) return;
+        if (booting) return;
+        void onAuthSnapshot(snapshot);
+      });
+      const initialSnapshot = runtime.getAuthState();
+      await handleInitialAuth(initialSnapshot);
+      booting = false;
+      const afterSnapshot = runtime.getAuthState();
+      if (afterSnapshot.isAuthenticated !== initialSnapshot.isAuthenticated) {
+        await onAuthSnapshot(afterSnapshot);
+      }
       connection = runtime.connectionState();
       wasConnected = Boolean(connection && connection.isWebSocketConnected);
       runtime.subscribeConnectionState(onConnectionState);
-      runtime.subscribeAuth((snapshot) => {
-        if (!snapshot.isLoading) void onAuthSnapshot(snapshot, false);
-      });
-      const initialSnapshot = runtime.getAuthState();
-      await onAuthSnapshot(initialSnapshot, true);
-      updateHeader();
-      if (!initialSnapshot.isAuthenticated) {
-        refreshArchivedIds();
-      } else if (account) {
-        refreshArchivedIds();
-      }
       window.addEventListener("online", () => {
-        if (account) scheduleSync(200);
-        else refreshArchivedIds();
+        if (account) {
+          if (offlineSession) void verifyCachedIdentity();
+          scheduleSync(200);
+        } else if (runtime && runtime.getAuthState().isAuthenticated) {
+          void establishAccount();
+        }
       });
       window.addEventListener("offline", () => updateHeader());
+      updateHeader();
     } catch (error) {
-      console.error("[APROVADO] Falha ao iniciar a nuvem:", error);
+      booting = false;
+      console.error("[APROVADO] Falha ao iniciar a autentica\xE7\xE3o:", error);
+      showAuthConnectionError();
     }
   }
   if (document.readyState === "loading") {

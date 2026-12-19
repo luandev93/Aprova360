@@ -5,12 +5,12 @@ import { internalMutation, query } from "./_generated/server";
 import { roleValidator } from "./lib/validators";
 
 /**
- * Cria o registro aplicacional do usuário. A autenticação (senha, username e
- * sessão) pertence aos componentes do Convex Auth; esta tabela só guarda
- * dados do APROVADO, como o papel de autorização.
+ * Cria o registro aplicacional do usuário. A autenticação (senha, e-mail como
+ * identificador e sessão) pertence aos componentes do Convex Auth; esta tabela
+ * só guarda dados do APROVADO, como o papel de autorização.
  *
  * A chamada é interna: somente o fluxo de cadastro do Convex Auth pode criar
- * usuários. Nunca aceitamos userId, papel ou nome de usuário vindos do frontend.
+ * usuários. Nunca aceitamos userId, papel ou e-mail vindos do frontend.
  */
 export const createUser = internalMutation({
   args: {
@@ -32,14 +32,15 @@ export const createUser = internalMutation({
 
 /**
  * Identidade efetivamente autenticada, resolvida no servidor.
- * O username é lido do componente de username; não fica duplicado em `users`.
+ * O identificador de acesso é o e-mail, lido do componente de username do
+ * Convex Auth; ele não fica duplicado em `users`.
  */
 export const me = query({
   args: {},
   returns: v.union(
     v.object({
       userId: v.id("users"),
-      username: v.string(),
+      email: v.string(),
       role: roleValidator,
     }),
     v.null(),
@@ -49,12 +50,12 @@ export const me = query({
     if (userId === null) return null;
     const user = await ctx.db.get("users", userId);
     if (user === null) return null;
-    const username = await ctx.runQuery(components.authUsername.public.getUsername, {
+    const email = await ctx.runQuery(components.authUsername.public.getUsername, {
       userId,
     });
     return {
       userId,
-      username: username ?? "Estudante",
+      email: email ?? "",
       role: user.role,
     };
   },

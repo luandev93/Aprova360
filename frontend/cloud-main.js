@@ -1,11 +1,19 @@
 /**
- * Nuvem do APROVADO (Convex + Convex Auth).
+ * Acesso e sincronização do APROVADO (Convex + Convex Auth).
  *
- * Este arquivo só é carregado quando public/config.js define convexUrl. Sem
- * backend configurado, o site continua sendo a PWA estática do GitHub Pages e
- * o progresso permanece exclusivamente local.
+ * A autenticação é obrigatória: este módulo controla a tela inicial de
+ * login/cadastro, a sessão persistida e a liberação do conteúdo. Sem sessão
+ * confirmada, o app não renderiza aulas nem inicia sincronização.
  */
-import { DEFAULT_MIN_PASSWORD_LENGTH } from "@convex-dev/auth/methods/username-password";
+import {
+  authErrorMessage,
+  CONNECTION_ERROR_MESSAGE,
+  MAX_EMAIL_LENGTH,
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  validateSignInInput,
+  validateSignUpInput,
+} from "./auth-utils.js";
 import { createCloudRuntime, withTimeout } from "./cloud-runtime.js";
 import {
   accountStorageKey,
@@ -32,8 +40,10 @@ import {
 
 const App = window.AprovadoApp;
 const cloudConfig = window.APROVADO_CLOUD_CONFIG;
+const authCard = document.getElementById("auth-card");
 const PROMPT_DISMISS_KEY = "aprovado-guest-migration-prompt-v1";
 const AUTH_TIMEOUT_MS = 15000;
+const AUTH_REQUEST_TIMEOUT_MS = 12000;
 const REQUEST_TIMEOUT_MS = 20000;
 const MAX_RETRY_DELAY_MS = 30000;
 
@@ -60,6 +70,11 @@ let promptShownThisPage = false;
 let authTask = Promise.resolve();
 let establishing = false;
 let establishingAgain = false;
+let authFormMode = "signin";
+let authFormBusy = false;
+let authView = "loading";
+let offlineSession = false;
+let booting = true;
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -198,13 +213,299 @@ function formatLastSync(value) {
   }
 }
 
-function injectStyles() {
-  if (document.querySelector('link[data-aprovado-cloud]')) return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = "css/auth.css";
-  link.dataset.aprovadoCloud = "true";
-  document.head.appendChild(link);
+function focusElement(element) {
+  if (!element || typeof element.focus !== "function") return;
+  try {
+    element.focus({ preventScroll: true });
+  } catch (error) {
+    element.focus();
+  }
+}
+
+function setAuthLoading(message = "Verificando sua sessão…") {
+  authView = "loading";
+  if (!authCard) return;
+  authCard.innerHTML = `<div class="auth-loading" role="status">
+    <span class="auth-spinner" aria-hidden="true"></span>
+    <p>${escapeHtml(message)}</p>
+  </div>`;
+}
+
+function setAuthStateError({
+  view = "connection",
+  kicker,
+  title,
+  message,
+  retryLabel = "Tentar novamente",
+  allowChangeAccount = false,
+}) {
+  authView = view;
+  if (!authCard) return;
+  authCard.innerHTML = `<div class="auth-state auth-state-error" role="alert">
+    <p class="auth-state-kicker">${escapeHtml(kicker)}</p>
+    <h2 id="auth-title" tabindex="-1">${escapeHtml(title)}</h2>
+    <p>${escapeHtml(message)}</p>
+    <div class="auth-state-actions">
+      <button type="button" class="primary" id="auth-retry">${escapeHtml(retryLabel)}</button>
+      ${allowChangeAccount ? '<button type="button" class="auth-link auth-state-link" id="auth-clear-session">Entrar com outra conta</button>' : ""}
+    </div>
+  </div>`;
+  authCard.querySelector("#auth-retry")?.addEventListener("click", () => window.location.reload());
+  authCard.querySelector("#auth-clear-session")?.addEventListener("click", async () => {
+    try {
+      if (runtime) await runtime.signOut();
+    } catch (error) {
+      console.warn("[APROVADO] Falha ao limpar a sessão:", error);
+    }
+    showAuthSignIn({ force: true });
+  });
+  focusElement(authCard.querySelector("#auth-title"));
+}
+
+function showAuthUnavailable(message) {
+  App.setAuthState("unavailable");
+  setAuthStateError({
+    view: "unavailable",
+    kicker: "ACESSO INDISPONÍVEL",
+    title: "Não foi possível abrir o acesso.",
+    message,
+  });
+}
+
+function showAuthConnectionError() {
+  App.setAuthState("signed-out");
+  setAuthStateError({
+    view: "connection",
+    kicker: "SEM CONEXÃO",
+    title: "Não foi possível confirmar sua sessão.",
+    message:
+      "O serviço de autenticação não respondeu. Verifique sua conexão e tente novamente. O conteúdo permanece bloqueado até a confirmação.",
+    allowChangeAccount: Boolean(runtime),
+  });
+}
+
+function showAuthSignIn({ force = false, focus = "email" } = {}) {
+  if (authView === "signin" && !force) return;
+  App.setAuthState("signed-out");
+  renderAuthForm("signin", { focus });
+}
+
+function renderAuthForm(mode, { email = "", focus = "email" } = {}) {
+  const isSignup = mode === "signup";
+  authFormMode = isSignup ? "signup" : "signin";
+  authFormBusy = false;
+  authView = authFormMode;
+  if (!authCard) return;
+  const title = isSignup ? "Criar sua conta" : "Entrar na sua conta";
+  const submitLabel = isSignup ? "Criar conta" : "Entrar";
+  const lede = isSignup
+    ? "Crie sua conta para começar a estudar e manter seu progresso."
+    : "Acesse sua conta para continuar de onde parou.";
+  const passwordHint = isSignup
+    ? `<p class="auth-hint" id="auth-password-hint">Use pelo menos ${MIN_PASSWORD_LENGTH} caracteres.</p>`
+    : "";
+  const passwordDescribedBy = isSignup
+    ? "auth-password-hint auth-password-error"
+    : "auth-password-error";
+  const confirmField = isSignup
+    ? `<div class="auth-field">
+        <label for="auth-password-confirm">Confirmar senha</label>
+        <div class="auth-password-row">
+          <input id="auth-password-confirm" name="confirmPassword" class="auth-input" type="password" autocomplete="new-password" maxlength="${MAX_PASSWORD_LENGTH}" minlength="${MIN_PASSWORD_LENGTH}" required aria-describedby="auth-password-confirm-error">
+          <button type="button" class="auth-password-toggle" id="auth-password-confirm-toggle" aria-controls="auth-password-confirm" aria-label="Mostrar confirmação de senha" aria-pressed="false">Mostrar</button>
+        </div>
+        <p id="auth-password-confirm-error" class="auth-field-error" role="alert" hidden></p>
+      </div>`
+    : "";
+
+  authCard.innerHTML = `<form id="auth-form" class="auth-form" data-mode="${authFormMode}" novalidate aria-labelledby="auth-title" aria-busy="false">
+    <div class="auth-form-heading">
+      <p class="auth-eyebrow">${isSignup ? "PRIMEIRO ACESSO" : "BEM-VINDO DE VOLTA"}</p>
+      <h2 id="auth-title" tabindex="-1">${title}</h2>
+      <p class="auth-lede">${lede}</p>
+    </div>
+    <div class="auth-field">
+      <label for="auth-email">E-mail</label>
+      <input id="auth-email" name="email" class="auth-input" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="${MAX_EMAIL_LENGTH}" value="${escapeHtml(email)}" placeholder="voce@exemplo.com" required aria-describedby="auth-email-error">
+      <p id="auth-email-error" class="auth-field-error" role="alert" hidden></p>
+    </div>
+    <div class="auth-field">
+      <label for="auth-password">Senha</label>
+      ${passwordHint}
+      <div class="auth-password-row">
+        <input id="auth-password" name="password" class="auth-input" type="password" autocomplete="${isSignup ? "new-password" : "current-password"}" maxlength="${MAX_PASSWORD_LENGTH}" ${isSignup ? `minlength="${MIN_PASSWORD_LENGTH}"` : ""} required aria-describedby="${passwordDescribedBy}">
+        <button type="button" class="auth-password-toggle" id="auth-password-toggle" aria-controls="auth-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+      </div>
+      <p id="auth-password-error" class="auth-field-error" role="alert" hidden></p>
+    </div>
+    ${confirmField}
+    <p class="auth-error" id="auth-error" role="alert" tabindex="-1" hidden></p>
+    <button type="submit" class="primary auth-submit" id="auth-submit">${submitLabel}</button>
+  </form>
+  <p class="auth-switch">${isSignup ? "Já tem uma conta?" : "Ainda não tem conta?"} <button type="button" class="auth-link" id="auth-switch">${isSignup ? "Entrar" : "Criar conta"}</button></p>`;
+
+  const form = authCard.querySelector("#auth-form");
+  const emailInput = authCard.querySelector("#auth-email");
+  const passwordInput = authCard.querySelector("#auth-password");
+  const confirmInput = authCard.querySelector("#auth-password-confirm");
+  const errorNode = authCard.querySelector("#auth-error");
+  const submit = authCard.querySelector("#auth-submit");
+  const switchButton = authCard.querySelector("#auth-switch");
+  const fields = {
+    email: { input: emailInput, error: authCard.querySelector("#auth-email-error") },
+    password: { input: passwordInput, error: authCard.querySelector("#auth-password-error") },
+  };
+  if (confirmInput) {
+    fields.confirmPassword = {
+      input: confirmInput,
+      error: authCard.querySelector("#auth-password-confirm-error"),
+    };
+  }
+  const fieldOrder = isSignup ? ["email", "password", "confirmPassword"] : ["email", "password"];
+
+  const clearFieldError = (name) => {
+    const field = fields[name];
+    if (!field) return;
+    field.error.textContent = "";
+    field.error.hidden = true;
+    field.input.setAttribute("aria-invalid", "false");
+  };
+
+  const clearFieldErrors = () => {
+    fieldOrder.forEach(clearFieldError);
+  };
+
+  const showFieldErrors = (errors) => {
+    let first = null;
+    fieldOrder.forEach((name) => {
+      const field = fields[name];
+      if (!field) return;
+      const message = errors[name] || "";
+      field.error.textContent = message;
+      field.error.hidden = !message;
+      field.input.setAttribute("aria-invalid", message ? "true" : "false");
+      if (message && !first) first = field.input;
+    });
+    if (first) focusElement(first);
+  };
+
+  const showFormError = (message) => {
+    errorNode.textContent = message;
+    errorNode.hidden = false;
+    errorNode.focus();
+  };
+
+  const clearFormError = () => {
+    errorNode.textContent = "";
+    errorNode.hidden = true;
+  };
+
+  const setBusy = (busy) => {
+    authFormBusy = busy;
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+    [...form.querySelectorAll("input, button"), switchButton].forEach((control) => {
+      if (control) control.disabled = busy;
+    });
+    submit.textContent = busy ? (isSignup ? "Criando conta…" : "Entrando…") : submitLabel;
+  };
+
+  fieldOrder.forEach((name) => {
+    const field = fields[name];
+    field.input.addEventListener("input", () => {
+      clearFieldError(name);
+      clearFormError();
+    });
+  });
+
+  const wirePasswordToggle = (button, input, description) => {
+    if (!button || !input) return;
+    button.addEventListener("click", () => {
+      if (authFormBusy) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.textContent = show ? "Ocultar" : "Mostrar";
+      button.setAttribute("aria-label", show ? `Ocultar ${description}` : `Mostrar ${description}`);
+      button.setAttribute("aria-pressed", show ? "true" : "false");
+      focusElement(input);
+    });
+  };
+  wirePasswordToggle(authCard.querySelector("#auth-password-toggle"), passwordInput, "senha");
+  wirePasswordToggle(
+    authCard.querySelector("#auth-password-confirm-toggle"),
+    confirmInput,
+    "confirmação de senha",
+  );
+
+  switchButton.addEventListener("click", () => {
+    if (authFormBusy) return;
+    const currentEmail = emailInput.value;
+    renderAuthForm(isSignup ? "signin" : "signup", { email: currentEmail, focus: "email" });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (authFormBusy) return;
+    const validation = isSignup
+      ? validateSignUpInput({
+          email: emailInput.value,
+          password: passwordInput.value,
+          confirmPassword: confirmInput ? confirmInput.value : "",
+        })
+      : validateSignInInput({
+          email: emailInput.value,
+          password: passwordInput.value,
+        });
+    clearFormError();
+    clearFieldErrors();
+    if (!validation.valid) {
+      showFieldErrors(validation.errors);
+      return;
+    }
+    if (!runtime) {
+      showAuthUnavailable("O serviço de autenticação não está disponível neste momento.");
+      return;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      showFormError(CONNECTION_ERROR_MESSAGE);
+      return;
+    }
+    setBusy(true);
+    try {
+      const result = await withTimeout(
+        isSignup
+          ? runtime.signUp(validation.email, validation.password)
+          : runtime.signIn(validation.email, validation.password),
+        AUTH_REQUEST_TIMEOUT_MS,
+        "autenticação",
+      );
+      if (result.status !== "complete") {
+        if (form.isConnected) {
+          showFormError(authErrorMessage(result.userError));
+          setBusy(false);
+        }
+        return;
+      }
+      if (!account) await establishAccount();
+      const active = await waitForAccount(AUTH_TIMEOUT_MS);
+      if (!active) {
+        if (form.isConnected) {
+          showFormError(
+            "A autenticação foi concluída, mas a conta ainda não foi carregada. Verifique sua conexão e tente novamente.",
+          );
+          setBusy(false);
+        }
+      }
+    } catch (error) {
+      console.warn("[APROVADO] Falha na autenticação:", error);
+      if (form.isConnected) {
+        showFormError(CONNECTION_ERROR_MESSAGE);
+        setBusy(false);
+      }
+    }
+  });
+
+  if (focus === "email") focusElement(emailInput);
+  else focusElement(authCard.querySelector("#auth-title"));
 }
 
 function ensureDialog() {
@@ -259,41 +560,6 @@ function ensureDialog() {
   header = { button, live, dialog, title: dialog.querySelector("#cloud-dialog-title"), body: dialog.querySelector("#cloud-dialog-body") };
 }
 
-function authErrorMessage(userError) {
-  if (!userError) return "Não foi possível concluir a operação.";
-  switch (userError.error) {
-    case "USER_NOT_FOUND":
-      return "Não encontramos uma conta com esse nome de usuário.";
-    case "INVALID_CREDENTIALS":
-      return "Nome de usuário ou senha incorretos.";
-    case "RATE_LIMITED":
-      return `Muitas tentativas. Tente novamente em ${Math.ceil((userError.retryAfterMs || 1000) / 1000)} segundos.`;
-    case "PASSWORD_TOO_SHORT":
-      return `A senha precisa ter pelo menos ${userError.minimumLength || DEFAULT_MIN_PASSWORD_LENGTH} caracteres.`;
-    case "PASSWORD_TOO_LONG":
-      return `A senha pode ter no máximo ${userError.maximumLength || 100} caracteres.`;
-    case "PASSWORD_HAS_SURROUNDING_WHITESPACE":
-      return "A senha não pode começar nem terminar com espaço.";
-    case "PASSWORD_TOO_COMMON":
-      return "Essa senha é muito comum. Escolha uma senha diferente.";
-    case "USERNAME_TAKEN":
-      return "Esse nome de usuário já está em uso.";
-    case "USERNAME_TOO_SHORT":
-      return "O nome de usuário está muito curto.";
-    case "USERNAME_TOO_LONG":
-      return "O nome de usuário é muito longo.";
-    case "USERNAME_HAS_SURROUNDING_WHITESPACE":
-      return "O nome de usuário não pode começar nem terminar com espaço.";
-    case "USERNAME_HAS_INVALID_CHARACTERS":
-      return "O nome de usuário contém caracteres inválidos.";
-    case "NETWORK_ERROR":
-      return "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.";
-    case "OTHER_ERROR":
-    default:
-      return "Não foi possível concluir agora. Tente novamente.";
-  }
-}
-
 function syncErrorMessage(error) {
   const code = error && error.data && typeof error.data === "object" ? error.data.code : null;
   if (code === "QUESTION_NOT_FOUND") {
@@ -341,7 +607,7 @@ function updateHeader() {
   const status = statusSentence();
   const kind = syncStateKind();
   const label = account
-    ? `Conta de ${account.username}. ${status}`
+    ? `Conta de ${account.email}. ${status}`
     : "Entrar na sua conta";
   header.button.setAttribute("aria-label", label);
   header.button.title = account ? label : "Entrar";
@@ -378,104 +644,7 @@ function openNoticeDialog(title, message) {
 function openAccountOrSignIn() {
   if (!runtime) return;
   if (account) openAccountDialog();
-  else openAuthDialog("signin");
-}
-
-function openAuthDialog(mode) {
-  const isSignup = mode === "signup";
-  const title = isSignup ? "Criar conta" : "Entrar na sua conta";
-  const submitLabel = isSignup ? "Criar conta" : "Entrar";
-  const hint = isSignup
-    ? `<p class="cloud-hint">Use um nome de usuário e uma senha de pelo menos ${DEFAULT_MIN_PASSWORD_LENGTH} caracteres.</p>`
-    : `<p class="cloud-dialog-lede">Entre para sincronizar seu progresso entre aparelhos. O progresso local continua salvo neste dispositivo.</p>`;
-  setDialogContent(
-    mode,
-    title,
-    `${hint}
-      <form id="cloud-auth-form" class="cloud-form" novalidate>
-        <label for="cloud-username">Nome de usuário</label>
-        <input id="cloud-username" name="username" class="cloud-input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required>
-        <label for="cloud-password">Senha</label>
-        <input id="cloud-password" name="password" class="cloud-input" type="password" autocomplete="${isSignup ? "new-password" : "current-password"}" maxlength="100" ${isSignup ? `minlength="${DEFAULT_MIN_PASSWORD_LENGTH}"` : ""} required>
-        <p id="cloud-auth-error" class="cloud-error" role="alert" hidden></p>
-        <div class="actions cloud-actions">
-          <button type="button" class="ghost" id="cloud-auth-cancel">Cancelar</button>
-          <button type="submit" class="primary" id="cloud-auth-submit">${submitLabel}</button>
-        </div>
-      </form>
-      <p class="cloud-auth-switch">${isSignup ? "Já tem uma conta?" : "Ainda não tem conta?"} <button type="button" class="text-btn" id="cloud-auth-switch">${isSignup ? "Entrar" : "Criar conta"}</button></p>`,
-  );
-  const form = header.body.querySelector("#cloud-auth-form");
-  const usernameInput = header.body.querySelector("#cloud-username");
-  const passwordInput = header.body.querySelector("#cloud-password");
-  const errorNode = header.body.querySelector("#cloud-auth-error");
-  const submit = header.body.querySelector("#cloud-auth-submit");
-  let busy = false;
-  const showError = (message) => {
-    errorNode.textContent = message;
-    errorNode.hidden = false;
-    errorNode.focus?.();
-  };
-  header.body.querySelector("#cloud-auth-cancel")?.addEventListener("click", closeDialog);
-  header.body.querySelector("#cloud-auth-switch")?.addEventListener("click", () => {
-    if (busy) return;
-    openAuthDialog(isSignup ? "signin" : "signup");
-  });
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (busy) return;
-    const username = usernameInput.value.trim();
-    const password = passwordInput.value;
-    if (!username || !password) {
-      showError("Preencha nome de usuário e senha.");
-      return;
-    }
-    busy = true;
-    form.querySelectorAll("input, button").forEach((control) => {
-      control.disabled = true;
-    });
-    submit.textContent = isSignup ? "Criando conta…" : "Entrando…";
-    errorNode.hidden = true;
-    let result;
-    try {
-      result = isSignup
-        ? await runtime.signUp(username, password)
-        : await runtime.signIn(username, password);
-    } catch (error) {
-      console.warn("[APROVADO] Falha na autenticação:", error);
-      showError(authErrorMessage({ error: "NETWORK_ERROR" }));
-      busy = false;
-      form.querySelectorAll("input, button").forEach((control) => {
-        control.disabled = false;
-      });
-      submit.textContent = submitLabel;
-      return;
-    }
-    if (result.status === "complete") {
-      const active = await waitForAccount(AUTH_TIMEOUT_MS);
-      busy = false;
-      form.querySelectorAll("input, button").forEach((control) => {
-        control.disabled = false;
-      });
-      submit.textContent = submitLabel;
-      if (active) {
-        closeDialog();
-        setTimeout(maybeAutoPromptMigration, 350);
-      } else {
-        showError(
-          "A autenticação foi concluída, mas a conta ainda não foi carregada. Feche e abra a conta novamente.",
-        );
-      }
-      return;
-    }
-    showError(authErrorMessage(result.userError));
-    busy = false;
-    form.querySelectorAll("input, button").forEach((control) => {
-      control.disabled = false;
-    });
-    submit.textContent = submitLabel;
-  });
-  usernameInput.focus();
+  else showAuthSignIn();
 }
 
 async function waitForAccount(timeoutMs = AUTH_TIMEOUT_MS) {
@@ -489,7 +658,7 @@ async function waitForAccount(timeoutMs = AUTH_TIMEOUT_MS) {
 
 function openAccountDialog() {
   if (!account) {
-    openAuthDialog("signin");
+    showAuthSignIn({ force: true });
     return;
   }
   const info = migrationEligibility();
@@ -505,7 +674,7 @@ function openAccountDialog() {
     "Sua conta",
     `<p class="cloud-dialog-lede">Seu progresso é sincronizado pela conta. O progresso local também fica guardado neste aparelho.</p>
       <dl class="cloud-facts">
-        <div><dt>Conta</dt><dd>${escapeHtml(account.username)}</dd></div>
+        <div><dt>Conta</dt><dd>${escapeHtml(account.email)}</dd></div>
         <div><dt>Progresso neste aparelho</dt><dd id="cloud-local-count">${countLocalAnswers(App.getState().answers)} respostas</dd></div>
         <div><dt>Alterações pendentes</dt><dd id="cloud-pending-count">${outboxOpCount(activeOutbox)}</dd></div>
         <div><dt>Situação</dt><dd id="cloud-account-status">${escapeHtml(statusSentence())}</dd></div>
@@ -893,7 +1062,7 @@ function installHooks() {
       if (!isReadyForSync()) return true;
       openNoticeDialog(
         "Importar progresso",
-        "A importação de arquivo JSON está disponível no modo local. Para substituir o progresso da conta por um arquivo, saia da conta e importe; seu progresso local será preservado e poderá ser migrado depois.",
+        "A importação de arquivo JSON não está disponível para contas sincronizadas nesta versão. O progresso da sua conta continua sendo atualizado pelas respostas dadas no app.",
       );
       return false;
     },
@@ -1084,12 +1253,14 @@ async function syncNow({ pull = false } = {}) {
 function activateAccount(identity) {
   if (!identity || typeof identity.userId !== "string") return;
   if (account && account.userId === identity.userId) {
-    const changed = account.username !== identity.username || account.role !== identity.role;
-    account = { ...account, username: identity.username, role: identity.role };
+    const changed = account.email !== identity.email || account.role !== identity.role;
+    account = { ...account, email: identity.email, role: identity.role };
     if (changed) {
       writeJson(LAST_ACCOUNT_KEY, { ...account, at: Date.now() });
       updateHeader();
     }
+    authView = "signed-in";
+    App.setAuthState("signed-in");
     return;
   }
   if (account) {
@@ -1114,6 +1285,9 @@ function activateAccount(identity) {
     switching = false;
   }
   updateHeader();
+  authView = "signed-in";
+  App.setAuthState("signed-in");
+  refreshArchivedIds();
   void (async () => {
     await syncNow({ pull: true });
     if (generation !== runGeneration) return;
@@ -1127,6 +1301,7 @@ function teardownAccount({ switchToGuest, clearLast }) {
   account = null;
   accountKey = null;
   activeOutbox = createOutbox();
+  offlineSession = false;
   syncError = null;
   syncInFlight = false;
   syncAgain = false;
@@ -1154,7 +1329,7 @@ function teardownAccount({ switchToGuest, clearLast }) {
 }
 
 async function fetchIdentity() {
-  if (!isConnected()) return null;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
   try {
     await runtime.waitForAuthentication(8000);
     for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -1180,18 +1355,8 @@ async function establishAccount() {
   }
   establishing = true;
   try {
-    let identity = await fetchIdentity();
-    if (!identity) {
-      // Pode ser apenas uma conexão instável. Mantemos a sessão; a conta será
-      // carregada quando houver conexão, sem inventar identidade.
-      if (runtime.getAuthState().isAuthenticated) {
-        const cached = readJson(LAST_ACCOUNT_KEY, null);
-        if (cached && typeof cached.userId === "string" && !account) {
-          activateAccount(cached);
-        }
-      }
-      return;
-    }
+    const identity = await fetchIdentity();
+    if (!identity) return;
     if (account && account.userId !== identity.userId) {
       teardownAccount({ switchToGuest: false, clearLast: false });
     }
@@ -1210,32 +1375,106 @@ function queueAuthTask(task) {
   return authTask;
 }
 
-async function onAuthSnapshot(snapshot, initial = false) {
+function cachedAccountIdentity() {
+  const cached = readJson(LAST_ACCOUNT_KEY, null);
+  if (!cached || typeof cached.userId !== "string") return null;
+  const email = typeof cached.email === "string"
+    ? cached.email
+    : (typeof cached.username === "string" ? cached.username : "");
+  if (!email) return null;
+  return { ...cached, email };
+}
+
+async function handleInitialAuth(snapshot) {
+  if (!snapshot || !snapshot.isAuthenticated) {
+    removeKey(LAST_ACCOUNT_KEY);
+    showAuthSignIn({ force: true });
+    return;
+  }
+  const cached = cachedAccountIdentity();
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    if (cached) {
+      offlineSession = true;
+      activateAccount(cached);
+      return;
+    }
+    showAuthConnectionError();
+    return;
+  }
+  setAuthLoading("Verificando sua sessão…");
+  try {
+    const token = await withTimeout(
+      runtime.refreshSession(),
+      AUTH_REQUEST_TIMEOUT_MS,
+      "sessão",
+    );
+    if (!token) {
+      removeKey(LAST_ACCOUNT_KEY);
+      showAuthSignIn({ force: true });
+      return;
+    }
+  } catch (error) {
+    console.warn("[APROVADO] Não foi possível renovar a sessão:", error);
+    if (typeof navigator !== "undefined" && navigator.onLine === false && cached) {
+      offlineSession = true;
+      activateAccount(cached);
+      return;
+    }
+    if (!runtime || !runtime.getAuthState().isAuthenticated) {
+      removeKey(LAST_ACCOUNT_KEY);
+      showAuthSignIn({ force: true });
+      return;
+    }
+    showAuthConnectionError();
+    return;
+  }
+  const identity = await fetchIdentity();
+  if (identity) {
+    offlineSession = false;
+    activateAccount(identity);
+    return;
+  }
+  if (!runtime || !runtime.getAuthState().isAuthenticated) {
+    removeKey(LAST_ACCOUNT_KEY);
+    showAuthSignIn({ force: true });
+    return;
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false && cached) {
+    offlineSession = true;
+    activateAccount(cached);
+    return;
+  }
+  showAuthConnectionError();
+}
+
+async function onAuthSnapshot(snapshot) {
   if (!snapshot || snapshot.isLoading) return;
   await queueAuthTask(async () => {
     try {
       if (!snapshot.isAuthenticated) {
-        if (account) {
+        const hadAccount = Boolean(account);
+        if (hadAccount) {
+          // Bloqueia o conteúdo antes de trocar para o estado local, evitando
+          // qualquer flash de dados de outra conta durante a saída.
+          App.setAuthState("signed-out");
           teardownAccount({ switchToGuest: true, clearLast: true });
-        } else if (initial) {
+          if (location.hash && location.hash !== "#/") {
+            history.replaceState(null, "", "#/");
+          }
+          showAuthSignIn({ force: true });
+        } else {
           removeKey(LAST_ACCOUNT_KEY);
+          if (!["signin", "signup"].includes(authView)) {
+            showAuthSignIn({ force: true });
+          }
         }
         updateHeader();
         return;
       }
       if (account) {
+        if (!App.isAuthenticated()) App.setAuthState("signed-in");
         updateHeader();
         return;
-      }
-      if (initial) {
-        const cached = readJson(LAST_ACCOUNT_KEY, null);
-        if (cached && typeof cached.userId === "string" && typeof cached.username === "string") {
-          activateAccount(cached);
-          void verifyCachedIdentity().then(() => {
-            if (account && isConnected()) void syncNow({ pull: true });
-          });
-          return;
-        }
       }
       await establishAccount();
       updateHeader();
@@ -1248,6 +1487,7 @@ async function onAuthSnapshot(snapshot, initial = false) {
 async function verifyCachedIdentity() {
   const identity = await fetchIdentity();
   if (!identity) return;
+  offlineSession = false;
   if (!account) {
     activateAccount(identity);
     return;
@@ -1277,9 +1517,15 @@ function onConnectionState(state) {
   connection = state || null;
   const connected = Boolean(state && state.isWebSocketConnected);
   if (connected && !wasConnected) {
-    refreshArchivedIds();
     if (account) {
-      if (!syncInFlight) scheduleSync(250);
+      refreshArchivedIds();
+      if (offlineSession) {
+        void verifyCachedIdentity().then(() => {
+          if (account && isConnected() && !syncInFlight) scheduleSync(250);
+        });
+      } else if (!syncInFlight) {
+        scheduleSync(250);
+      }
     } else if (runtime && runtime.getAuthState().isAuthenticated) {
       void establishAccount();
     }
@@ -1299,39 +1545,74 @@ function maybeAutoPromptMigration() {
 }
 
 async function bootstrap() {
-  if (!App || !cloudConfig || typeof cloudConfig.convexUrl !== "string" || !cloudConfig.convexUrl.trim()) {
-    return;
-  }
+  if (!App || !authCard) return;
   if (window.__APROVADO_CLOUD_STARTED__) return;
   window.__APROVADO_CLOUD_STARTED__ = true;
-  injectStyles();
+  booting = true;
+  App.setAuthState("checking");
+
+  const convexUrl =
+    cloudConfig && typeof cloudConfig.convexUrl === "string" ? cloudConfig.convexUrl.trim() : "";
+  if (!convexUrl) {
+    booting = false;
+    console.error("[APROVADO] convexUrl não está configurada em public/config.js.");
+    showAuthUnavailable(
+      "O serviço de autenticação não está configurado neste ambiente. O conteúdo permanece bloqueado até a configuração ser concluída.",
+    );
+    return;
+  }
+  let parsedUrl;
   try {
-    runtime = createCloudRuntime({ convexUrl: cloudConfig.convexUrl.trim() });
+    parsedUrl = new URL(convexUrl);
+  } catch (error) {
+    booting = false;
+    console.error("[APROVADO] convexUrl inválida em public/config.js.");
+    showAuthUnavailable("A configuração do serviço de autenticação é inválida neste ambiente.");
+    return;
+  }
+  if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+    booting = false;
+    console.error("[APROVADO] convexUrl deve usar http(s).");
+    showAuthUnavailable("A configuração do serviço de autenticação é inválida neste ambiente.");
+    return;
+  }
+
+  try {
+    runtime = createCloudRuntime({ convexUrl });
     installHooks();
     ensureDialog();
     updateHeader();
+    setAuthLoading("Verificando sua sessão…");
     await runtime.init();
+    runtime.subscribeAuth((snapshot) => {
+      if (snapshot.isLoading) return;
+      if (booting) return;
+      void onAuthSnapshot(snapshot);
+    });
+    const initialSnapshot = runtime.getAuthState();
+    await handleInitialAuth(initialSnapshot);
+    booting = false;
+    const afterSnapshot = runtime.getAuthState();
+    if (afterSnapshot.isAuthenticated !== initialSnapshot.isAuthenticated) {
+      await onAuthSnapshot(afterSnapshot);
+    }
     connection = runtime.connectionState();
     wasConnected = Boolean(connection && connection.isWebSocketConnected);
     runtime.subscribeConnectionState(onConnectionState);
-    runtime.subscribeAuth((snapshot) => {
-      if (!snapshot.isLoading) void onAuthSnapshot(snapshot, false);
-    });
-    const initialSnapshot = runtime.getAuthState();
-    await onAuthSnapshot(initialSnapshot, true);
-    updateHeader();
-    if (!initialSnapshot.isAuthenticated) {
-      refreshArchivedIds();
-    } else if (account) {
-      refreshArchivedIds();
-    }
     window.addEventListener("online", () => {
-      if (account) scheduleSync(200);
-      else refreshArchivedIds();
+      if (account) {
+        if (offlineSession) void verifyCachedIdentity();
+        scheduleSync(200);
+      } else if (runtime && runtime.getAuthState().isAuthenticated) {
+        void establishAccount();
+      }
     });
     window.addEventListener("offline", () => updateHeader());
+    updateHeader();
   } catch (error) {
-    console.error("[APROVADO] Falha ao iniciar a nuvem:", error);
+    booting = false;
+    console.error("[APROVADO] Falha ao iniciar a autenticação:", error);
+    showAuthConnectionError();
   }
 }
 

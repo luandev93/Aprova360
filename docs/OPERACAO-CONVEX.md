@@ -17,7 +17,7 @@ npm run typecheck
 
 > **Windows:** o backend local do Convex é um binário que depende do Microsoft Visual C++ Redistributable (x64). Se aparecer erro de DLL ausente ao iniciá-lo, instale o [Visual C++ Redistributable mais recente (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) e tente novamente.
 >
-> Se o backend local não for necessário, `npm ci`, `npm test`, `npm run typecheck` e `npm run test:browser` continuam funcionando sem Convex.
+> `npm ci`, `npm test`, `npm run typecheck` e `npm run test:browser` continuam funcionando sem Convex. O site, porém, não libera conteúdo sem sessão: para navegar localmente é preciso apontar `public/config.js` para um deployment e iniciar o Convex local.
 
 ## 1. Desenvolvimento local (sem conta Convex)
 
@@ -56,7 +56,7 @@ Com o `npx convex dev` rodando em outro terminal:
 npm run cloud:seed:questions
 ```
 
-O comando gera `.convex/seed/questions.jsonl` a partir de `public/data/` e importa a tabela derivada `questions` (9.203 registros). A importação usa `--replace` **apenas** na tabela derivada `questions`; `questionArchives`, `questionArchiveEvents`, tentativas, progresso, preferências e simulados não são tocados. Isso torna o catálogo reconstruível sem perder arquivamentos ou histórico.
+O comando gera `.convex/seed/questions.jsonl` a partir de `public/data/` e importa a tabela derivada `questions` (9.194 registros). A importação usa `--replace` **apenas** na tabela derivada `questions`; `questionArchives`, `questionArchiveEvents`, tentativas, progresso, preferências e simulados não são tocados. Isso torna o catálogo reconstruível sem perder arquivamentos ou histórico.
 
 ### 1.3 Apontar o servidor local para o navegador
 
@@ -77,15 +77,15 @@ python scripts/serve.py
 # http://127.0.0.1:4173/aprovado/
 ```
 
-Sem `convexUrl`, o botão de conta, o bundle da nuvem e a folha `css/auth.css` não são carregados; o site continua sendo a PWA estática do GitHub Pages.
+Com `convexUrl` vazia, o bundle de autenticação ainda é carregado e a tela informa que o serviço não está configurado; o conteúdo permanece bloqueado. O antigo modo convidado não existe mais. Portanto, para abrir o app localmente, este passo do `config.js` é obrigatório.
 
 ### 1.4 Testes locais
 
 Com o `npx convex dev` ativo e o catálogo importado:
 
 ```powershell
-npm run test:convex       # backend real: auth, isolamento, idempotência, arquivamento, simulados
-npm run test:cloud-e2e    # navegador real: cadastro, migração, offline, duas contas
+npm run test:convex       # backend real: auth obrigatória, isolamento, idempotência, arquivamento, simulados
+npm run test:cloud-e2e    # navegador real: login obrigatório, cadastro por e-mail, sessão, offline, duas contas e revogação
 ```
 
 Os dois testes se recusam a rodar se `CONVEX_URL` não apontar para localhost.
@@ -93,8 +93,8 @@ Os dois testes se recusam a rodar se `CONVEX_URL` não apontar para localhost.
 Testes que não dependem do Convex:
 
 ```powershell
-npm test                  # 20 testes: contrato de sync, integridade editorial, cache e reprodutibilidade do parser
-npm run test:browser      # 6 testes com navegador: UI, tema, teclado, responsividade, axe, service worker offline
+npm test                  # contrato de sync, auth-utils, integridade editorial, cache e reprodutibilidade do parser
+npm run test:browser      # tela de acesso, UI com fixture de sessão, tema, teclado, responsividade, axe e service worker
 npm run typecheck
 ```
 
@@ -107,7 +107,7 @@ npm run test:browser
 
 ## 2. Deployment de desenvolvimento na nuvem (quando o proprietário quiser)
 
-Isto exige uma conta Convex do proprietário. Não é necessário para o trabalho local.
+Isto exige uma conta Convex do proprietário. Sem credenciais do proprietário, o agente não consegue criar projeto, fazer login, importar dados nem configurar `public/config.js` para a nuvem; isso é um bloqueio externo, não um defeito de código.
 
 ```powershell
 npx convex login
@@ -124,7 +124,7 @@ Para usar o site local contra esse deployment, coloque a URL `https://<seu-dev>.
 
 ## 3. Produção (somente proprietário, após revisão e merge)
 
-**Não execute estes passos durante a preparação.** Eles alteram infraestrutura real.
+**Não execute estes passos durante a preparação.** Eles alteram infraestrutura real. O login é obrigatório: **não publique o frontend com `convexUrl` vazio**, pois o conteúdo ficará bloqueado e ninguém conseguirá autenticar. Só publique depois de testar o login contra o backend de produção.
 
 1. Garanta que a branch escolhida foi revisada e integrada a `main`.
 2. Crie/defina o deployment de produção do projeto Convex.
@@ -193,8 +193,8 @@ Para usar o site local contra esse deployment, coloque a URL `https://<seu-dev>.
 
 ## 6. Armazenamento e backups
 
-- O frontend guarda, por escopo local: progresso local (convidado), progresso por conta, fila de sincronização e cache da lista de questões arquivadas.
-- O servidor é a fonte oficial depois do login; o frontend mantém cópia local para leitura e uso offline.
+- O frontend guarda, por escopo local: progresso por conta, fila de sincronização e cache da lista de questões arquivadas. O progresso de convidado legado (`porfarrev-progress-v1`) permanece apenas como fonte da migração confirmada.
+- O servidor é a fonte oficial depois do login; o frontend mantém cópia local para leitura e uso offline apenas quando há sessão autenticada.
 - Configure backup/exportação periódica no Convex antes de uso real e teste o restore. Nada foi configurado nesta preparação.
 - A retenção de dados, política de privacidade e exclusão de conta ainda precisam ser definidas pelo proprietário. Não há função de exclusão de conta/anonimização implementada.
 
@@ -203,7 +203,7 @@ Para usar o site local contra esse deployment, coloque a URL `https://<seu-dev>.
 - [ ] Deployment Convex de produção criado e com backup configurado.
 - [ ] `auth.config.ts` validado no deployment de produção (issuer/JWKS gerados pelo Convex Auth).
 - [ ] Origem do site (GitHub Pages) testada contra o deployment de produção.
-- [ ] Catálogo de questões importado e conferido (9.203 questões).
+- [ ] Catálogo de questões importado e conferido (9.194 questões).
 - [ ] Admin inicial definido via `users:setRole`.
 - [ ] `public/config.js` com a URL de produção e cache regenerado.
 - [ ] Testes `npm test`, `npm run test:convex`, `npm run test:browser`, `npm run test:cloud-e2e` executados no candidato a release.
@@ -211,6 +211,8 @@ Para usar o site local contra esse deployment, coloque a URL `https://<seu-dev>.
 - [ ] Política de privacidade/retenção e fluxo de exclusão de conta decididos.
 - [ ] Deploy manual do frontend pelo responsável.
 - [ ] Publicação assistida do primeiro login real.
+- [ ] Tela de acesso, cadastro, logout e bloqueio de conteúdo verificados na URL publicada contra o deployment de produção.
+- [ ] Decidido se o catálogo estático de `public/data/` continuará público (como hoje) ou se será movido para trás de autenticação/back-end. O gate de interface não torna esses arquivos secretos.
 
 ## 8. Trabalho com agentes gastando menos tokens
 
