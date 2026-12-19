@@ -6,8 +6,10 @@
  *   1. `npx convex dev` ativo (deployment local anônimo);
  *   2. `npm run cloud:seed:questions` executado.
  *
- * O teste NÃO usa o config.js real: intercepta config.js no navegador e aponta
- * para o deployment local. O site publicado continua com config.js vazio.
+ * O servidor de teste entrega um config.js apontando para o deployment local.
+ * O teste cobre o acesso obrigatório: visitante sem sessão, cadastro por
+ * e-mail, login, senha errada, logout, sessão persistida, isolamento entre
+ * contas, fila offline, reload offline com service worker e uso no celular.
  */
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -61,17 +63,22 @@ const MIME = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
 };
+const TEST_CONFIG = `window.APROVADO_CLOUD_CONFIG = { convexUrl: ${JSON.stringify(CONVEX_URL)} };\n`;
 
 let server;
 let baseUrl;
 let browser;
 let context;
 let page;
+let mobileContext;
+let mobilePage;
 const errors = [];
+const requestedDataBeforeAuth = [];
 const startedAt = Date.now();
 const suffix = startedAt.toString(36) + Math.floor(Math.random() * 1296).toString(36);
-const usernameA = `e2e${suffix}a`;
-const usernameB = `e2e${suffix}b`;
+const emailA = `e2e${suffix}a@example.com`;
+const emailB = `e2e${suffix}b@example.com`;
+const emailC = `e2e${suffix}c@example.com`;
 
 async function step(name, fn) {
   const before = Date.now();
@@ -82,6 +89,13 @@ async function step(name, fn) {
     console.error(`FAIL  ${name}`);
     throw error;
   }
+}
+
+function trackErrors(target) {
+  target.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+  target.on("console", (message) => {
+    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+  });
 }
 
 async function startServer() {
@@ -97,6 +111,14 @@ async function startServer() {
       return;
     }
     const relative = decodeURIComponent(url.pathname.slice(prefix.length)) || "index.html";
+    if (relative === "config.js") {
+      response.writeHead(200, {
+        "Content-Type": MIME[".js"],
+        "Cache-Control": "no-cache",
+      });
+      response.end(TEST_CONFIG);
+      return;
+    }
     const file = path.resolve(PUBLIC, relative);
     if (!file.startsWith(PUBLIC) || !existsSync(file) || statSync(file).isDirectory()) {
       response.writeHead(404).end("not found");
@@ -112,29 +134,113 @@ async function startServer() {
   baseUrl = `http://127.0.0.1:${server.address().port}/aprovado/`;
 }
 
-async function pageStateHash(hash) {
-  await page.evaluate((next) => { location.hash = next; }, hash);
+async function pageStateHash(target, hash) {
+  await target.evaluate((next) => {
+    location.hash = next;
+  }, hash);
 }
 
-async function waitForHeader(predicate, timeout = 20000) {
-  await page.waitForFunction(
-    (source) => {
-      const button = document.querySelector("#cloud-account-button");
-      return Boolean(button && new Function("label", `return ${source}`)(button.getAttribute("aria-label") || ""));
-    },
-    predicate,
+async function waitForLoginForm(target = page) {
+  await target.waitForFunction(
+    () =>
+      document.documentElement.dataset.auth === "signed-out" &&
+      Boolean(document.querySelector('#auth-form[data-mode="signin"]')),
+    null,
+    { timeout: 30000 },
+  );
+}
+
+async function waitForSignupForm(target = page) {
+  await target.waitForFunction(
+    () =>
+      document.documentElement.dataset.auth === "signed-out" &&
+      Boolean(document.querySelector('#auth-form[data-mode="signup"]')),
+    null,
+    { timeout: 15000 },
+  );
+}
+
+async function waitForSignedIn(target = page, selector = ".brand-hero") {
+  await target.waitForFunction(
+    () => document.documentElement.dataset.auth === "signed-in",
+    null,
+    { timeout: 30000 },
+  );
+  await target.waitForSelector(selector, { timeout: 30000 });
+}
+
+async function waitForHeaderIncludes(text, target = page, timeout = 30000) {
+  await target.waitForFunction(
+    (expected) =>
+      (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes(expected),
+    text,
     { timeout },
   );
 }
 
-async function waitServerState(username, check, timeout = 30000) {
+async function waitForSync(target = page, timeout = 30000) {
+  await waitForHeaderIncludes("Sincronizado", target, timeout);
+}
+
+async function waitForConnectionLoss(target = page) {
+  await target.waitForFunction(
+    () => {
+      const label = document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "";
+      return /Sem conexão|Conectando/.test(label);
+    },
+    null,
+    { timeout: 20000 },
+  );
+}
+
+async function waitForSignupAndContent(email) {
+  await waitForSignedIn(page);
+  await waitForHeaderIncludes(email);
+  await waitForSync();
+}
+
+async function switchToSignup(target = page) {
+  await waitForLoginForm(target);
+  await target.locator("#auth-switch").click();
+  await waitForSignupForm(target);
+}
+
+async function switchToSignIn(target = page) {
+  if (await target.locator('#auth-form[data-mode="signup"]').count()) {
+    await target.locator("#auth-switch").click();
+  }
+  await waitForLoginForm(target);
+}
+
+async function fillSignup(target, email, password) {
+  await target.locator("#auth-email").fill(email);
+  await target.locator("#auth-password").fill(password);
+  await target.locator("#auth-password-confirm").fill(password);
+}
+
+async function fillLogin(target, email, password) {
+  await target.locator("#auth-email").fill(email);
+  await target.locator("#auth-password").fill(password);
+}
+
+async function logoutViaUi(target = page) {
+  // Evita o confirm() de "há alterações pendentes": o teste sempre encerra a
+  // sessão depois de a fila local ter sido confirmada pelo servidor.
+  await waitForSync(target, 30000);
+  await target.locator("#cloud-account-button").click();
+  await target.waitForSelector("#cloud-sign-out", { timeout: 15000 });
+  await target.locator("#cloud-sign-out").click();
+  await waitForLoginForm(target);
+}
+
+async function waitServerState(email, check, timeout = 30000) {
   const deadline = Date.now() + timeout;
   let last = null;
   while (Date.now() < deadline) {
     try {
       const anon = new ConvexHttpClient(CONVEX_URL);
       const result = await anon.mutation("auth:signInWithUsernamePassword", {
-        username,
+        username: email,
         password: PASSWORD,
       });
       if (result.status === "complete") {
@@ -164,57 +270,32 @@ async function waitServerState(username, check, timeout = 30000) {
   throw new Error(`Tempo esgotado aguardando estado do servidor: ${JSON.stringify(last)}`);
 }
 
-async function selectDialogInput(selector, value) {
-  await page.locator(selector).fill(value);
+async function noHorizontalOverflow(target, label) {
+  const metrics = await target.evaluate(() => {
+    const doc = document.documentElement;
+    return {
+      scrollWidth: doc.scrollWidth,
+      innerWidth: window.innerWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+    };
+  });
+  assert.ok(
+    metrics.scrollWidth <= metrics.innerWidth + 1,
+    `overflow horizontal em ${label}: ${JSON.stringify(metrics)}`,
+  );
 }
 
-async function signUpInUi(username) {
-  await page.locator("#cloud-account-button").click();
-  await page.waitForSelector("#cloud-auth-form");
-  if (await page.locator("#cloud-auth-switch").isVisible()) {
-    await page.locator("#cloud-auth-switch").click();
-  }
-  await page.waitForFunction(() => document.querySelector("#cloud-auth-submit")?.textContent?.includes("Criar"));
-  await selectDialogInput("#cloud-username", username);
-  await selectDialogInput("#cloud-password", PASSWORD);
-  await page.locator("#cloud-auth-submit").click();
-}
-
-async function signInInUi(username) {
-  await page.locator("#cloud-account-button").click();
-  await page.waitForSelector("#cloud-auth-form");
-  if ((await page.locator("#cloud-auth-submit")?.innerText())?.includes("Criar")) {
-    await page.locator("#cloud-auth-switch").click();
-    await page.waitForFunction(() => document.querySelector("#cloud-auth-submit")?.textContent?.includes("Entrar"));
-  }
-  await selectDialogInput("#cloud-username", username);
-  await selectDialogInput("#cloud-password", PASSWORD);
-  await page.locator("#cloud-auth-submit").click();
-}
-
-async function openAccountDialog() {
-  await page.locator("#cloud-account-button").click();
-  await page.waitForSelector("#cloud-dialog[open]");
-}
-
-async function closeDialog() {
-  if (await page.locator("#cloud-dialog").evaluate((dialog) => dialog.open).catch(() => false)) {
-    await page.locator("#cloud-dialog").evaluate((dialog) => dialog.close());
-    await page.waitForFunction(() => !document.querySelector("#cloud-dialog")?.open);
-  }
-}
-
-async function axeInDialog() {
-  await page.addStyleTag({
+async function axeInScope(target, selector) {
+  await target.addStyleTag({
     content: "*,*::before,*::after{animation:none!important;transition:none!important;}",
   });
-  await page.addScriptTag({ content: AXE_SOURCE });
-  const result = await page.evaluate(async () => {
-    const dialog = document.querySelector("#cloud-dialog");
-    return await window.axe.run(dialog, {
+  await target.addScriptTag({ content: AXE_SOURCE });
+  const result = await target.evaluate(async (scopeSelector) => {
+    const scope = document.querySelector(scopeSelector);
+    return await window.axe.run(scope || document, {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-  });
+  }, selector);
   const unexpected = result.violations
     .filter((violation) => ["serious", "critical"].includes(violation.impact))
     .flatMap((violation) =>
@@ -225,21 +306,13 @@ async function axeInDialog() {
             !(violation.id === "color-contrast" && BASELINE_CONTRAST.has(node.target)),
         ),
     );
-  assert.deepEqual(unexpected, [], "violações de acessibilidade no diálogo de conta");
+  assert.deepEqual(unexpected, [], `violações de acessibilidade em ${selector}`);
 }
 
 async function main() {
   await startServer();
   browser = await chromium.launch({ executablePath: BROWSER_PATH, headless: true });
-  context = await browser.newContext({ serviceWorkers: "block" });
-  await context.route("**/config.js", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/javascript",
-      body: `window.APROVADO_CLOUD_CONFIG = { convexUrl: ${JSON.stringify(CONVEX_URL)} };`,
-    }),
-  );
-  // Permite simular queda de conexão fechando os WebSockets reais no teste.
+  context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 900 } });
   await context.addInitScript(() => {
     const NativeWebSocket = window.WebSocket;
     window.__aprovadoTestSockets = [];
@@ -251,131 +324,244 @@ async function main() {
     };
   });
   page = await context.newPage();
-  page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(`console: ${message.text()}`);
+  trackErrors(page);
+  page.on("request", (request) => {
+    if (request.url().includes("/aprovado/data/")) requestedDataBeforeAuth.push(request.url());
   });
 
   console.log("E2E da nuvem — deployment local:", CONVEX_URL);
-  await page.goto(baseUrl, { waitUntil: "networkidle" });
-  await page.waitForSelector("#cloud-account-button", { timeout: 20000 });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await waitForLoginForm();
 
-  await step("visitante resolve questão local; botão de conta é real", async () => {
-    await pageStateHash("#/farmacia/00/1");
+  await step("visitante recebe somente login/cadastro, sem conteúdo nem dados", async () => {
+    assert.equal(await page.title(), "APROVADO — sua aprovação começa aqui");
+    assert.equal(await page.locator("#auth-form").getAttribute("data-mode"), "signin");
+    assert.equal(await page.locator("#auth-email").count(), 1);
+    assert.equal(await page.locator("#auth-password").count(), 1);
+    assert.equal(await page.locator("#auth-submit").innerText(), "Entrar");
+    assert.equal(await page.locator("#auth-switch").innerText(), "Criar conta");
+    assert.equal(await page.locator("#auth-password").getAttribute("type"), "password");
+    assert.equal(await page.locator("#auth-screen .auth-brand img").evaluate((img) => img.complete && img.naturalWidth > 0), true);
+    assert.equal(await page.locator("#auth-screen").isVisible(), true);
+    assert.equal(await page.locator("#conteudo").isVisible(), false);
+    assert.equal(await page.locator(".brand-hero").count(), 0);
+    assert.equal(await page.locator(".subject-grid .card").count(), 0);
+    assert.equal(await page.locator(".top").isVisible(), false);
+    assert.equal(requestedDataBeforeAuth.length, 0, `dados pedidos antes do login: ${requestedDataBeforeAuth.join(", ")}`);
+    await pageStateHash(page, "#/farmacia/00/1");
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator(".qcard").count(), 0);
+    assert.equal(await page.locator("#auth-form").count(), 1);
+    await pageStateHash(page, "#/");
+    await axeInScope(page, "#auth-screen");
+  });
+
+  await step("validação de campos, mostrar/ocultar senha e alternância para cadastro", async () => {
+    await page.locator("#auth-submit").click();
+    await page.waitForFunction(() => !document.querySelector("#auth-email-error")?.hidden);
+    assert.equal(await page.locator("#auth-email-error").innerText(), "Informe seu e-mail.");
+    assert.equal(await page.locator("#auth-password-error").innerText(), "Informe sua senha.");
+    assert.equal(await page.locator("#auth-email").getAttribute("aria-invalid"), "true");
+
+    await page.locator("#auth-email").fill("invalido");
+    await page.locator("#auth-password").fill("SenhaLocal!2026");
+    await page.locator("#auth-submit").click();
+    await page.waitForFunction(
+      () => document.querySelector("#auth-email-error")?.textContent === "Informe um e-mail válido.",
+    );
+    assert.equal(await page.locator("#auth-password-error").isVisible(), false);
+
+    await page.locator("#auth-password").fill("SenhaLocal!2026");
+    await page.locator("#auth-password-toggle").click();
+    assert.equal(await page.locator("#auth-password").getAttribute("type"), "text");
+    assert.equal(await page.locator("#auth-password-toggle").innerText(), "Ocultar");
+    await page.locator("#auth-password-toggle").click();
+    assert.equal(await page.locator("#auth-password").getAttribute("type"), "password");
+
+    await page.locator("#auth-switch").click();
+    await waitForSignupForm();
+    assert.equal(await page.locator("#auth-form input").count(), 3);
+    assert.equal(await page.locator("#auth-name").count(), 0);
+    assert.equal(await page.locator('label[for="auth-email"]').innerText(), "E-mail");
+    assert.equal(await page.locator('label[for="auth-password-confirm"]').innerText(), "Confirmar senha");
+    assert.match(await page.locator("#auth-password-hint").innerText(), /10 caracteres/);
+    await axeInScope(page, "#auth-screen");
+
+    await page.locator("#auth-email").fill("invalido");
+    await page.locator("#auth-password").fill("curta");
+    await page.locator("#auth-password-confirm").fill("diferente");
+    await page.locator("#auth-submit").click();
+    await page.waitForFunction(
+      () => document.querySelector("#auth-email-error")?.textContent === "Informe um e-mail válido.",
+    );
+    assert.match(await page.locator("#auth-password-error").innerText(), /pelo menos 10 caracteres/);
+    assert.equal(await page.locator("#auth-password-confirm-error").innerText(), "As senhas não coincidem.");
+  });
+
+  await step("cadastro por e-mail retorna autenticado e sessão persiste no reload", async () => {
+    await fillSignup(page, emailA, PASSWORD);
+    await page.locator("#auth-submit").click();
+    await waitForSignedIn(page);
+    await waitForHeaderIncludes(emailA);
+    await waitForSync();
+    assert.equal(await page.locator("#auth-screen").isVisible(), false);
+
+    await pageStateHash(page, "#/farmacia/00/1");
     await page.waitForSelector(".qcard .opt");
     await page.locator('.qcard .opt[data-choice="E"]').click();
     await page.waitForSelector(".result #result-title");
     assert.equal(await page.locator("#result-title").innerText(), "Certa");
-    assert.equal(
-      await page.evaluate(() => JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}").answers?.["farmacia:00:1"]?.choice),
-      "E",
-    );
-    assert.match(await page.locator("#cloud-account-button").getAttribute("aria-label"), /Entrar/);
-  });
+    await waitForSync(page);
 
-  await step("diálogo de autenticação está acessível", async () => {
-    await page.locator("#cloud-account-button").click();
-    await page.waitForSelector("#cloud-auth-form");
-    await axeInDialog();
-    await page.locator("#cloud-auth-switch").click();
-    await page.waitForFunction(() => document.querySelector("#cloud-auth-submit")?.textContent?.includes("Criar"));
-    await axeInDialog();
-    await page.locator("#cloud-auth-switch").click();
-    await page.waitForFunction(() => document.querySelector("#cloud-auth-submit")?.textContent?.includes("Entrar"));
-  });
-
-  await step("cadastro real, confirmação e migração do progresso local", async () => {
-    await page.locator("#cloud-auth-switch").click();
-    await page.waitForFunction(() => document.querySelector("#cloud-auth-submit")?.textContent?.includes("Criar"));
-    await selectDialogInput("#cloud-username", usernameA);
-    await selectDialogInput("#cloud-password", PASSWORD);
-    await page.locator("#cloud-auth-submit").click();
-    // O diálogo de migração abre automaticamente após a conta ativar.
-    await page.waitForSelector("#cloud-migration-confirm", { timeout: 25000 });
-    await axeInDialog();
-    await page.locator("#cloud-migration-confirm").click();
-    await page.waitForSelector("#cloud-migration-account", { timeout: 40000 });
-    assert.match(
-      await page.locator("#cloud-dialog").innerText(),
-      /confirmadas pelo servidor/i,
-    );
-    await page.waitForFunction(() => {
-      const marker = JSON.parse(localStorage.getItem("aprovado-guest-claim-v1") || "null");
-      return Boolean(marker && marker.userId);
-    });
-    const state = await waitServerState(usernameA, (current) =>
-      current.answers.some((answer) => answer.questionId === "farmacia:00:1"),
-    );
-    assert.equal(
-      state.answers.find((answer) => answer.questionId === "farmacia:00:1")?.correct,
-      true,
-    );
-    assert.equal(
-      state.answers.find((answer) => answer.questionId === "farmacia:00:1")?.choice,
-      "E",
-    );
-    assert.equal(state.answers.length, 1);
-    assert.equal(
-      await page.evaluate(() => JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}").answers?.["farmacia:00:1"]?.choice),
-      "E",
-      "progresso local deve ser preservado depois da migração",
-    );
-  });
-
-  await step("conta autenticada sincroniza novas respostas; histórico usa chave idempotente", async () => {
-    await page.locator("#cloud-migration-account").click();
-    await page.waitForSelector("#cloud-account-status");
-    await page.waitForFunction(() => document.querySelector("#cloud-account-status")?.textContent?.includes("Sincron"));
-    await axeInDialog();
-    await closeDialog();
-    await pageStateHash("#/farmacia/00/2");
+    await pageStateHash(page, "#/farmacia/00/2");
     await page.waitForSelector(".qcard .opt");
     await page.locator('.qcard .opt[data-choice="D"]').click();
     await page.waitForSelector(".result #result-title");
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
-      null,
-      { timeout: 30000 },
-    );
-    const state = await waitServerState(usernameA, (current) =>
-      current.answers.some((answer) => answer.questionId === "farmacia:00:2"),
-    );
-    assert.equal(
-      state.answers.find((answer) => answer.questionId === "farmacia:00:2")?.correct,
-      true,
-    );
-    assert.equal(state.answers.length, 2);
-    assert.equal(
-      await page.evaluate(() => {
-        const keys = Object.keys(localStorage).filter((key) => key.startsWith("aprovado-cloud-outbox-v1:"));
-        if (!keys.length) return 0;
-        return JSON.parse(localStorage.getItem(keys[0]) || "{}").ops?.length || 0;
-      }),
-      0,
-    );
+    assert.equal(await page.locator("#result-title").innerText(), "Certa");
+    await waitForSync(page);
+
+    const localAccount = await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((item) => item.startsWith("aprovado-account-v1:"));
+      return key ? JSON.parse(localStorage.getItem(key) || "{}") : null;
+    });
+    assert.equal(localAccount?.answers?.["farmacia:00:1"]?.choice, "E");
+    assert.equal(localAccount?.answers?.["farmacia:00:2"]?.choice, "D");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForSignedIn(page, ".qcard");
+    await page.waitForSelector(".result #result-title");
+    assert.equal(await page.locator("#result-title").innerText(), "Certa");
+    await waitForHeaderIncludes(emailA);
+    await waitForSync();
+    assert.equal(await page.locator("#auth-form").isVisible(), false);
+    assert.equal(await page.locator("#auth-screen").isVisible(), false);
   });
 
-  await step("recarregar mantém a sessão e a projeção da conta", async () => {
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForSelector("#cloud-account-button", { timeout: 20000 });
-    await waitForHeader(`label.includes("${usernameA}")`);
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
-      null,
-      { timeout: 30000 },
+  await step("logout encerra a sessão e volta ao login sem conteúdo", async () => {
+    await logoutViaUi();
+    assert.equal(await page.locator(".brand-hero").count(), 0);
+    assert.equal(await page.locator(".qcard").count(), 0);
+    assert.equal(await page.locator("#conteudo").isVisible(), false);
+    assert.equal(await page.locator(".top").isVisible(), false);
+    assert.equal(await page.locator("#auth-form").isVisible(), true);
+    assert.equal(await page.evaluate(() => location.hash), "#/");
+    const authKeys = await page.evaluate(() =>
+      Object.keys(localStorage).filter(
+        (key) => key.startsWith("__convexAuthJWT") || key.startsWith("__convexAuthRefreshToken"),
+      ),
     );
-    await pageStateHash("#/farmacia/00/1");
+    assert.deepEqual(authKeys, []);
+  });
+
+  await step("mensagens de credenciais inválidas e de e-mail já cadastrado", async () => {
+    await fillLogin(page, emailA, "SenhaErrada!2026");
+    await page.locator("#auth-submit").click();
+    await page.waitForFunction(
+      () => document.querySelector("#auth-error")?.textContent === "E-mail ou senha incorretos.",
+      null,
+      { timeout: 20000 },
+    );
+    assert.equal(await page.locator("#auth-submit").innerText(), "Entrar");
+    assert.equal(await page.locator("#auth-submit").isEnabled(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.auth), "signed-out");
+
+    await page.locator("#auth-switch").click();
+    await waitForSignupForm();
+    await fillSignup(page, emailA, PASSWORD);
+    await page.locator("#auth-submit").click();
+    await page.waitForFunction(
+      () => /Este e-mail já está cadastrado/.test(document.querySelector("#auth-error")?.textContent || ""),
+      null,
+      { timeout: 20000 },
+    );
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.auth), "signed-out");
+    await switchToSignIn();
+  });
+
+  await step("login correto recupera o progresso persistido", async () => {
+    await page.evaluate(() => {
+      window.__authBusyStates = [];
+      const button = document.querySelector("#auth-submit");
+      if (!button) return;
+      const observer = new MutationObserver(() => {
+        window.__authBusyStates.push({ disabled: button.disabled, text: button.textContent });
+      });
+      observer.observe(button, { attributes: true, childList: true, subtree: true, characterData: true });
+    });
+    await fillLogin(page, emailA, PASSWORD);
+    await page.locator("#auth-submit").click();
+    await waitForSignedIn(page);
+    await waitForHeaderIncludes(emailA);
+    await waitForSync();
+    const busyStates = await page.evaluate(() => window.__authBusyStates || []);
+    assert.ok(
+      busyStates.some((state) => state.disabled && /Entrando/.test(state.text || "")),
+      "o botão deve exibir o estado de carregamento durante o login",
+    );
+    const archiveProbe = await page.evaluate(() => {
+      try {
+        const before = window.AprovadoApp.getArchivedQuestionIds();
+        window.AprovadoApp.setArchivedQuestionIds(["farmacia:00:3"]);
+        const applied = window.AprovadoApp.getArchivedQuestionIds();
+        window.AprovadoApp.setArchivedQuestionIds(before);
+        return applied.includes("farmacia:00:3");
+      } catch (error) {
+        return String(error);
+      }
+    });
+    assert.equal(archiveProbe, true, "setArchivedQuestionIds não deve lançar ReferenceError");
+    await page.waitForSelector(".brand-hero");
+    await pageStateHash(page, "#/farmacia/00/1");
     await page.waitForSelector(".qcard .result #result-title");
     assert.equal(await page.locator("#result-title").innerText(), "Certa");
-    assert.equal(await page.locator("#cloud-dialog").evaluate((dialog) => dialog.open), false);
+    await pageStateHash(page, "#/farmacia/00/2");
+    await page.waitForSelector(".qcard .result #result-title");
+    assert.equal(await page.locator("#result-title").innerText(), "Certa");
+    await logoutViaUi();
   });
 
-  await step("respostas offline ficam na fila local e sincronizam ao reconectar", async () => {
-    await pageStateHash("#/farmacia/00/3");
+  await step("segunda conta não herda o progresso da primeira", async () => {
+    await switchToSignup();
+    await fillSignup(page, emailB, PASSWORD);
+    await page.locator("#auth-submit").click();
+    await waitForSignupAndContent(emailB);
+    assert.equal(await page.locator(".resume-card").count(), 0);
+    const statValues = await page.locator(".brand-stats .stat b").allInnerTexts();
+    assert.deepEqual(statValues, ["0", "—", "0"]);
+    const stateB = await waitServerState(emailB, (state) => state.answers.length === 0);
+    assert.equal(stateB.answers.length, 0);
+    await pageStateHash(page, "#/farmacia/00/1");
+    await page.waitForSelector(".qcard .opt");
+    assert.equal(await page.locator(".qcard .result").count(), 0);
+    const localAccount = await page.evaluate(() => {
+      const key = window.AprovadoApp?.getStorageKey?.();
+      return key ? JSON.parse(localStorage.getItem(key) || "{}") : null;
+    });
+    assert.equal(Object.keys(localAccount?.answers || {}).length, 0);
+    await logoutViaUi();
+  });
+
+  await step("primeira conta continua isolada e recupera o progresso na nuvem", async () => {
+    await switchToSignIn();
+    await fillLogin(page, emailA, PASSWORD);
+    await page.locator("#auth-submit").click();
+    await waitForSignedIn(page);
+    await waitForHeaderIncludes(emailA);
+    await waitForSync();
+    await pageStateHash(page, "#/farmacia/00/2");
+    await page.waitForSelector(".qcard .result #result-title");
+    assert.equal(await page.locator("#result-title").innerText(), "Certa");
+    const stateA = await waitServerState(emailA, (state) => state.answers.length >= 2);
+    assert.equal(stateA.answers.length, 2);
+    assert.ok(stateA.answers.some((answer) => answer.questionId === "farmacia:00:1" && answer.correct === true));
+    assert.ok(stateA.answers.some((answer) => answer.questionId === "farmacia:00:2" && answer.correct === true));
+  });
+
+  await step("respostas offline entram na fila e sincronizam ao reconectar", async () => {
+    await waitForSync(page);
+    await pageStateHash(page, "#/farmacia/00/3");
     await page.waitForSelector(".qcard .opt");
     await context.setOffline(true);
-    // O Chromium não fecha WebSockets existentes ao emular offline; fechamos
-    // os sockets capturados para simular a perda de conexão de forma realista.
     await page.evaluate(() => {
       for (const socket of window.__aprovadoTestSockets || []) {
         try {
@@ -383,161 +569,112 @@ async function main() {
         } catch (error) {}
       }
     });
-    await page.waitForFunction(
-      () => {
-        const label = document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "";
-        return /Sem conexão|Conectando/.test(label);
-      },
-      null,
-      { timeout: 20000 },
-    );
+    await waitForConnectionLoss();
     await page.locator('.qcard .opt[data-choice="D"]').click();
     await page.waitForSelector(".result #result-title");
+    assert.equal(await page.locator("#result-title").innerText(), "Certa");
     const queued = await page.evaluate(() => {
       const keys = Object.keys(localStorage).filter((key) => key.startsWith("aprovado-cloud-outbox-v1:"));
-      return keys.map((key) => {
-        const outbox = JSON.parse(localStorage.getItem(key) || "{}");
-        return outbox.ops?.some((op) => op.questionId === "farmacia:00:3") || false;
-      });
+      return keys.some((key) => JSON.parse(localStorage.getItem(key) || "{}").ops?.some((op) => op.questionId === "farmacia:00:3"));
     });
-    assert.ok(queued.some(Boolean), "a tentativa offline deve estar persistida na fila local");
+    assert.equal(queued, true);
     await context.setOffline(false);
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
-      null,
-      { timeout: 45000 },
+    await waitForSync(page, 45000);
+    const stateA = await waitServerState(emailA, (state) =>
+      state.answers.some((answer) => answer.questionId === "farmacia:00:3"),
     );
-    const state = await waitServerState(usernameA, (current) =>
-      current.answers.some((answer) => answer.questionId === "farmacia:00:3"),
-    );
-    assert.equal(
-      state.answers.find((answer) => answer.questionId === "farmacia:00:3")?.correct,
-      true,
-    );
+    assert.ok(stateA.answers.some((answer) => answer.questionId === "farmacia:00:3" && answer.correct === true));
   });
 
-  await step("cabeçalho com botão de conta e diálogo cabem na tela", async () => {
-    await pageStateHash("#/");
-    await page.waitForSelector(".brand-hero");
-    for (const viewport of [
-      { width: 360, height: 800 },
-      { width: 390, height: 844 },
-      { width: 768, height: 1024 },
-      { width: 1280, height: 900 },
-    ]) {
-      await page.setViewportSize(viewport);
-      await page.waitForTimeout(120);
-      // Verifica o cabeçalho (onde o botão de conta foi inserido). O restante
-      // da página tem dívida visual herdada da PR #10, registrada na documentação.
-      const metrics = await page.evaluate(() => {
-        const header = document.querySelector(".top");
-        const visible = [...header.children].filter((element) => {
-          const style = getComputedStyle(element);
-          const rect = element.getBoundingClientRect();
-          return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0;
-        });
-        const offenders = visible
-          .filter((element) => element.getBoundingClientRect().right > window.innerWidth + 1)
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            return `${element.tagName}.${element.className} left=${Math.round(rect.left)} right=${Math.round(rect.right)}`;
-          });
-        return {
-          headerScrollWidth: header.scrollWidth,
-          headerClientWidth: header.clientWidth,
-          maxChildRight: Math.max(...visible.map((element) => element.getBoundingClientRect().right)),
-          innerWidth: window.innerWidth,
-          offenders,
-        };
-      });
-      assert.ok(
-        metrics.offenders.length === 0 &&
-          metrics.headerScrollWidth <= metrics.headerClientWidth + 1 &&
-          metrics.maxChildRight <= metrics.innerWidth + 1,
-        `cabeçalho com overflow em ${viewport.width}px: ${JSON.stringify(metrics)}`,
-      );
-    }
-    await page.setViewportSize({ width: 360, height: 800 });
-    await openAccountDialog();
-    await page.waitForSelector("#cloud-account-status");
-    const dialogMetrics = await page.evaluate(() => {
-      const rect = document.querySelector("#cloud-dialog").getBoundingClientRect();
-      return { left: rect.left, right: rect.right, width: rect.width, innerWidth: window.innerWidth };
+  await step("sessão revogada no servidor bloqueia o conteúdo até novo login", async () => {
+    await waitForSync(page);
+    const refreshToken = await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((key) => key.startsWith("__convexAuthRefreshToken"));
+      return key ? localStorage.getItem(key) : null;
     });
-    assert.ok(
-      dialogMetrics.left >= -1 &&
-        dialogMetrics.right <= dialogMetrics.innerWidth + 1 &&
-        dialogMetrics.width <= dialogMetrics.innerWidth,
-      `diálogo de conta com overflow: ${JSON.stringify(dialogMetrics)}`,
+    assert.ok(refreshToken, "a sessão ativa deveria ter refresh token");
+    await new ConvexHttpClient(CONVEX_URL).mutation("auth:signOut", { refreshToken });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForLoginForm(page, 30000);
+    assert.equal(await page.locator("#conteudo").isVisible(), false);
+    assert.equal(await page.locator(".brand-hero").count(), 0);
+    assert.equal(await page.locator(".qcard").count(), 0);
+    const remainingTokens = await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => key.startsWith("__convexAuth")),
     );
-    await closeDialog();
-    await page.setViewportSize({ width: 1280, height: 900 });
+    assert.deepEqual(remainingTokens, []);
   });
 
-  await step("sair restaura o progresso local e não vaza conta no botão", async () => {
-    await openAccountDialog();
-    assert.match(await page.locator("#cloud-account-status").innerText(), /Sincronizado/);
-    await page.locator("#cloud-sign-out").click();
-    await page.waitForFunction(() => {
-      const label = document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "";
-      return label === "Entrar na sua conta";
-    }, null, { timeout: 20000 });
-    assert.equal(await page.locator("#cloud-dialog").evaluate((dialog) => dialog.open), false);
-    await page.waitForFunction(
-      () => JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}").answers?.["farmacia:00:1"]?.choice === "E",
-    );
-  });
+  await step("celular: cadastro, sessão e reload offline com service worker", async () => {
+    mobileContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 2,
+      locale: "pt-BR",
+      serviceWorkers: "allow",
+    });
+    mobilePage = await mobileContext.newPage();
+    trackErrors(mobilePage);
+    await mobilePage.goto(baseUrl, { waitUntil: "domcontentloaded" });
+    await waitForLoginForm(mobilePage);
+    await noHorizontalOverflow(mobilePage, "login 390px");
+    await mobilePage.setViewportSize({ width: 360, height: 800 });
+    await mobilePage.waitForTimeout(200);
+    await noHorizontalOverflow(mobilePage, "login 360px");
+    await mobilePage.setViewportSize({ width: 390, height: 844 });
+    await mobilePage.waitForTimeout(200);
 
-  await step("segunda conta não herda o progresso local de outra conta", async () => {
-    await signUpInUi(usernameB);
-    await waitForHeader(`label.includes("${usernameB}")`);
-    await page.waitForTimeout(1800);
-    assert.equal(
-      await page.locator("#cloud-dialog").evaluate((dialog) => dialog.open),
-      false,
-      "diálogo de migração não deve abrir automaticamente para outra conta",
-    );
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
+    await switchToSignup(mobilePage);
+    await fillSignup(mobilePage, emailC, PASSWORD);
+    await mobilePage.locator("#auth-submit").tap();
+    await waitForSignedIn(mobilePage);
+    await waitForHeaderIncludes(emailC, mobilePage);
+    await waitForSync(mobilePage);
+    assert.equal(await mobilePage.title(), "APROVADO — sua aprovação começa aqui");
+    assert.equal(await mobilePage.locator(".brand-hero").count(), 1);
+
+    await mobilePage.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await mobilePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, {
+      timeout: 30000,
+    });
+    await mobilePage.waitForFunction(
+      async () => {
+        const keys = (await caches.keys()).filter((key) => key.startsWith("aprova360-"));
+        if (!keys.length) return false;
+        const cache = await caches.open(keys[0]);
+        return (await cache.keys()).length >= 100;
+      },
       null,
       { timeout: 30000 },
     );
-    await openAccountDialog();
-    assert.equal(await page.locator("#cloud-migrate-local").count(), 0);
-    assert.match(await page.locator("#cloud-dialog").innerText(), /outra conta/i);
-    await closeDialog();
-    await pageStateHash("#/farmacia/00/1");
-    await page.waitForSelector(".qcard .opt");
-    assert.equal(await page.locator(".qcard .result").count(), 0);
-    const stateB = await waitServerState(usernameB, () => true);
-    assert.equal(stateB.answers.length, 0, "a segunda conta não deve receber respostas da primeira");
-  });
+    await mobileContext.setOffline(true);
+    await mobilePage.reload({ waitUntil: "domcontentloaded" });
+    await mobilePage.waitForFunction(
+      () => document.documentElement.dataset.auth === "signed-in",
+      null,
+      { timeout: 30000 },
+    );
+    await mobilePage.waitForSelector(".brand-hero", { timeout: 30000 });
+    assert.equal(await mobilePage.locator(".subject-grid .card").count(), 5);
+    assert.equal(await mobilePage.locator("#auth-form").isVisible(), false);
+    await mobileContext.setOffline(false);
+    await waitForHeaderIncludes(emailC, mobilePage, 45000);
+    await waitForSync(mobilePage, 45000);
+    await mobilePage.setViewportSize({ width: 360, height: 800 });
+    await mobilePage.waitForTimeout(300);
+    await noHorizontalOverflow(mobilePage, "conteúdo 360px");
+    await mobilePage.setViewportSize({ width: 390, height: 844 });
+    await mobilePage.waitForTimeout(200);
 
-  await step("entrar novamente na primeira conta recupera os dados da nuvem", async () => {
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
-      null,
-      { timeout: 30000 },
-    );
-    await openAccountDialog();
-    await page.locator("#cloud-sign-out").click();
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "") === "Entrar na sua conta",
-      null,
-      { timeout: 20000 },
-    );
-    await signInInUi(usernameA);
-    await waitForHeader(`label.includes("${usernameA}")`);
-    await page.waitForFunction(
-      () => (document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || "").includes("Sincronizado"),
-      null,
-      { timeout: 30000 },
-    );
-    await pageStateHash("#/farmacia/00/2");
-    await page.waitForSelector(".qcard .result #result-title");
-    assert.equal(await page.locator("#result-title").innerText(), "Certa");
-    await page.waitForTimeout(1200);
-    assert.equal(await page.locator("#cloud-dialog").evaluate((dialog) => dialog.open), false);
+    await logoutViaUi(mobilePage);
+    await switchToSignIn(mobilePage);
+    await fillLogin(mobilePage, emailC, PASSWORD);
+    await mobilePage.locator("#auth-submit").tap();
+    await waitForSignedIn(mobilePage);
+    await waitForHeaderIncludes(emailC, mobilePage);
   });
 }
 
@@ -550,26 +687,22 @@ try {
 } finally {
   if (exitCode !== 0 && page) {
     try {
-      const dialogText = await page.locator("#cloud-dialog").innerText({ timeout: 1000 });
-      console.error("Diálogo no momento da falha:\n" + dialogText.slice(0, 1500));
+      console.error("URL:", page.url());
+      console.error("Estado:", await page.evaluate(() => ({
+        auth: document.documentElement.dataset.auth,
+        loginForm: Boolean(document.querySelector('#auth-form[data-mode="signin"]')),
+        signupForm: Boolean(document.querySelector('#auth-form[data-mode="signup"]')),
+        authTitle: document.querySelector("#auth-title")?.textContent || null,
+        authError: document.querySelector("#auth-error")?.textContent || null,
+        fieldErrors: [...document.querySelectorAll(".auth-field-error")].map((node) => node.textContent).filter(Boolean),
+        header: document.querySelector("#cloud-account-button")?.getAttribute("aria-label") || null,
+      })));
     } catch (error) {}
     try {
-      console.error(
-        "Botão de conta:",
-        await page.locator("#cloud-account-button").getAttribute("aria-label", { timeout: 1000 }),
-      );
+      console.error("Chaves locais:", await page.evaluate(() =>
+        Object.keys(localStorage).filter((key) => !key.startsWith("__convexAuth")).sort(),
+      ));
     } catch (error) {}
-    try {
-      const local = await page.evaluate(() =>
-        Object.fromEntries(
-          Object.keys(localStorage)
-            .filter((key) => key.startsWith("aprovado-") || key === "porfarrev-progress-v1")
-            .map((key) => [key, (localStorage.getItem(key) || "").slice(0, 700)]),
-        ),
-      );
-      console.error("LocalStorage:", JSON.stringify(local, null, 2));
-    } catch (error) {}
-    console.error("Erros do navegador:", errors.slice(0, 20));
   }
   const unexpectedErrors = errors.filter(
     (message) => !/WebSocket|net::ERR_INTERNET_DISCONNECTED|net::ERR_NETWORK|Failed to load resource/i.test(message),
@@ -579,6 +712,8 @@ try {
     for (const message of unexpectedErrors.slice(0, 20)) console.error(" -", message);
     exitCode = 1;
   }
+  if (mobileContext) await mobileContext.close().catch(() => {});
+  if (context) await context.close().catch(() => {});
   if (browser) await browser.close().catch(() => {});
   if (server) await new Promise((resolve) => server.close(resolve));
   console.log(`\nDuração: ${Math.round((Date.now() - startedAt) / 1000)}s`);

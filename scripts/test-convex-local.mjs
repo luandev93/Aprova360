@@ -61,22 +61,22 @@ async function expectError(promise, code) {
 }
 
 async function signUp(label) {
-  const username = `it${suffix}${label}`;
+  const email = `it${suffix}${label}@example.com`;
   const client = new ConvexHttpClient(CONVEX_URL);
   const result = await client.mutation("auth:signUpWithUsernamePassword", {
-    username,
+    username: email,
     password,
   });
   assert.equal(result.status, "complete", JSON.stringify(result));
   const authed = new ConvexHttpClient(CONVEX_URL, { auth: result.tokens.accessToken });
   const me = await authed.query("users:me", {});
-  return { client: authed, me, username, tokens: result.tokens };
+  return { client: authed, me, email, tokens: result.tokens };
 }
 
-async function signIn(username) {
+async function signIn(email) {
   const client = new ConvexHttpClient(CONVEX_URL);
   const result = await client.mutation("auth:signInWithUsernamePassword", {
-    username,
+    username: email,
     password,
   });
   assert.equal(result.status, "complete", JSON.stringify(result));
@@ -149,29 +149,30 @@ async function main() {
   console.log("Testes de integração Convex local:", CONVEX_URL);
   anonymous = new ConvexHttpClient(CONVEX_URL);
 
-  await step("autenticação real: cadastro, senha errada e username duplicado", async () => {
+  await step("autenticação real por e-mail: cadastro, senha errada e e-mail duplicado", async () => {
     a = await signUp("a");
     b = await signUp("b");
-    assert.match(a.username, new RegExp(`^it${suffix}a$`));
-    assert.equal(a.me.username, a.username);
+    assert.equal(a.email, `it${suffix}a@example.com`);
+    assert.equal(a.me.email, a.email);
     assert.equal(a.me.role, "student");
     const wrong = await anonymous.mutation("auth:signInWithUsernamePassword", {
-      username: a.username,
+      username: a.email,
       password: "SenhaErrada!2026",
     });
     assert.equal(wrong.status, "error");
     assert.equal(wrong.userError.error, "INVALID_CREDENTIALS");
     const duplicate = await anonymous.mutation("auth:signUpWithUsernamePassword", {
-      username: a.username,
+      username: a.email.toUpperCase(),
       password,
     });
     assert.equal(duplicate.status, "error");
     assert.equal(duplicate.userError.error, "USERNAME_TAKEN");
   });
 
-  await step("sessão resolvida pelo servidor; sem userId vindo do cliente", async () => {
-    assert.equal(a.me.username, a.username);
+  await step("sessão resolvida pelo servidor; conteúdo e dados exigem autenticação", async () => {
+    assert.equal(a.me.email, a.email);
     assert.notEqual(a.me.userId, b.me.userId);
+    assert.equal(await anonymous.query("users:me", {}), null);
     await expectError(
       anonymous.query("progress:getMyState", {
         paginationOpts: { numItems: 10, cursor: null },
@@ -182,6 +183,16 @@ async function main() {
       anonymous.mutation("progress:syncProgress", {
         ops: [testAttempt("farmacia:00:1", "E", "anon")],
       }),
+      "UNAUTHENTICATED",
+    );
+    await expectError(
+      anonymous.query("questions:listArchived", {
+        paginationOpts: { numItems: 10, cursor: null },
+      }),
+      "UNAUTHENTICATED",
+    );
+    await expectError(
+      anonymous.query("simulations:listMine", { limit: 10 }),
       "UNAUTHENTICATED",
     );
     const stateB = await readState(b.client);
@@ -356,7 +367,7 @@ async function main() {
     assert.equal(archived.status, "archived");
     assert.ok(archived.archivedAt > 0);
     assert.equal(archived.archiveReason, archiveReason);
-    const archivedIds = await listArchived(anonymous);
+    const archivedIds = await listArchived(b.client);
     assert.ok(archivedIds.includes("farmacia:00:2"));
     const eventHistory = await a.client.query("questions:archiveHistory", {
       questionId: "farmacia:00:2",
@@ -459,7 +470,7 @@ async function main() {
       reason: "Restauração ao final do teste de integração",
     });
     assert.equal(restored.status, "active");
-    const archivedIds = await listArchived(anonymous);
+    const archivedIds = await listArchived(b.client);
     assert.equal(archivedIds.includes("farmacia:00:2"), false);
     const events = await a.client.query("questions:archiveHistory", {
       questionId: "farmacia:00:2",
@@ -469,7 +480,7 @@ async function main() {
   });
 
   await step("sessões continuam válidas após nova autenticação", async () => {
-    const again = await signIn(a.username);
+    const again = await signIn(a.email);
     const me = await again.query("users:me", {});
     assert.equal(me.userId, a.me.userId);
     assert.equal(me.role, "admin");

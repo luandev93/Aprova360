@@ -5,10 +5,7 @@ let archivedQuestionIds = new Set();
 try {
   const cachedArchived = JSON.parse(localStorage.getItem(ARCHIVED_STORAGE_KEY) || "[]");
   if (Array.isArray(cachedArchived)) {
-    archivedQuestionIds = new Set([
-      ...EDITORIAL_ARCHIVED_IDS,
-      ...cachedArchived.filter((id) => typeof id === "string"),
-    ]);
+    archivedQuestionIds = new Set(cachedArchived.filter((id) => typeof id === "string"));
   }
 } catch (error) {}
 
@@ -44,12 +41,42 @@ const memory = new Map();
 let slide = "next";
 let touch = null;
 let deferredPrompt = null;
+let renderToken = 0;
+let authState = "checking";
 
 const main = document.querySelector("#conteudo");
 const dialog = document.querySelector("#dialog");
 const installBtn = document.querySelector("#install");
 const themeBtn = document.querySelector("#theme");
 const appearanceBtn = document.querySelector("#appearance");
+
+/**
+ * O conteúdo só é renderizado depois que a camada de autenticação confirma a
+ * sessão. Estados possíveis: checking, signed-in, signed-out e unavailable.
+ * A verificação real da sessão e das permissões continua no servidor.
+ */
+function setAuthState(next) {
+  if (!["checking", "signed-in", "signed-out", "unavailable"].includes(next)) return;
+  authState = next;
+  document.documentElement.dataset.auth = next;
+  if (next !== "signed-in") {
+    renderToken += 1;
+    main.replaceChildren();
+    if (dialog.open) dialog.close();
+    clearConfetti();
+    window.scrollTo(0, 0);
+    return;
+  }
+  render();
+}
+
+function isAuthenticated() {
+  return authState === "signed-in";
+}
+
+function getAuthState() {
+  return authState;
+}
 
 document.querySelector(".skip")?.addEventListener("click", (event) => {
   event.preventDefault();
@@ -379,8 +406,8 @@ async function renderHome(indexes, token) {
   const grand = tally("", grandTotal);
   const cloudConfigured = Boolean(window.APROVADO_CLOUD_CONFIG && window.APROVADO_CLOUD_CONFIG.convexUrl);
   const dataNote = cloudConfigured
-    ? "A sincronização por conta está disponível. Entre para salvar seu progresso na nuvem; o progresso local continua neste aparelho."
-    : "Nesta versão, o progresso permanece salvo neste dispositivo. A sincronização segura por conta será habilitada após a integração de autenticação e banco de dados.";
+    ? "Seu progresso é salvo neste dispositivo e sincronizado com sua conta quando houver conexão."
+    : "Seu progresso é salvo neste dispositivo.";
   if (token != null && token !== renderToken) return;
   main.innerHTML = `<section class="brand-hero"><div class="brand-hero-copy"><p class="brand-kicker"><span class="pulse-dot"></span> PLATAFORMA DE PREPARAÇÃO</p><h1 id="brand-title">Sua próxima<br><span>aprovação</span> começa aqui.</h1><p class="brand-lede">Estude com método, acompanhe sua evolução e transforme preparação em resultado. Um passo de cada vez, com consistência.</p><div class="brand-hero-actions"><a class="brand-cta" href="#/farmacia">Começar a estudar <span>↗</span></a><a class="brand-secondary" href="#/painel">Ver meu desempenho</a></div><div class="brand-proof"><span class="proof-mark">✓</span> Seu ritmo. Sua evolução. Seu objetivo.</div></div><div class="brand-hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emblem"><img src="brand-mark.svg" alt=""></div><div class="float-card float-card-top"><span class="float-icon">↗</span><span><b>Progresso contínuo</b><small>Uma questão por vez</small></span></div><div class="float-card float-card-bottom"><span class="float-check">✓</span><span><b>Foco no resultado</b><small>Estude com direção</small></span></div></div></section>
     <section class="brand-section-head"><div><p class="eyebrow">SUA JORNADA</p><h2>Escolha por onde começar</h2><p>Conteúdo organizado para manter sua preparação em movimento.</p></div><span class="brand-section-index">01 / 05</span></section>
@@ -834,11 +861,13 @@ function clearConfetti() {
   document.querySelector("#confetti").replaceChildren();
 }
 
-let renderToken = 0;
-
 async function render() {
   const token = ++renderToken;
   clearConfetti();
+  if (!isAuthenticated()) {
+    main.replaceChildren();
+    return;
+  }
   const route = parseRoute();
   window.scrollTo(0, 0);
   main.innerHTML = `<p class="meta">Carregando…</p>`;
@@ -848,18 +877,22 @@ async function render() {
       await Promise.all(SUBJECTS.map(async (subject) => {
         indexes[subject.id] = await subjectIndex(subject.id);
       }));
-      if (token !== renderToken) return;
+      if (token !== renderToken || !isAuthenticated()) return;
       if (route.name === "painel") renderPainel(indexes);
       else await renderHome(indexes, token);
       return;
     }
     if (route.name === "subject") {
-      renderSubject(await subjectIndex(route.subject));
+      const index = await subjectIndex(route.subject);
+      if (token !== renderToken || !isAuthenticated()) return;
+      renderSubject(index);
       return;
     }
     const pack = await aulaData(route.subject, route.aula);
+    if (token !== renderToken || !isAuthenticated()) return;
     renderQuiz(pack, route);
   } catch (error) {
+    if (token !== renderToken || !isAuthenticated()) return;
     main.innerHTML = `<p class="empty">Não foi possível abrir esta parte. Volte ao <a href="#/">início</a>.</p>`;
   }
 }
@@ -1024,10 +1057,7 @@ function switchState(nextKey, nextState) {
 
 function setArchivedQuestionIds(ids) {
   if (!Array.isArray(ids)) return;
-  const next = new Set([
-    ...EDITORIAL_ARCHIVED_IDS,
-    ...ids.filter((id) => typeof id === "string"),
-  ]);
+  const next = new Set(ids.filter((id) => typeof id === "string"));
   let changed = next.size !== archivedQuestionIds.size;
   if (!changed) {
     for (const id of next) {
@@ -1044,9 +1074,9 @@ function setArchivedQuestionIds(ids) {
   if (changed) render();
 }
 
-// Ponte usada pelo script de nuvem (carregado somente quando há um backend
-// configurado em config.js). O estado local continua sendo a fonte para o modo
-// offline; a nuvem troca de escopo por conta, nunca por userId enviado ao servidor.
+// Ponte usada pelo script de nuvem. O estado local continua sendo a fonte para
+// o modo offline; a nuvem troca de escopo por conta, nunca por userId enviado
+// ao servidor. Sem sessão confirmada, nenhum conteúdo é renderizado.
 window.AprovadoApp = {
   getState: () => state,
   getStorageKey: () => storageKey,
@@ -1056,13 +1086,16 @@ window.AprovadoApp = {
   getArchivedQuestionIds: () => [...archivedQuestionIds],
   saveState,
   render,
+  setAuthState,
+  getAuthState,
+  isAuthenticated,
   guestStorageKey: STORAGE_KEY,
 };
 
 applyPalette(state.palette || document.documentElement.dataset.palette || "blue");
 applyTheme(document.documentElement.dataset.theme || "light");
 updateInstall();
-render();
+document.documentElement.dataset.auth = "checking";
 
 if ("serviceWorker" in navigator) {
   const version = self.APROVA360_VERSION || "dev";

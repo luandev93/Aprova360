@@ -1,16 +1,16 @@
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { requireAdmin } from "./lib/auth";
+import { requireAdmin, requireUser } from "./lib/auth";
 import { findArchive, normalizeReason, requireQuestion } from "./lib/questions";
 import { archivedQuestionPageValidator } from "./lib/validators";
 
 const MAX_HISTORY = 100;
 
 /**
- * Lista pública de questões arquivadas. Não expõe dados de usuários; serve
- * para o frontend deixar de oferecer questões arquivadas em novas práticas.
- * O conteúdo pedagógico continua em public/data e nunca é apagado.
+ * Lista autenticada de questões arquivadas. Serve para o frontend deixar de
+ * oferecer questões arquivadas em novas práticas. O conteúdo pedagógico
+ * continua em public/data e nunca é apagado.
  */
 export const listArchived = query({
   args: {
@@ -18,6 +18,7 @@ export const listArchived = query({
   },
   returns: archivedQuestionPageValidator,
   handler: async (ctx, args) => {
+    await requireUser(ctx);
     const result = await ctx.db
       .query("questionArchives")
       .withIndex("by_status", (q) => q.eq("status", "archived"))

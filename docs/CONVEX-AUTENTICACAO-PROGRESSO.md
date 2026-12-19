@@ -1,8 +1,9 @@
 # APROVADO — autenticação, progresso individual e Convex
 
-Estado: preparação técnica concluída na branch `feat/auth-convex-persistence-2026-12`.
-Data: 17/12/2026.
-Base: `feat/aprovado-brand-home-2026-12` (PR #10), que por sua vez se apoia em `feat/aprova360-foundation-2026-12` (PR #9). A PR desta branch deve mirar a branch da PR #10 para não misturar as mudanças visuais já empilhadas.
+Estado: atualizado em 19/12/2026 para o **login obrigatório** na branch `feat/login-obrigatorio-email-2026-12`, a partir de `main`.
+Histórico: este documento nasceu na preparação de 17/12/2026 (`feat/auth-convex-persistence-2026-12`, PR #10), já integrada. As decisões de autenticação e de sincronização continuam válidas, exceto onde esta atualização indicar o contrário.
+
+> **Mudança principal de 19/12/2026:** o conteúdo deixou de ser acessível sem autenticação. `public/js/cloud-loader.js` agora sempre carrega o bundle de autenticação, `public/css/auth.css` é estático e, com `convexUrl` vazia, a tela informa serviço indisponível e mantém o conteúdo bloqueado. O e-mail é o identificador exibido ao usuário no método `username-password` existente; não foi implementada verificação de posse do e-mail.
 
 ## 1. Decisões arquiteturais
 
@@ -10,22 +11,22 @@ Base: `feat/aprovado-brand-home-2026-12` (PR #10), que por sua vez se apoia em `
 
 O site continua sendo HTML, CSS e JavaScript clássicos em `public/`, com service worker e publicação estática no GitHub Pages. Não houve migração para Next.js nem inclusão de React.
 
-A integração de nuvem é opcional:
+A integração de nuvem passou a ser obrigatória para acessar o app:
 
 - `public/config.js` contém apenas `window.APROVADO_CLOUD_CONFIG.convexUrl`.
-- Com `convexUrl` vazia, `public/js/cloud-loader.js` não faz nada. Nenhum botão de login, folha de estilo adicional ou bundle é carregado.
-- Com URL configurada, o carregador injeta `js/cloud.bundle.js`; o bundle registra o botão de conta, carrega `css/auth.css` e ativa login, sincronização e migração.
+- Com `convexUrl` vazia, `public/js/cloud-loader.js` ainda injeta `js/cloud.bundle.js` e a tela de acesso informa que o serviço não está configurado; header e conteúdo permanecem bloqueados.
+- Com URL configurada, o bundle registra o botão de conta e ativa login, sincronização e migração. `css/auth.css` é vinculado estaticamente desde `index.html` para evitar o flash do conteúdo.
 - `frontend/` é a fonte ESM do bundle. `public/js/cloud.bundle.js` é gerado por `npm run cloud:build` e versionado para que o GitHub Pages continue estático.
 - O código de nuvem não importa React: usa o `AuthClient` oficial e framework-agnóstico de `@convex-dev/auth/browser` e o `ConvexClient` de `convex/browser`. Os formulários de autenticação são HTML/JS nativos.
 
 ### 1.2 Autenticação real com Convex Auth v2
 
-Método implementado: **nome de usuário + senha** pelos componentes oficiais `auth`, `authPassword` e `authUsername`. O Convex Auth cuida de hash de senha (Argon2id no componente), limites de tentativas, sessões revogáveis, rotação de refresh token e validação de username. Nenhum segredo de terceiros é necessário.
+Método implementado: **e-mail + senha** na interface, usando os componentes oficiais `auth`, `authPassword` e `authUsername` e as mutações `signUpWithUsernamePassword` / `signInWithUsernamePassword` com o campo `username` recebendo o e-mail normalizado. O Convex Auth cuida de hash de senha (Argon2id no componente), limites de tentativas, sessões revogáveis, rotação de refresh token e unicidade do identificador. Nenhum segredo de terceiros é necessário.
 
-- O frontend chama `auth:signUpWithUsernamePassword` / `auth:signInWithUsernamePassword`; o servidor devolve tokens e o `AuthClient` mantém a sessão SPA.
+- O frontend trata e valida o campo como e-mail (normalização, comprimento e confirmação de senha no cadastro). Não há verificação de link de e-mail nem redefinição de senha.
 - O Convex valida os JWTs via `convex/auth.config.ts` (`convexAuthProvider()`).
 - O backend nunca confia em um identificador de usuário vindo do argumento. `users:me` e todas as funções de dados chamam `getAuthUserId(ctx, components.auth)`.
-- `users` guarda apenas dados aplicacionais (`role`, datas). O username e a senha ficam nos componentes de autenticação.
+- `users` guarda apenas dados aplicacionais (`role`, datas). O e-mail/identificador e a senha ficam nos componentes de autenticação; `users.me` devolve `email` (e não mais o antigo `username`) e o papel.
 - `users.createUser` é uma mutação interna chamada pelo fluxo de cadastro. `users.setRole` é interna; não há rota pública de promoção a admin.
 - A sessão do navegador fica no `localStorage` (namespace derivado da URL do deployment, via `AuthClient`). O acesso é protegido por HTTPS no deployment real; XSS continua sendo a fronteira de segurança do frontend estático.
 
@@ -74,14 +75,14 @@ Endpoints públicos:
 - `progress:syncProgress` — lote de operações, preferências e estado de estudo.
 - `progress:getMyState` — paginação (200 itens por página) da projeção atual, preferências e estado de estudo.
 - `progress:getMyHistory` — últimas tentativas (máximo 100), útil para histórico/testes.
-- `users:me` — identidade autenticada (username, id, papel).
-- `questions:listArchived` — IDs arquivados, paginado e público (não contém dados de usuário).
+- `users:me` — identidade autenticada (email, id, papel); retorna `null` sem sessão.
+- `questions:listArchived` — IDs arquivados, paginado e **autenticado**; sem sessão recebe `UNAUTHENTICATED`.
 - `simulations:start`, `submitAnswer`, `finish`, `listMine`, `getMine` — histórico de simulados.
 - `auth:...` — funções geradas pelo Convex Auth.
 
 ### 1.6 Migração e preservação do progresso local
 
-- O modo convidado continua usando `porfarrev-progress-v1`, o mesmo formato de antes.
+- O modo convidado não é mais acessível na interface. O progresso local legado continua no mesmo formato (`porfarrev-progress-v1`) e é preservado para a migração.
 - Na primeira entrada em uma conta, se houver progresso local e o dispositivo ainda não tiver sido associado a outra conta, o frontend oferece migração explícita. Nada é enviado sem a ação do usuário.
 - A migração envia as respostas locais em lotes, com `source: "migration"`, e só grava o marcador local `aprovado-guest-claim-v1` **depois que o servidor confirma todos os lotes**. Falhas parciais não marcam a migração como concluída; reenviar é idempotente.
 - O progresso local é preservado (não é apagado) e continua visível ao sair da conta.
@@ -90,7 +91,7 @@ Endpoints públicos:
 - Enquanto autenticado, o cache por conta é a cópia de leitura/offline; o servidor é a fonte oficial. Ao reconectar, o app envia a fila e depois atualiza a projeção a partir de `getMyState`, sem sobrescrever alterações pendentes.
 - Se a conta tiver dados mais novos que os locais, a projeção do servidor prevalece; as tentativas locais antigas permanecem no histórico. Isso está sinalizado no diálogo de migração.
 
-Limitação atual: o botão “Importar progresso” continua funcionando no modo local, mas é bloqueado quando há sessão autenticada. Isso evita que a importação de arquivo contrarie silenciosamente o progresso da conta. Uma futura operação de substituição atômica do progresso da conta deverá ser desenhada e testada à parte.
+Limitação atual: a importação de arquivo fica bloqueada quando há sessão autenticada. O modo convidado não é mais acessível; portanto, não há fluxo de importação pela interface. Uma futura operação de substituição atômica do progresso da conta deverá ser desenhada e testada à parte.
 
 ### 1.7 Política de questões e arquivamento
 
@@ -107,7 +108,7 @@ Limitação atual: o botão “Importar progresso” continua funcionando no mod
 - `public/data/precache.json`, `public/version.js` e `public/sw.js` continuam gerados por `scripts/parse_questions.py`; o hash inclui todos os novos ativos, inclusive `config.js`, `css/auth.css`, `js/cloud-loader.js` e `js/cloud.bundle.js`.
 - O service worker usa cache-first para ativos e network-first para navegação, com fallback para `index.html`. Figuras do Harrison continuam fora do precache (carregadas sob demanda), mas entram no hash de versão.
 - O hash de versão normaliza quebras de linha de arquivos de texto e ordena os caminhos em formato POSIX, para que Windows e Linux gerem o mesmo `version.js`/`sw.js`.
-- O bundle da nuvem é carregado sob demanda: sem `convexUrl`, não aumenta o custo de rede do modo local. Com backend, o precache o inclui para uso offline.
+- O bundle da nuvem é sempre carregado, pois contém a tela de acesso e o gate. O precache o inclui para uso offline; o CSS da tela também é estático. A autenticação bloqueia a renderização do conteúdo, mas os arquivos estáticos de questões continuam publicamente legíveis neste repositório público.
 - `scripts/serve.py` passou a servir `/aprovado/`, coerente com o manifest e com o nome do repositório.
 
 ## 2. Modelo de dados (Convex)
@@ -134,7 +135,7 @@ Componentes instalados: `auth`, `authPassword`, `authUsername` e o rate limiter 
 - Erros esperados usam `ConvexError` com códigos (`UNAUTHENTICATED`, `FORBIDDEN`, `QUESTION_NOT_FOUND`, `QUESTION_ARCHIVED`, `SIMULATION_NOT_FOUND`, etc.). O cliente exibe mensagens genéricas e evita vazar detalhes internos.
 - O servidor rejeita tentativas cujo `choice` não exista nas alternativas do catálogo e calcula `correct` com o gabarito; o cliente não envia `correct`.
 - Timestamps de cliente são limitados a uma faixa válida (`2020` até o presente + 5 min) para evitar datas absurdas; o servidor grava também `recordedAt` (`Date.now()`).
-- Arquivamento exige motivo (8–500 caracteres), data e ator. A lista pública de arquivadas expõe apenas IDs.
+- Arquivamento exige motivo (8–500 caracteres), data e ator. A lista de arquivadas, agora autenticada, expõe apenas IDs.
 - O token de sessão fica no `localStorage`; não há cookie httpOnly porque o modo é uma SPA estática. O site deve ser servido por HTTPS em produção. Não foi adicionada Content Security Policy (ela exigiria revisar os estilos inline existentes e o Google Fonts).
 - Não foram adicionados segredos, tokens ou chaves ao repositório. `.env.local` e `.convex/` estão ignorados.
 
@@ -147,7 +148,7 @@ Componentes instalados: `auth`, `authPassword`, `authUsername` e o rate limiter 
 3. Definir o primeiro admin (internal `users:setRole`).
 4. Atualizar `public/config.js` com a URL do deployment e regenerar cache/versionamento.
 5. Configurar backups/exportação, retenção e política de privacidade.
-6. Revisar e aprovar a PR empilhada; abrir a PR desta branch mirando a branch da PR #10.
+6. Revisar e aprovar a PR desta branch mirando `main`; publicar somente depois de testar o login obrigatório contra o deployment de produção.
 7. Se desejado, habilitar OAuth/passkeys/recuperação de senha e um painel administrativo (não implementados).
 8. Desenhar a substituição de progresso via importação autenticada (hoje bloqueada por segurança).
 9. Resolver a dívida visual herdada da PR #10 (contraste e overflow em `.stats-row` a 360 px) em uma PR visual separada.
@@ -160,18 +161,19 @@ Componentes instalados: `auth`, `authPassword`, `authUsername` e o rate limiter 
 
 ## 5. O que já está pronto para a próxima etapa
 
-- Backend Convex completo para autenticação por username/senha, progresso individual, preferências, ponto de retomada, histórico de tentativas, arquivamento lógico, auditoria de arquivamento e simulados.
-- Cliente vanilla com login real, criação de conta, migração confirmada, outbox offline, retry, isolamento local por conta, filtragem de arquivadas e bloqueio de importação autenticada.
-- Testes automatizados: 20 de frontend/conteúdo/cache/parser, 6 de navegador sem backend, 11 etapas de integração Convex real e 10 etapas de E2E de nuvem no navegador.
+- Backend Convex completo para autenticação com e-mail como identificador, progresso individual, preferências, ponto de retomada, histórico de tentativas, arquivamento lógico, auditoria de arquivamento e simulados. Todas as operações de dados de usuário exigem sessão.
+- Cliente vanilla com tela de acesso obrigatória, login real, criação de conta, migração confirmada, outbox offline, retry, isolamento local por conta, filtragem de arquivadas e bloqueio de importação autenticada.
+- Testes automatizados: 26 de frontend/conteúdo/cache/parser, 11 de navegador (tela de acesso e UI com fixture), 11 de integração Convex real e 11 etapas de E2E de nuvem no navegador.
 - Documentação de operação e de decisões; scripts de build, seed, papel administrativo e testes.
 - Bundle e ativos gerados versionados, com cache do PWA atualizado.
 
 ## 6. Testes e critérios de aceite atuais
 
-- `npm test` — contrato da fila, sanitização, integridade dos 9.203 itens, 50 correções restritas ao overlay, 9 pendências de imagem, figuras, cache e reprodução integral pelo parser.
-- `npm run test:browser` — carregamento estático, quiz, tema/paleta, teclado, skip link, responsividade em 360/390/768/1280 px, axe A/AA com linha de base de contraste herdada e service worker offline.
-- `npm run test:convex` — cadastro/login reais, autorização, isolamento A/B, idempotência, limpeza lógica, catálogo, arquivamento/restauração, simulado e histórico.
-- `npm run test:cloud-e2e` — cadastro real no navegador, autenticação, migração local com confirmação, sincronização online, reload com sessão, fila offline e reconexão, isolamento entre duas contas e nova entrada.
+- `npm test` — contrato da fila, sanitização, auth-utils, integridade dos 9.194 itens, 50 correções restritas ao overlay, 9 pendências de imagem, figuras, cache, regressão da referência `EDITORIAL_ARCHIVED_IDS` e reprodução integral pelo parser.
+- `npm run test:browser` — tela de acesso (validação, mostrar/ocultar senha, responsividade 360–1440 px, axe, erro de conexão), UI autenticada com fixture (quiz, tema/paleta, teclado, skip link, layout, axe com linha de base herdada e service worker offline).
+- `npm run test:convex` — autenticação obrigatória, cadastro/login por e-mail, autorização, isolamento A/B, idempotência, limpeza lógica, catálogo, arquivamento/restauração, simulado e histórico.
+- `npm run test:cloud-e2e` — visitante bloqueado, validação, cadastro, login, senha errada, e-mail duplicado, logout, reload com sessão, duas contas isoladas, fila offline, sessão revogada no servidor, reload offline com service worker, mobile e nova entrada.
+- A validação contra o backend de produção continua pendente enquanto não houver projeto/deployment Convex do proprietário.
 - `npm run typecheck` — TypeScript do backend e dos componentes gerados.
 
 Acessibilidade: não há violações críticas novas. Permanecem duas falhas de contraste (WCAG AA) herdadas da PR #10, registradas na linha de base do teste de navegador (`#brand-date` e `.brand-data-note`). O layout com o botão de conta foi ajustado para caber em 360 px; o restante do frontend mantém a dívida visual da PR #10.
@@ -180,5 +182,5 @@ Acessibilidade: não há violações críticas novas. Permanecem duas falhas de 
 
 - Não foi feita migração de conteúdo pedagógico nem alteração de enunciados/alternativas. As únicas mudanças editoriais foram preservar as correções já aprovadas na PR #9.
 - Não foi implementado login fictício, mock de autenticação ou deployment simulado. O Convex local usado nos testes é um backend real, anônimo e temporário; nada disso foi commitado.
-- Não foi alterado `main`, não foi executado deploy e não foi realizado merge.
+- Não foi alterado `main`, não foi executado deploy e não foi realizado merge. A publicação do login obrigatório está bloqueada pela ausência de deployment Convex de produção e de credenciais do proprietário.
 - A sincronização é explícita e confirmada pelo servidor; o sucesso é mostrado só depois dos `ackedOpKeys`.

@@ -69,7 +69,7 @@ test("hash de versão, version.js e nome do cache do service worker estão alinh
 
 test("HTML referencia apenas ativos locais existentes", () => {
   const html = readFileSync(path.join(PUBLIC, "index.html"), "utf8");
-  assert.match(html, /<html lang="pt-BR">/);
+  assert.match(html, /<html lang="pt-BR" data-auth="checking">/);
   assert.match(html, /<script src="config\.js"><\/script>/);
   assert.match(html, /<script src="js\/cloud-loader\.js"><\/script>/);
   const references = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
