@@ -1,5 +1,5 @@
 /* Aprova360 service worker. Cache version is stamped by scripts/parse_questions.py. */
-const CACHE = "aprova360-3fcce8c2e81c7f70";
+const CACHE = "aprova360-93a1f11c66f8d459";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope);
