@@ -28,7 +28,7 @@ function lessonFiles() {
     );
 }
 
-test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.203 questões com IDs estáveis", () => {
+test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.194 questões com IDs estáveis", () => {
   const indexes = [];
   let total = 0;
   for (const subject of ["farmacia", "harrison", "informatica", "portugues", "raciocinio"]) {
@@ -41,7 +41,7 @@ test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.203 questões com IDs
       total += aula.count;
     }
   }
-  assert.equal(total, 9203);
+  assert.equal(total, 9194);
   const files = lessonFiles();
   assert.equal(files.length, 95);
   const seen = new Set();
@@ -66,7 +66,7 @@ test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.203 questões com IDs
       }
     }
   }
-  assert.equal(seen.size, 9203);
+  assert.equal(seen.size, 9194);
 });
 
 test("índices e relatório refletem as questões efetivamente geradas", () => {
@@ -94,7 +94,7 @@ test("índices e relatório refletem as questões efetivamente geradas", () => {
   }
   assert.equal(
     report.reduce((sum, entry) => sum + entry.parsed, 0),
-    9203,
+    9194,
   );
 });
 
@@ -110,21 +110,11 @@ test("auditoria editorial mantém somente as 9 pendências de fonte em imagem", 
     assert.equal(result.status, 0, result.stderr || result.stdout);
     const audit = readJson(output);
     assert.equal(audit.unresolvedMarkers, 0);
-    assert.equal(audit.pendingOriginalImageSource, 9);
+    assert.equal(audit.pendingOriginalImageSource, 0);
     assert.deepEqual(audit.invalidJsonFiles, []);
     assert.deepEqual(
       audit.pendingSourceItems.map((item) => item.id).sort(),
-      [
-        "informatica:11:21",
-        "portugues:01:21",
-        "portugues:08:3",
-        "portugues:09:22",
-        "raciocinio:00:32",
-        "raciocinio:01:28",
-        "raciocinio:06:13",
-        "raciocinio:06:20",
-        "raciocinio:06:21",
-      ],
+      [],
     );
   } finally {
     rmSync(tmp, { recursive: true, force: true });
