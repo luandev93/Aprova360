@@ -1,20 +1,7 @@
 const STORAGE_KEY = "porfarrev-progress-v1";
 const FILTER_KEY = "porfarrev-filter";
 const ARCHIVED_STORAGE_KEY = "aprovado-archived-ids-v1";
-// Questões sem fonte suficiente ficam fora de novas práticas, mas permanecem
-// nos arquivos versionados e no histórico individual. Não são excluídas.
-const EDITORIAL_ARCHIVED_IDS = Object.freeze([
-  "informatica:11:21",
-  "portugues:01:21",
-  "portugues:08:3",
-  "portugues:09:22",
-  "raciocinio:00:32",
-  "raciocinio:01:28",
-  "raciocinio:06:13",
-  "raciocinio:06:20",
-  "raciocinio:06:21",
-]);
-let archivedQuestionIds = new Set(EDITORIAL_ARCHIVED_IDS);
+let archivedQuestionIds = new Set();
 try {
   const cachedArchived = JSON.parse(localStorage.getItem(ARCHIVED_STORAGE_KEY) || "[]");
   if (Array.isArray(cachedArchived)) {
