@@ -131,6 +131,31 @@ test("auditoria editorial mantém somente as 9 pendências de fonte em imagem", 
   }
 });
 
+test("as 9 questões sem fonte suficiente ficam arquivadas sem exclusão", () => {
+  const app = readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+  const block = app.match(/const EDITORIAL_ARCHIVED_IDS = Object\\.freeze\\(\\[([\\s\\S]*?)\\]\\);/);
+  assert.ok(block, "lista editorial de arquivamento ausente");
+  const archivedIds = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]).sort();
+  assert.deepEqual(archivedIds, [
+    "informatica:11:21",
+    "portugues:01:21",
+    "portugues:08:3",
+    "portugues:09:22",
+    "raciocinio:00:32",
+    "raciocinio:01:28",
+    "raciocinio:06:13",
+    "raciocinio:06:20",
+    "raciocinio:06:21",
+  ]);
+  assert.match(app, /if \\(archivedQuestionIds\\.has\\(question\\.id\\)\\) return false;/);
+  // Os registros continuam no catálogo e podem manter o progresso histórico.
+  const allQuestions = new Map();
+  for (const { file } of lessonFiles()) {
+    for (const question of readJson(file).questions) allQuestions.set(question.id, question);
+  }
+  for (const id of archivedIds) assert.ok(allQuestions.has(id), `questão arquivada removida: ${id}`);
+});
+
 test("correções editoriais ficam restritas ao overlay e aplicadas aos dados", () => {
   const overrides = readJson(path.join(ROOT, "scripts", "editorial_overrides.json"));
   const ids = Object.keys(overrides);
