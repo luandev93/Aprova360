@@ -897,7 +897,6 @@ def main() -> int:
     aula1 = json.loads((DATA / "portugues" / "aula-01.json").read_text(encoding="utf-8"))
     q81 = next(q for q in aula1["questions"] if q["n"] == 81)
     assert q81.get("textoBase") and "140 toques" in q81["textoBase"]["text"], "texto-base"
-    q21 = next(q for q in aula1["questions"] if q["n"] == 21)
     assert all(q["id"] != "portugues:01:21" for q in aula1["questions"])
     info06 = json.loads((DATA / "informatica" / "aula-06.json").read_text(encoding="utf-8"))
     q99 = next(q for q in info06["questions"] if q["n"] == 99)
