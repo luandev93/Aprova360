@@ -74,6 +74,15 @@ jobs:
       - name: Unit, integrity and parser reproducibility tests
         run: npm test
 
+      - name: Install Chromium for browser tests
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Run browser, accessibility and offline PWA tests
+        run: |
+          export BROWSER_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          test -n "$BROWSER_PATH"
+          npm run test:browser
+
       - name: Find unresolved answer markers
         run: python scripts/audit_question_completeness.py --output "${{ runner.temp }}/editorial-audit.json"
 
