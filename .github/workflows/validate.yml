@@ -43,6 +43,8 @@ jobs:
           node --check public/js/cloud-loader.js
           node --check public/js/cloud.bundle.js
           node --check public/config.js
+          node --check scripts/test-convex-local.mjs
+          node --check scripts/test-cloud-e2e.mjs
 
       - name: Type-check Convex backend
         run: npm run typecheck
