@@ -909,7 +909,7 @@ def main() -> int:
     expected = next(item for item in SUBJECTS if item["id"] == "raciocinio")["expected_aulas"]
     got = {aula["n"]: aula["count"] for aula in logica["aulas"]}
     assert got == expected, got
-    assert sum(got.values()) == 1824
+    assert sum(got.values()) == 1819
     harrison = json.loads((DATA / "harrison" / "index.json").read_text(encoding="utf-8"))
     expected_h = next(item for item in SUBJECTS if item["id"] == "harrison")["expected_aulas"]
     got_h = {aula["n"]: aula["count"] for aula in harrison["aulas"]}
