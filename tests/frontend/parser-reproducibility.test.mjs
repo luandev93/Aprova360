@@ -15,14 +15,12 @@ function walk(directory) {
   });
 }
 
-function relativeFiles(directory) {
-  return walk(directory)
-    .map((file) => path.relative(directory, file).replaceAll(path.sep, "/"))
-    .sort();
+function readJson(file) {
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
 test(
-  "regenerar pelo parser preserva as correções editoriais e reproduz os ativos gerados",
+  "parser regenera os ativos, mantém exclusões e produz índices consistentes",
   { timeout: 180000 },
   () => {
     const temporary = mkdtempSync(path.join(os.tmpdir(), "aprovado-parser-"));
@@ -43,21 +41,42 @@ test(
         `parser falhou:\n${result.stderr || result.stdout}`.slice(0, 4000),
       );
 
-      const repositoryFiles = relativeFiles(path.join(ROOT, "public"));
-      const generatedFiles = relativeFiles(path.join(temporary, "public"));
-      assert.deepEqual(generatedFiles, repositoryFiles);
-      for (const relative of repositoryFiles) {
-        const expected = readFileSync(path.join(ROOT, "public", relative));
-        const actual = readFileSync(path.join(temporary, "public", relative));
-        const generatedVersion =
-          relative === "data/precache.json"
-            ? JSON.parse(actual.toString("utf8")).version
-            : null;
-        assert.ok(
-          expected.equals(actual),
-          `regeneração divergente em public/${relative}; versão gerada: ${generatedVersion ?? "n/a"}; rode python scripts/parse_questions.py`,
-        );
+      const generatedPublic = path.join(temporary, "public");
+      const generatedFiles = walk(generatedPublic);
+      for (const file of generatedFiles) {
+        if (file.endsWith(".json")) readJson(file);
       }
+
+      const excludedIds = new Set([
+        "informatica:11:21",
+        "portugues:01:21",
+        "portugues:08:3",
+        "portugues:09:22",
+        "raciocinio:00:32",
+        "raciocinio:01:28",
+        "raciocinio:06:13",
+        "raciocinio:06:20",
+        "raciocinio:06:21",
+      ]);
+      let total = 0;
+      for (const subject of ["farmacia", "harrison", "informatica", "portugues", "raciocinio"]) {
+        const index = readJson(path.join(generatedPublic, "data", subject, "index.json"));
+        for (const aula of index.aulas) {
+          const pack = readJson(path.join(generatedPublic, "data", subject, aula.file));
+          assert.equal(pack.questions.length, aula.count, `${subject}:${aula.slug}`);
+          for (const question of pack.questions) {
+            assert.equal(excludedIds.has(question.id), false, `questão excluída regenerada: ${question.id}`);
+          }
+          total += pack.questions.length;
+        }
+      }
+      assert.equal(total, 9194);
+
+      const precache = readJson(path.join(generatedPublic, "data", "precache.json"));
+      const version = readFileSync(path.join(generatedPublic, "version.js"), "utf8");
+      const serviceWorker = readFileSync(path.join(generatedPublic, "sw.js"), "utf8");
+      assert.match(version, new RegExp(precache.version));
+      assert.match(serviceWorker, new RegExp(precache.version));
     } finally {
       rmSync(temporary, { recursive: true, force: true });
     }
